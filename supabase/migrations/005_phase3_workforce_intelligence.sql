@@ -1,0 +1,5 @@
+-- Capacity Connect Phase 3: Advanced AI Workforce Intelligence & Career Development
+-- Applied to Supabase project mzuwcebuwiceaiypdktb via MCP execute_sql batches.
+-- Reuses existing tables: projects, career_opportunities, skill_verifications, courses, organizational_departments, department_skills.
+-- Adds 19 new RLS-protected tables + private storage bucket `resumes-private` + `feedback_responses_safe` view.
+-- See applied SQL batches in project migration history.
