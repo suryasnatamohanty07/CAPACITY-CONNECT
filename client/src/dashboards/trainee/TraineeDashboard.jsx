@@ -14,7 +14,6 @@ import {
   Gauge,
   LayoutDashboard,
   MessageSquareHeart,
-  Mic,
   Route as RouteIcon,
   Settings,
   ShoppingBag,
@@ -37,7 +36,6 @@ import SkillGapPage from './SkillGapPage';
 import CareerReadinessPage from './CareerReadinessPage';
 import AIAssistantPage from './AIAssistantPage';
 import GamificationPage from './GamificationPage';
-import VoiceTutorPage from './VoiceTutorPage';
 import FindMentorPage from '../shared/FindMentorPage';
 import MarketplacePage from '../shared/MarketplacePage';
 import CareerPathExplorerPage from './CareerPathExplorerPage';
@@ -54,8 +52,7 @@ const NAV_ITEMS = [
   { group: 'Learning', to: '/trainee/assessments', label: 'Assessments', icon: ClipboardCheck },
   { group: 'AI Intelligence', to: '/trainee/career-paths', label: 'Career Path Explorer', icon: RouteIcon },
   { group: 'AI Intelligence', to: '/trainee/profile-intel', label: 'AI Profile Intel', icon: FileSearch },
-  { group: 'AI Intelligence', to: '/trainee/voice-tutor', label: 'AI Voice Tutor', icon: Mic },
-  { group: 'AI Intelligence', to: '/trainee/assistant', label: 'AI Learning Assistant', icon: Bot },
+  { group: 'AI Intelligence', to: '/trainee/assistant', label: 'AI Assistant & Voice', icon: Bot },
   { group: 'AI Intelligence', to: '/trainee/skill-gap', label: 'AI Skill Analyzer', icon: Target },
   { group: 'AI Intelligence', to: '/trainee/readiness', label: 'Career Readiness', icon: Gauge },
   { group: 'Growth & Community', to: '/trainee/opportunities', label: 'Internal Opportunities', icon: Briefcase },
@@ -82,7 +79,7 @@ export default function TraineeDashboard() {
         <Route path="assessments" element={<TraineeAssessmentsPage />} />
         <Route path="career-paths" element={<CareerPathExplorerPage />} />
         <Route path="profile-intel" element={<ProfileIntelligencePage />} />
-        <Route path="voice-tutor" element={<VoiceTutorPage />} />
+        <Route path="voice-tutor" element={<Navigate to="/trainee/assistant" replace />} />
         <Route path="assistant" element={<AIAssistantPage />} />
         <Route path="skill-gap" element={<SkillGapPage />} />
         <Route path="readiness" element={<CareerReadinessPage />} />
