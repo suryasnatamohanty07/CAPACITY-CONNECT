@@ -73,7 +73,7 @@ export default function DashboardLayout({ navItems, roleLabel, children }) {
     e.preventDefault();
     if (!searchQuery.trim()) return;
     if (user?.role === 'trainee') {
-      navigate(`/trainee/courses?search=${encodeURIComponent(searchQuery.trim())}`);
+      navigate(`/trainee/marketplace?search=${encodeURIComponent(searchQuery.trim())}`);
     } else if (user?.role === 'trainer') {
       navigate(`/trainer/courses?search=${encodeURIComponent(searchQuery.trim())}`);
     } else {

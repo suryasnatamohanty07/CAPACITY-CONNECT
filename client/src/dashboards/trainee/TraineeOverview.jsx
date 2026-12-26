@@ -117,8 +117,8 @@ export default function TraineeOverview() {
           ) : (
             <div className="flex h-56 flex-col items-center justify-center rounded-xl bg-slate-50 text-center text-sm text-slate-500">
               <p>Enroll in a course to start tracking progress here.</p>
-              <Link to="/trainee/courses" className="btn-primary mt-3 !py-2">
-                Explore Courses
+              <Link to="/trainee/marketplace" className="btn-primary mt-3 !py-2">
+                Browse Marketplace
               </Link>
             </div>
           )}
@@ -129,31 +129,51 @@ export default function TraineeOverview() {
           <div className="mb-4 flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
               <CalendarClock className="h-5 w-5 text-[#f58a1f]" /> Upcoming Deadlines
+              {data?.upcomingDeadlines?.length > 0 && (
+                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">
+                  {data.upcomingDeadlines.length}
+                </span>
+              )}
             </h2>
             <Link to="/trainee/assessments" className="text-xs font-semibold text-indigo-600 hover:underline">
               All tests
             </Link>
           </div>
-          <div className="space-y-3">
+          <div className="max-h-[290px] space-y-2.5 overflow-y-auto pr-1">
             {data?.upcomingDeadlines?.length > 0 ? (
-              data.upcomingDeadlines.map((a) => (
-                <Link
-                  key={a._id}
-                  to="/trainee/assessments"
-                  className="block rounded-xl border border-slate-100 bg-slate-50 p-3.5 transition hover:border-indigo-200 hover:bg-indigo-50/40"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-slate-900">{a.title}</span>
-                    <Badge tone="orange">{a.kind}</Badge>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-500">
-                    {a.course?.title} • Due {new Date(a.deadline).toLocaleDateString()}
-                  </p>
-                </Link>
-              ))
+              data.upcomingDeadlines.map((a) => {
+                const due = new Date(a.deadline);
+                const daysLeft = Math.ceil((due.getTime() - Date.now()) / 86400000);
+                const target = a.isEnrolled || !a.courseId ? '/trainee/assessments' : `/trainee/courses/${a.courseId}`;
+                return (
+                  <Link
+                    key={`${a.kind}-${a._id}`}
+                    to={target}
+                    className="block rounded-xl border border-slate-100 bg-slate-50 p-3.5 transition hover:border-indigo-200 hover:bg-indigo-50/40"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-sm font-bold text-slate-900">{a.title}</span>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        {a.isSubmitted ? (
+                          <Badge tone="emerald">Done</Badge>
+                        ) : a.isEnrolled ? (
+                          <Badge tone="indigo">Enrolled</Badge>
+                        ) : (
+                          <Badge tone="slate">Enroll</Badge>
+                        )}
+                        <Badge tone="orange">{a.kind}</Badge>
+                      </div>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">
+                      {a.course?.title} • Due {due.toLocaleDateString()}
+                      {daysLeft >= 0 ? ` (${daysLeft}d left)` : ' (Overdue)'}
+                    </p>
+                  </Link>
+                );
+              })
             ) : (
               <p className="rounded-xl bg-slate-50 p-6 text-center text-sm text-slate-500">
-                No pending deadlines right now!
+                No upcoming deadlines right now!
               </p>
             )}
           </div>
@@ -164,8 +184,8 @@ export default function TraineeOverview() {
       <div>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-900">Recommended For You</h2>
-          <Link to="/trainee/courses" className="text-xs font-semibold text-indigo-600 hover:underline">
-            Explore catalog
+          <Link to="/trainee/marketplace" className="text-xs font-semibold text-indigo-600 hover:underline">
+            Training Marketplace
           </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

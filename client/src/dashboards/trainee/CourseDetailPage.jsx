@@ -85,10 +85,10 @@ export default function CourseDetailPage() {
   return (
     <div className="space-y-6">
       <Link
-        to="/trainee/courses"
+        to="/trainee/marketplace"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-600"
       >
-        <ArrowLeft className="h-4 w-4" /> Back to Explore Courses
+        <ArrowLeft className="h-4 w-4" /> Back to Training Marketplace
       </Link>
 
       {/* Course Hero */}

@@ -397,10 +397,11 @@ export const handleSupabaseRequest = async (config) => {
 
     if (url === '/courses/trainee/overview' && method === 'get') {
       const uid = currentUser?._id || '';
-      const [enrData, cRes, asmRes, subRes, certRes, tpRes, trainerMap] = await Promise.all([
+      const [enrData, cRes, asmRes, asgRes, subRes, certRes, tpRes, trainerMap] = await Promise.all([
         callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ countsByCourse: {}, myEnrollments: [] })),
         supabase.from('courses').select('*').eq('status', 'published'),
         supabase.from('assessments').select('*').eq('status', 'published').order('deadline', { ascending: true }),
+        supabase.from('assignments').select('*').order('due_date', { ascending: true }),
         supabase.from('assessment_submissions').select('*').eq('trainee_id', uid),
         supabase.from('certificates').select('*').eq('trainee_id', uid),
         supabase.from('trainee_profiles').select('*').eq('user_id', uid).maybeSingle(),
@@ -418,11 +419,37 @@ export const handleSupabaseRequest = async (config) => {
         (e) => e.status === 'completed' || Number(e.completion_percentage) >= 100
       ).length;
 
-      // Correlate assessments & deadlines strictly to enrolled courses not yet submitted/passed
+      // Correlate Pending Tests KPI strictly to enrolled courses not yet submitted
       const subs = subRes.data || [];
       const submittedAssessmentIds = new Set(subs.map((s) => s.assessment_id));
       const myCourseAssessments = (asmRes.data || []).filter((a) => enrolledCourseIds.has(a.course_id));
       const pendingList = myCourseAssessments.filter((a) => !submittedAssessmentIds.has(a.id));
+
+      // Combine ALL published assessments + assignments, sorted chronologically by deadline date
+      const allDeadlines = [
+        ...(asmRes.data || []).map((a) => ({
+          _id: a.id,
+          title: a.title,
+          kind: a.kind || 'assessment',
+          deadline: a.deadline,
+          courseId: a.course_id,
+          course: { _id: a.course_id, title: cMap[a.course_id]?.title || a.subject },
+          isEnrolled: enrolledCourseIds.has(a.course_id),
+          isSubmitted: submittedAssessmentIds.has(a.id),
+        })),
+        ...(asgRes.data || []).map((g) => ({
+          _id: g.id,
+          title: g.title,
+          kind: 'assignment',
+          deadline: g.due_date,
+          courseId: g.course_id,
+          course: { _id: g.course_id, title: cMap[g.course_id]?.title || 'Course Assignment' },
+          isEnrolled: enrolledCourseIds.has(g.course_id),
+          isSubmitted: false,
+        })),
+      ]
+        .filter((item) => item.deadline)
+        .sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime());
 
       // Average score strictly from the trainee's real submissions
       const avgScore = subs.length
@@ -472,13 +499,7 @@ export const handleSupabaseRequest = async (config) => {
           certificatesEarned: (certRes.data || []).length,
         },
         progressChart,
-        upcomingDeadlines: pendingList.map((a) => ({
-          _id: a.id,
-          title: a.title,
-          kind: a.kind,
-          deadline: a.deadline,
-          course: { title: cMap[a.course_id]?.title || a.subject },
-        })),
+        upcomingDeadlines: allDeadlines,
         recentCourses: allCourses.slice(0, 4),
         recommendedCourses: recommended.length ? recommended : allCourses.slice(0, 4),
       });
@@ -704,10 +725,11 @@ export const handleSupabaseRequest = async (config) => {
 
     if (url === '/assessments/trainer/overview' && method === 'get') {
       const uid = currentUser?._id || '';
-      const [cRes, enrData, aRes, subRes, profRes, trainerMap] = await Promise.all([
+      const [cRes, enrData, aRes, asgRes, subRes, profRes, trainerMap] = await Promise.all([
         supabase.from('courses').select('*'),
         callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allEnrollments: [] })),
-        supabase.from('assessments').select('*'),
+        supabase.from('assessments').select('*').order('deadline', { ascending: true }),
+        supabase.from('assignments').select('*').order('due_date', { ascending: true }),
         supabase.from('assessment_submissions').select('*'),
         supabase.from('profiles').select('id, full_name, email'),
         fetchTrainerLookup(),
@@ -749,20 +771,42 @@ export const handleSupabaseRequest = async (config) => {
             completion: avgComp,
           };
         }),
-        upcomingDeadlines: myAssessments.slice(0, 5).map((a) => ({
-          _id: a.id,
-          title: a.title,
-          kind: a.kind,
-          deadline: a.deadline,
-          course: { title: cMap[a.course_id]?.title || a.subject },
-        })),
-        traineeRows: myEnrollments.map((e) => ({
-          _id: e.id,
-          trainee: { fullName: profMap[e.trainee_id]?.full_name || 'Learner', email: profMap[e.trainee_id]?.email || '' },
-          course: { title: cMap[e.course_id]?.title || 'Course' },
-          completionPercentage: Number(e.completion_percentage || 0),
-          status: e.status,
-        })),
+        upcomingDeadlines: [
+          ...myAssessments.map((a) => ({
+            _id: a.id,
+            title: a.title,
+            kind: a.kind || 'assessment',
+            deadline: a.deadline,
+            course: { title: cMap[a.course_id]?.title || a.subject },
+          })),
+          ...(asgRes.data || []).filter((g) => myCourseIds.has(g.course_id)).map((g) => ({
+            _id: g.id,
+            title: g.title,
+            kind: 'assignment',
+            deadline: g.due_date,
+            course: { title: cMap[g.course_id]?.title || 'Course Assignment' },
+          })),
+        ]
+          .filter((x) => x.deadline)
+          .sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime()),
+        traineeRows: myEnrollments.map((e) => {
+          const courseAsmIds = new Set(myAssessments.filter((a) => a.course_id === e.course_id).map((a) => a.id));
+          const traineeSubs = mySubs.filter((s) => s.trainee_id === e.trainee_id && courseAsmIds.has(s.assessment_id));
+          const avgScore = traineeSubs.length
+            ? Math.round(traineeSubs.reduce((sum, s) => sum + Number(s.percentage || 0), 0) / traineeSubs.length)
+            : null;
+          return {
+            enrollmentId: e.id,
+            _id: e.id,
+            traineeName: profMap[e.trainee_id]?.full_name || 'Learner',
+            email: profMap[e.trainee_id]?.email || '',
+            courseTitle: cMap[e.course_id]?.title || 'Course',
+            completionPercentage: Number(e.completion_percentage || 0),
+            assessmentsTaken: traineeSubs.length,
+            averageScore: avgScore,
+            status: e.status || 'active',
+          };
+        }),
       });
     }
 

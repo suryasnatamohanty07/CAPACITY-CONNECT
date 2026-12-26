@@ -61,11 +61,11 @@ export default function TrainerOverview() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
-          <Link to="/trainer/manage-courses" className="btn-orange !py-2.5 !px-5 text-xs">
-            + Create Course
+          <Link to="/trainer/courses" className="btn-orange !py-2.5 !px-5 text-xs">
+            My Courses
           </Link>
-          <Link to="/trainer/upload" className="btn-emerald !py-2.5 !px-5 text-xs">
-            + Upload Content
+          <Link to="/trainer/library" className="btn-emerald !py-2.5 !px-5 text-xs">
+            Learning Resources
           </Link>
         </div>
       </div>

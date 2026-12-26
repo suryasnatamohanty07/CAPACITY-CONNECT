@@ -26,8 +26,9 @@ export default function TrainerPerformancePage() {
 
   const filtered = rows.filter(
     (r) =>
-      r.traineeName.toLowerCase().includes(search.toLowerCase()) ||
-      r.courseTitle.toLowerCase().includes(search.toLowerCase())
+      String(r.traineeName || r.trainee?.fullName || '').toLowerCase().includes(search.toLowerCase()) ||
+      String(r.courseTitle || r.course?.title || '').toLowerCase().includes(search.toLowerCase()) ||
+      String(r.email || r.trainee?.email || '').toLowerCase().includes(search.toLowerCase())
   );
 
   if (loading) return <LoadingState label="Loading trainee performance..." />;

@@ -32,7 +32,7 @@ export default function MyEnrollmentsPage() {
         title="My Enrollments"
         description="Continue your active learning journeys and track course completion."
         actions={
-          <Link to="/trainee/courses" className="btn-primary">
+          <Link to="/trainee/marketplace" className="btn-primary">
             Explore More Courses
           </Link>
         }
@@ -43,7 +43,7 @@ export default function MyEnrollmentsPage() {
           title="No enrolled courses yet"
           description="Browse available courses to begin your upskilling journey."
           action={
-            <Link to="/trainee/courses" className="btn-emerald">
+            <Link to="/trainee/marketplace" className="btn-emerald">
               Browse Catalog
             </Link>
           }
