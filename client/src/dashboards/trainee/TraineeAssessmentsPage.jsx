@@ -1,5 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
+  BookOpen,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -16,6 +18,7 @@ import { Badge, EmptyState, LoadingState, Modal, PageHeader } from '../../compon
 export default function TraineeAssessmentsPage() {
   const toast = useToast();
   const [assessments, setAssessments] = useState([]);
+  const [filterMode, setFilterMode] = useState('enrolled'); // enrolled | all
   const [loading, setLoading] = useState(true);
   const [selectedForIntro, setSelectedForIntro] = useState(null);
 
@@ -327,31 +330,65 @@ export default function TraineeAssessmentsPage() {
   // ================= ASSESSMENTS LIST =================
   if (loading) return <LoadingState label="Loading assessments..." />;
 
+  const enrolledCount = assessments.filter((a) => a.isEnrolled).length;
+  const visibleAssessments =
+    filterMode === 'enrolled' ? assessments.filter((a) => a.isEnrolled) : assessments;
+
   return (
     <div>
       <PageHeader
         title="Assessments & Questionnaires"
-        description="Complete timed MCQ tests with auto-save and instant automatic scoring."
+        description="Complete timed MCQ tests with auto-save and instant server-side scoring saved directly to Supabase."
+        actions={
+          <div className="flex rounded-xl border border-slate-200 bg-white p-1 text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => setFilterMode('enrolled')}
+              className={`rounded-lg px-3 py-1.5 transition ${
+                filterMode === 'enrolled' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              Enrolled ({enrolledCount})
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilterMode('all')}
+              className={`rounded-lg px-3 py-1.5 transition ${
+                filterMode === 'all' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              All ({assessments.length})
+            </button>
+          </div>
+        }
       />
 
-      {assessments.length === 0 ? (
+      {visibleAssessments.length === 0 ? (
         <EmptyState
           icon={ClipboardCheck}
-          title="No published assessments yet"
-          description="Check back once trainers publish upcoming assessments."
+          title={filterMode === 'enrolled' ? 'No assessments for enrolled courses' : 'No published assessments yet'}
+          description={
+            filterMode === 'enrolled'
+              ? 'Enroll in a course from Training Marketplace or switch to "All" to preview upcoming tests.'
+              : 'Check back once trainers publish upcoming assessments.'
+          }
         />
       ) : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {assessments.map((asm) => {
+          {visibleAssessments.map((asm) => {
             const expired = new Date(asm.deadline) < new Date();
             const outOfAttempts = asm.myAttemptsCount >= asm.maxAttempts;
+            const notEnrolled = asm.isEnrolled === false;
             return (
               <div key={asm._id} className="dash-card flex flex-col justify-between gap-4">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge tone={asm.kind === 'questionnaire' ? 'sky' : 'indigo'} className="capitalize">
-                      {asm.kind}
-                    </Badge>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <Badge tone={asm.kind === 'questionnaire' ? 'sky' : 'indigo'} className="capitalize">
+                        {asm.kind}
+                      </Badge>
+                      {notEnrolled && <Badge tone="slate">Not Enrolled</Badge>}
+                    </div>
                     {asm.bestScore !== null && (
                       <Badge tone={asm.bestScore >= asm.passPercentage ? 'emerald' : 'rose'}>
                         Best: {asm.bestScore}%
@@ -373,21 +410,30 @@ export default function TraineeAssessmentsPage() {
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  disabled={expired || (outOfAttempts && !asm.inProgressAttemptId)}
-                  onClick={() => setSelectedForIntro(asm)}
-                  className={expired || (outOfAttempts && !asm.inProgressAttemptId) ? 'btn-secondary w-full' : 'btn-orange w-full !py-2.5'}
-                >
-                  <PlayCircle className="h-4 w-4" />
-                  {expired
-                    ? 'Deadline Passed'
-                    : asm.inProgressAttemptId
-                      ? 'Resume Attempt'
-                      : outOfAttempts
-                        ? 'Max Attempts Reached'
-                        : 'Start Assessment'}
-                </button>
+                {notEnrolled ? (
+                  <Link
+                    to={`/trainee/courses/${asm.courseId || asm.course?._id}`}
+                    className="btn-secondary w-full !py-2.5"
+                  >
+                    <BookOpen className="h-4 w-4" /> Enroll in Course First
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={expired || (outOfAttempts && !asm.inProgressAttemptId)}
+                    onClick={() => setSelectedForIntro(asm)}
+                    className={expired || (outOfAttempts && !asm.inProgressAttemptId) ? 'btn-secondary w-full' : 'btn-orange w-full !py-2.5'}
+                  >
+                    <PlayCircle className="h-4 w-4" />
+                    {expired
+                      ? 'Deadline Passed'
+                      : asm.inProgressAttemptId
+                        ? 'Resume Attempt'
+                        : outOfAttempts
+                          ? 'Max Attempts Reached'
+                          : 'Start Assessment'}
+                  </button>
+                )}
               </div>
             );
           })}

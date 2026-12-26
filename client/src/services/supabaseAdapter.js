@@ -417,8 +417,8 @@ export const handleSupabaseRequest = async (config) => {
         (e) => e.status === 'completed' || Number(e.completion_percentage) >= 100
       ).length;
 
-      // Correlate Pending Tests KPI & submissions from server-verified Edge Function payload
-      const subs = enrData.mySubmissions || [];
+      // Correlate Pending Tests KPI & submissions from server-verified Edge Function payload (exclude unfinished drafts!)
+      const subs = (enrData.mySubmissions || []).filter((s) => s.status !== 'in_progress');
       const submittedAssessmentIds = new Set(subs.map((s) => s.assessment_id));
       const myCourseAssessments = (asmRes.data || []).filter((a) => enrolledCourseIds.has(a.course_id));
       const pendingList = myCourseAssessments.filter((a) => !submittedAssessmentIds.has(a.id));
@@ -590,12 +590,11 @@ export const handleSupabaseRequest = async (config) => {
 
     // ================= ASSESSMENTS =================
     if (url === '/assessments' && method === 'get') {
-      const uid = currentUser?._id || '';
-      const [aRes, qRes, cRes, sRes] = await Promise.all([
+      const [aRes, qRes, cRes, enrData] = await Promise.all([
         supabase.from('assessments').select('*').order('deadline', { ascending: true }),
         supabase.from('questions').select('assessment_id, marks'),
         supabase.from('courses').select('id, title'),
-        supabase.from('assessment_submissions').select('assessment_id, trainee_id, percentage, passed'),
+        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ myEnrollments: [], mySubmissions: [], statsByAssessment: {} })),
       ]);
       const cMap = {};
       (cRes.data || []).forEach((c) => { cMap[c.id] = { _id: c.id, title: c.title }; });
@@ -605,16 +604,18 @@ export const handleSupabaseRequest = async (config) => {
         qCount[q.assessment_id] = (qCount[q.assessment_id] || 0) + 1;
         qMarks[q.assessment_id] = (qMarks[q.assessment_id] || 0) + (q.marks || 0);
       });
-      const allSubs = sRes.data || [];
+      const enrolledIds = new Set((enrData.myEnrollments || []).map((e) => e.course_id));
+      const myAllSubs = enrData.mySubmissions || [];
+      const statsMap = enrData.statsByAssessment || {};
+
       return ok({
         success: true,
         assessments: (aRes.data || []).map((a) => {
-          const aSubs = allSubs.filter((s) => s.assessment_id === a.id);
-          const mySubs = aSubs.filter((s) => s.trainee_id === uid);
-          const avg = aSubs.length
-            ? Math.round(aSubs.reduce((sum, s) => sum + Number(s.percentage || 0), 0) / aSubs.length)
-            : 0;
-          const best = mySubs.length ? Math.max(...mySubs.map((s) => Number(s.percentage || 0))) : null;
+          const myForAsm = myAllSubs.filter((s) => s.assessment_id === a.id);
+          const myFinished = myForAsm.filter((s) => s.status !== 'in_progress');
+          const draft = myForAsm.find((s) => s.status === 'in_progress');
+          const best = myFinished.length ? Math.max(...myFinished.map((s) => Number(s.percentage || 0))) : null;
+          const st = statsMap[a.id] || { count: 0, sum: 0 };
           return {
             _id: a.id,
             title: a.title,
@@ -622,17 +623,20 @@ export const handleSupabaseRequest = async (config) => {
             instructions: a.instructions,
             kind: a.kind,
             subject: a.subject,
-            course: cMap[a.course_id] || { title: a.subject },
+            courseId: a.course_id,
+            course: cMap[a.course_id] || { _id: a.course_id, title: a.subject },
             durationMinutes: a.duration_minutes,
             passPercentage: a.pass_percentage,
             maxAttempts: a.max_attempts,
             deadline: a.deadline,
             status: a.status,
+            isEnrolled: enrolledIds.has(a.course_id),
             questionCount: qCount[a.id] || 0,
             computedTotalMarks: qMarks[a.id] || a.total_marks || 0,
-            submissionCount: aSubs.length,
-            averageScore: avg,
-            myAttemptsCount: mySubs.length,
+            submissionCount: st.count,
+            averageScore: st.count ? Math.round(st.sum / st.count) : 0,
+            myAttemptsCount: myFinished.length,
+            inProgressAttemptId: draft?.id || null,
             bestScore: best,
           };
         }),
@@ -641,45 +645,40 @@ export const handleSupabaseRequest = async (config) => {
 
     if (url.match(/^\/assessments\/[^/]+\/start$/) && method === 'post') {
       const aid = url.split('/')[2];
-      const [aRes, qRes] = await Promise.all([
-        supabase.from('assessments').select('*').eq('id', aid).maybeSingle(),
-        supabase.from('questions').select('*').eq('assessment_id', aid).order('sort_order', { ascending: true }),
-      ]);
-      if (!aRes.data) return fail(404, 'Assessment not found.');
-      const questions = (qRes.data || []).map((q) => ({
-        _id: q.id,
-        questionText: q.question_text,
-        questionType: q.question_type,
-        options: q.options || [],
-        correctOptionIndex: q.correct_option_index,
-        marks: q.marks,
-      }));
-      return ok({
-        success: true,
-        assessment: { _id: aRes.data.id, title: aRes.data.title, subject: aRes.data.subject, kind: aRes.data.kind, durationMinutes: aRes.data.duration_minutes },
-        questions,
-        submission: { _id: `sb-attempt-${Date.now()}`, answers: [], timeSpentSeconds: 0 },
-      });
+      try {
+        const res = await callCourseEnroll('start_assessment', { assessmentId: aid }, currentUser);
+        return ok(res);
+      } catch (err) {
+        return fail(err.status || 400, err.message || 'Could not start assessment.');
+      }
+    }
+
+    if (url.match(/^\/assessments\/submissions\/[^/]+\/save$/) && method === 'put') {
+      const sid = url.split('/')[3];
+      try {
+        const res = await callCourseEnroll('save_submission', {
+          submissionId: sid,
+          answers: body.answers || [],
+          timeSpentSeconds: body.timeSpentSeconds || 0,
+        }, currentUser);
+        return ok(res);
+      } catch (err) {
+        return fail(err.status || 400, err.message || 'Could not save draft.');
+      }
     }
 
     if (url.match(/^\/assessments\/submissions\/[^/]+\/submit$/) && method === 'post') {
-      const answers = body.answers || [];
-      const qIds = answers.map((a) => a.question).filter(Boolean);
-      const { data: qRows } = await supabase.from('questions').select('id, correct_option_index, marks').in('id', qIds);
-      let correct = 0; let incorrect = 0; let unanswered = 0; let totalMarks = 0; let obtained = 0;
-      (qRows || []).forEach((q) => {
-        totalMarks += q.marks || 5;
-        const ans = answers.find((a) => a.question === q.id);
-        if (!ans || ans.selectedOptionIndex === null || ans.selectedOptionIndex === undefined) unanswered += 1;
-        else if (Number(ans.selectedOptionIndex) === Number(q.correct_option_index)) { correct += 1; obtained += q.marks || 5; }
-        else incorrect += 1;
-      });
-      const pct = totalMarks ? Math.round((obtained / totalMarks) * 100) : 0;
-      return ok({
-        success: true,
-        message: `Assessment graded from live Supabase questions! Score: ${pct}%`,
-        result: { totalQuestions: (qRows || []).length, correctCount: correct, incorrectCount: incorrect, unansweredCount: unanswered, obtainedMarks: obtained, totalMarks, percentage: pct, passed: pct >= 60, needsManualReview: false },
-      });
+      const sid = url.split('/')[3];
+      try {
+        const res = await callCourseEnroll('submit_assessment', {
+          submissionId: sid,
+          answers: body.answers || [],
+          timeSpentSeconds: body.timeSpentSeconds || 0,
+        }, currentUser);
+        return ok(res);
+      } catch (err) {
+        return fail(err.status || 400, err.message || 'Could not submit assessment.');
+      }
     }
 
     if (url === '/assessments/trainee/performance' && method === 'get') {
