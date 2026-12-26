@@ -22,6 +22,7 @@ export default function VoiceTutorPage() {
   const [speaking, setSpeaking] = useState(false);
   const [supported, setSupported] = useState(true);
   const [typedInput, setTypedInput] = useState('');
+  const [engineMode, setEngineMode] = useState('grounded_tutor');
   const [statusMsg, setStatusMsg] = useState('Ready to start voice session');
   const [transcript, setTranscript] = useState([
     {
@@ -61,10 +62,11 @@ export default function VoiceTutorPage() {
       { message: `[Mode: ${mode}] ${clean}` },
       language
     );
-    const reply = resp.configured && resp.text
+    const reply = resp?.text
       ? resp.text
-      : `[${mode}] I received: "${clean}". To generate live AI voice explanations, add GEMINI_API_KEY or OPENAI_API_KEY in Supabase Edge Function Secrets and sign in via Supabase Auth.`;
+      : resp?.message || 'Unable to reach the AI Voice Tutor service right now.';
     setTranscript((prev) => [...prev, { role: 'assistant', text: reply }]);
+    setEngineMode(resp?.configured ? 'live_llm' : 'grounded_tutor');
     setStatusMsg('Speaking response...');
     speak(reply);
     setTimeout(() => setStatusMsg(listening ? 'Listening...' : 'Ready'), 1200);
@@ -129,7 +131,14 @@ export default function VoiceTutorPage() {
       <PageHeader
         title="AI Voice Tutor"
         description="Learn through natural voice conversations (speech-to-text & text-to-speech) in English, Hindi, or Odia."
-        actions={<Badge tone={listening ? 'emerald' : 'indigo'}>{statusMsg}</Badge>}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Badge tone={engineMode === 'live_llm' ? 'emerald' : 'sky'}>
+              {engineMode === 'live_llm' ? 'Live LLM Active' : 'Grounded Study Engine'}
+            </Badge>
+            <Badge tone={listening ? 'emerald' : 'indigo'}>{statusMsg}</Badge>
+          </div>
+        }
       />
 
       <div className="flex items-start gap-2.5 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs font-medium text-sky-900">

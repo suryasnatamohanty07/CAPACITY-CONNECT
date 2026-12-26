@@ -34,14 +34,14 @@ export default function AIAssistantPage() {
     const resp = await invokeAI('chat', { message: clean, history: nextHistory }, language);
     setTyping(false);
 
-    if (resp.configured && resp.text) {
+    if (resp?.text) {
       setMessages((prev) => [...prev, { role: 'assistant', content: resp.text }]);
     } else {
       setMessages((prev) => [
         ...prev,
         {
           role: 'assistant',
-          content: `⚠ ${resp.message || 'AI API key is not configured yet. Add GEMINI_API_KEY or OPENAI_API_KEY in Supabase Edge Function Secrets to enable live LLM responses.'}`,
+          content: `⚠ ${resp?.message || 'Unable to reach AI Assistant Edge Function.'}`,
         },
       ]);
     }

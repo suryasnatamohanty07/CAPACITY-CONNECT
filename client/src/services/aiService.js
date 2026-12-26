@@ -13,17 +13,6 @@ export async function invokeAI(task, payload = {}, language = 'en') {
     };
   }
   try {
-    const { data: sessionData } = await supabase.auth.getSession();
-    if (!sessionData?.session?.access_token) {
-      return {
-        success: false,
-        configured: false,
-        needsAuth: true,
-        message:
-          'Sign in with a verified Supabase Auth account (via /register or /login) to invoke the live server-side AI Edge Function. Configure GEMINI_API_KEY or OPENAI_API_KEY in Supabase Edge Function Secrets to enable LLM generation.',
-      };
-    }
-
     const { data, error } = await supabase.functions.invoke('ai-assistant', {
       body: { task, language, payload },
     });
