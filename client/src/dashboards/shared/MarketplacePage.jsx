@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Clock, Search, Star, Scale } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CheckCircle2, Clock, Search, Star, Scale } from 'lucide-react';
 import { supabase } from '../../services/supabaseClient';
+import api, { getErrorMessage } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Badge, LoadingState, Modal, PageHeader } from '../../components/UIPrimitives';
@@ -9,6 +11,8 @@ export default function MarketplacePage() {
   const { user } = useAuth();
   const toast = useToast();
   const [courses, setCourses] = useState([]);
+  const [enrolledIds, setEnrolledIds] = useState(new Set());
+  const [enrollingId, setEnrollingId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
@@ -16,18 +20,30 @@ export default function MarketplacePage() {
   const [compareIds, setCompareIds] = useState([]);
   const [compareOpen, setCompareOpen] = useState(false);
 
+  const load = async () => {
+    setLoading(true);
+    try {
+      const [{ data }, enrRes] = await Promise.all([
+        supabase.from('courses').select('*').order('featured', { ascending: false }),
+        user?.role === 'trainee'
+          ? api.get('/courses/me/enrollments').catch(() => ({ data: { enrollments: [] } }))
+          : Promise.resolve({ data: { enrollments: [] } }),
+      ]);
+      setCourses(data || []);
+      const ids = new Set(
+        (enrRes?.data?.enrollments || [])
+          .map((e) => e.course?._id || e.course?.id)
+          .filter(Boolean)
+      );
+      setEnrolledIds(ids);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    const load = async () => {
-      setLoading(true);
-      try {
-        const { data } = await supabase.from('courses').select('*').order('featured', { ascending: false });
-        setCourses(data || []);
-      } finally {
-        setLoading(false);
-      }
-    };
     load();
-  }, []);
+  }, [user?._id, user?.id, user?.role]);
 
   const cats = ['All', ...new Set(courses.map((c) => c.category))];
   const filtered = courses.filter(
@@ -44,14 +60,17 @@ export default function MarketplacePage() {
   };
 
   const enroll = async (course) => {
-    const { error } = await supabase.from('enrollments').insert({
-      trainee_id: user?._id || user?.id,
-      course_id: course.id,
-      status: 'active',
-      completion_percentage: 0,
-    });
-    if (error) toast.info('Sign in with a verified Supabase Auth account to persist enrollments.');
-    else toast.success(`Enrolled in "${course.title}"!`);
+    if (enrollingId) return;
+    setEnrollingId(course.id);
+    try {
+      const res = await api.post(`/courses/${course.id}/enroll`);
+      toast.success(res.data?.message || `Enrolled in "${course.title}"!`);
+      setEnrolledIds((prev) => new Set([...prev, course.id]));
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    } finally {
+      setEnrollingId(null);
+    }
   };
 
   const comparedCourses = courses.filter((c) => compareIds.includes(c.id));
@@ -111,9 +130,23 @@ export default function MarketplacePage() {
                   {picked ? '✓ Selected' : 'Compare'}
                 </button>
                 {user?.role === 'trainee' && (
-                  <button type="button" onClick={() => enroll(c)} className="btn-emerald flex-1 !py-1.5 text-xs">
-                    Enroll
-                  </button>
+                  enrolledIds.has(c.id) ? (
+                    <Link
+                      to={`/trainee/courses/${c.id}`}
+                      className="btn-secondary flex-1 !border-emerald-300 !bg-emerald-50 !py-1.5 text-xs !text-emerald-700 hover:!bg-emerald-100"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" /> Enrolled
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={enrollingId === c.id}
+                      onClick={() => enroll(c)}
+                      className="btn-emerald flex-1 !py-1.5 text-xs"
+                    >
+                      {enrollingId === c.id ? 'Enrolling...' : 'Enroll'}
+                    </button>
+                  )
                 )}
               </div>
             </div>
