@@ -3,436 +3,39 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
-  Award,
-  BadgeCheck,
-  BookOpen,
-  Bot,
-  CheckCircle2,
-  ClipboardCheck,
-  GraduationCap,
-  Grid,
-  LayoutDashboard,
   Maximize2,
   Minimize2,
   Pause,
   Play,
   RotateCcw,
-  ShieldCheck,
   SkipBack,
   SkipForward,
   Subtitles,
-  TrendingUp,
-  Users,
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import virtualClassroom from '../assets/virtual-classroom.jpg';
+import promoAi from '../assets/promo-scene-ai.jpg';
+import promoTrainer from '../assets/promo-scene-trainer.jpg';
+import promoAnalytics from '../assets/promo-scene-analytics.jpg';
+import promoCerts from '../assets/promo-scene-certs.jpg';
 import { useLanguage } from '../context/LanguageContext';
 
-const SCENE_DURATION_MS = 9000;
+const SCENE_DURATION_MS = 7500;
 const SPEECH_LANG = { en: 'en-US', hi: 'hi-IN', or: 'or-IN' };
 
-/* ================= LIVE INTERACTIVE MOCK: TRAINEE ================= */
-function TraineeLiveScene() {
-  const nav = [
-    { icon: LayoutDashboard, label: 'Dashboard', active: true },
-    { icon: BookOpen, label: 'My Courses' },
-    { icon: ClipboardCheck, label: 'Assessments' },
-    { icon: Bot, label: 'AI Assistant & Voice' },
-    { icon: Award, label: 'Certificates' },
-  ];
-  const courses = [
-    { name: 'Applied AI Foundations', pct: 100, color: '#3aa17e' },
-    { name: 'Data Analytics & Dashboards', pct: 100, color: '#3aa17e' },
-    { name: 'Digital Leadership', pct: 100, color: '#4f46e5' },
-  ];
-  return (
-    <div className="flex h-full w-full overflow-hidden rounded-xl bg-[#f6f7fb] text-slate-900 shadow-2xl">
-      {/* Mini sidebar */}
-      <aside className="hidden w-36 shrink-0 flex-col bg-[#1b1c19] p-3 text-slate-200 sm:flex md:w-44">
-        <div className="mb-3 flex items-center gap-1.5">
-          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#3aa17e] text-[10px] font-black text-white">C</span>
-          <span className="text-[11px] font-extrabold tracking-tight text-white">CAPACITY</span>
-        </div>
-        <span className="mb-2 inline-block w-fit rounded-full bg-[#3aa17e]/20 px-2 py-0.5 text-[9px] font-bold uppercase text-[#5ee3b4]">
-          Trainee
-        </span>
-        <div className="space-y-1">
-          {nav.map((n) => {
-            const Icon = n.icon;
-            return (
-              <div
-                key={n.label}
-                className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-[10px] font-semibold ${
-                  n.active ? 'bg-[#f58a1f] text-white' : 'text-slate-300'
-                }`}
-              >
-                <Icon className="h-3 w-3 shrink-0" />
-                <span className="truncate">{n.label}</span>
-              </div>
-            );
-          })}
-        </div>
-        <div className="mt-auto rounded-lg bg-white/5 p-2 text-[9px]">
-          <p className="font-bold text-white">Aarav Mehta</p>
-          <p className="truncate text-slate-400">aarav.mehta@learner.io</p>
-        </div>
-      </aside>
-
-      {/* Main dashboard content */}
-      <div className="flex-1 overflow-hidden p-3 sm:p-4">
-        <div className="mb-2.5 flex items-center justify-between rounded-xl bg-[#1d1e1b] px-3 py-2 text-white">
-          <div>
-            <p className="text-[9px] font-bold uppercase tracking-wider text-[#5ee3b4]">Trainee Hub</p>
-            <p className="text-xs font-extrabold sm:text-sm">Welcome back, Aarav!</p>
-          </div>
-          <span className="rounded-full bg-[#3aa17e]/25 px-2 py-0.5 text-[9px] font-bold text-[#5ee3b4]">
-            Live Demo
-          </span>
-        </div>
-
-        {/* KPI cards */}
-        <div className="mb-2.5 grid grid-cols-4 gap-2">
-          {[
-            { label: 'Enrolled', val: '3', c: 'text-indigo-600' },
-            { label: 'Completed', val: '2', c: 'text-emerald-600' },
-            { label: 'Avg Score', val: '95%', c: 'text-sky-600' },
-            { label: 'Certs', val: '2', c: 'text-amber-600' },
-          ].map((k, i) => (
-            <motion.div
-              key={k.label}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 * i }}
-              className="rounded-lg border border-slate-200 bg-white p-2 text-center shadow-sm"
-            >
-              <p className="text-[8px] font-bold uppercase text-slate-400 sm:text-[9px]">{k.label}</p>
-              <p className={`text-sm font-black sm:text-lg ${k.c}`}>{k.val}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Lower split: Progress bars + Live AI Tutor chat */}
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm">
-            <p className="mb-2 text-[10px] font-bold text-slate-800">Course Completion</p>
-            <div className="space-y-2">
-              {courses.map((c, idx) => (
-                <div key={c.name}>
-                  <div className="mb-0.5 flex justify-between text-[9px] font-semibold">
-                    <span className="truncate text-slate-700">{c.name}</span>
-                    <span className="text-emerald-600">{c.pct}%</span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${c.pct}%` }}
-                      transition={{ duration: 1.1, delay: 0.35 + idx * 0.25 }}
-                      className="h-full rounded-full"
-                      style={{ backgroundColor: c.color }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="hidden flex-col justify-between rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm sm:flex">
-            <p className="mb-1.5 flex items-center gap-1 text-[10px] font-bold text-slate-800">
-              <Bot className="h-3 w-3 text-indigo-600" /> AI Assistant & Voice
-            </p>
-            <div className="space-y-1.5 text-[9px]">
-              <motion.div
-                initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.0 }}
-                className="ml-auto w-fit rounded-lg bg-indigo-600 px-2 py-1 font-semibold text-white"
-              >
-                Quiz me on ML basics!
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.9 }}
-                className="rounded-lg bg-slate-100 px-2 py-1 text-slate-700"
-              >
-                <strong>Q1:</strong> Best metric for imbalanced data? → <strong>F1-Score</strong>
-              </motion.div>
-            </div>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 2.8 }}
-              className="mt-1.5 flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-700"
-            >
-              <CheckCircle2 className="h-3 w-3" /> Passed AI Assessment: 95% (19/20)
-            </motion.div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ================= LIVE INTERACTIVE MOCK: TRAINER ================= */
-function TrainerLiveScene() {
-  const nav = [
-    { icon: LayoutDashboard, label: 'Dashboard' },
-    { icon: BookOpen, label: 'My Courses' },
-    { icon: Users, label: 'Trainee Mgmt', active: true },
-    { icon: BadgeCheck, label: 'Skill Verification' },
-    { icon: ClipboardCheck, label: 'Assessments' },
-  ];
-  const trainees = [
-    { name: 'Aarav Mehta', course: 'Applied AI', pct: 100, score: '95%', status: 'Completed' },
-    { name: 'Siddharth Joshi', course: 'Applied AI', pct: 90, score: '85%', status: 'Active' },
-    { name: 'Diya Patel', course: 'MERN Stack', pct: 100, score: '90%', status: 'Completed' },
-  ];
-  return (
-    <div className="flex h-full w-full overflow-hidden rounded-xl bg-[#f6f7fb] text-slate-900 shadow-2xl">
-      <aside className="hidden w-36 shrink-0 flex-col bg-[#1b1c19] p-3 text-slate-200 sm:flex md:w-44">
-        <div className="mb-3 flex items-center gap-1.5">
-          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#f58a1f] text-[10px] font-black text-white">C</span>
-          <span className="text-[11px] font-extrabold tracking-tight text-white">CAPACITY</span>
-        </div>
-        <span className="mb-2 inline-block w-fit rounded-full bg-[#f58a1f]/25 px-2 py-0.5 text-[9px] font-bold uppercase text-[#f9b932]">
-          Trainer
-        </span>
-        <div className="space-y-1">
-          {nav.map((n) => {
-            const Icon = n.icon;
-            return (
-              <div
-                key={n.label}
-                className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-[10px] font-semibold ${
-                  n.active ? 'bg-[#f58a1f] text-white' : 'text-slate-300'
-                }`}
-              >
-                <Icon className="h-3 w-3 shrink-0" />
-                <span className="truncate">{n.label}</span>
-              </div>
-            );
-          })}
-        </div>
-        <div className="mt-auto rounded-lg bg-white/5 p-2 text-[9px]">
-          <p className="font-bold text-white">Dr. Ananya Sharma</p>
-          <p className="truncate text-slate-400">Lead AI Trainer</p>
-        </div>
-      </aside>
-
-      <div className="flex-1 overflow-hidden p-3 sm:p-4">
-        <div className="mb-2.5 flex items-center justify-between rounded-xl bg-[#1d1e1b] px-3 py-2 text-white">
-          <div>
-            <p className="text-[9px] font-bold uppercase tracking-wider text-[#f9b932]">Trainer Studio</p>
-            <p className="text-xs font-extrabold sm:text-sm">Cohort Performance & Verification</p>
-          </div>
-          <span className="rounded-full bg-[#f58a1f]/25 px-2 py-0.5 text-[9px] font-bold text-[#f9b932]">
-            Live Data
-          </span>
-        </div>
-
-        {/* Live table */}
-        <div className="mb-2.5 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="grid grid-cols-5 bg-slate-50 px-3 py-1.5 text-[9px] font-bold uppercase text-slate-500">
-            <span className="col-span-2">Trainee</span>
-            <span>Course</span>
-            <span>Score</span>
-            <span>Status</span>
-          </div>
-          <div className="divide-y divide-slate-100">
-            {trainees.map((t, i) => (
-              <motion.div
-                key={t.name}
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.35 + i * 0.3 }}
-                className="grid grid-cols-5 items-center px-3 py-2 text-[10px]"
-              >
-                <span className="col-span-2 truncate font-bold text-slate-900">{t.name}</span>
-                <span className="truncate text-slate-600">{t.course}</span>
-                <span className="font-extrabold text-indigo-700">{t.score}</span>
-                <span
-                  className={`w-fit rounded-full px-2 py-0.5 text-[8px] font-bold ${
-                    t.status === 'Completed'
-                      ? 'bg-emerald-100 text-emerald-700'
-                      : 'bg-amber-100 text-amber-800'
-                  }`}
-                >
-                  {t.status}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Animated Skill Verification Approval */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5 }}
-          className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2.5"
-        >
-          <div className="flex items-center gap-2">
-            <BadgeCheck className="h-5 w-5 shrink-0 text-emerald-600" />
-            <div>
-              <p className="text-[10px] font-bold text-slate-900">Skill Verification Approved</p>
-              <p className="text-[9px] text-slate-600">Aarav Mehta • Python & Machine Learning (Project Verified)</p>
-            </div>
-          </div>
-          <motion.span
-            initial={{ scale: 0.6 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 2.1, type: 'spring' }}
-            className="shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[9px] font-bold text-white"
-          >
-            Verified ✓
-          </motion.span>
-        </motion.div>
-      </div>
-    </div>
-  );
-}
-
-/* ================= LIVE INTERACTIVE MOCK: ADMIN ================= */
-function AdminLiveScene({ stats }) {
-  const nav = [
-    { icon: LayoutDashboard, label: 'Dashboard', active: true },
-    { icon: Grid, label: 'Skills Heatmap' },
-    { icon: TrendingUp, label: 'Training ROI' },
-    { icon: Users, label: 'User Mgmt' },
-    { icon: ShieldCheck, label: 'Credentials' },
-  ];
-  const heatmap = [
-    'bg-emerald-500', 'bg-emerald-400', 'bg-amber-400', 'bg-emerald-500', 'bg-rose-400',
-    'bg-emerald-400', 'bg-amber-400', 'bg-emerald-500', 'bg-amber-300', 'bg-emerald-500',
-    'bg-amber-400', 'bg-emerald-500', 'bg-rose-400', 'bg-emerald-400', 'bg-emerald-500',
-  ];
-  return (
-    <div className="flex h-full w-full overflow-hidden rounded-xl bg-[#f6f7fb] text-slate-900 shadow-2xl">
-      <aside className="hidden w-36 shrink-0 flex-col bg-[#1b1c19] p-3 text-slate-200 sm:flex md:w-44">
-        <div className="mb-3 flex items-center gap-1.5">
-          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-600 text-[10px] font-black text-white">C</span>
-          <span className="text-[11px] font-extrabold tracking-tight text-white">CAPACITY</span>
-        </div>
-        <span className="mb-2 inline-block w-fit rounded-full bg-indigo-500/25 px-2 py-0.5 text-[9px] font-bold uppercase text-indigo-300">
-          Admin
-        </span>
-        <div className="space-y-1">
-          {nav.map((n) => {
-            const Icon = n.icon;
-            return (
-              <div
-                key={n.label}
-                className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-[10px] font-semibold ${
-                  n.active ? 'bg-[#f58a1f] text-white' : 'text-slate-300'
-                }`}
-              >
-                <Icon className="h-3 w-3 shrink-0" />
-                <span className="truncate">{n.label}</span>
-              </div>
-            );
-          })}
-        </div>
-        <div className="mt-auto rounded-lg bg-white/5 p-2 text-[9px]">
-          <p className="font-bold text-white">Platform Admin</p>
-          <p className="truncate text-slate-400">Full Governance</p>
-        </div>
-      </aside>
-
-      <div className="flex-1 overflow-hidden p-3 sm:p-4">
-        <div className="mb-2.5 flex items-center justify-between rounded-xl bg-[#1d1e1b] px-3 py-2 text-white">
-          <div>
-            <p className="text-[9px] font-bold uppercase tracking-wider text-indigo-300">Admin Command</p>
-            <p className="text-xs font-extrabold sm:text-sm">Live Organizational Overview</p>
-          </div>
-          <span className="rounded-full bg-emerald-500/25 px-2 py-0.5 text-[9px] font-bold text-[#5ee3b4]">
-            Supabase Live
-          </span>
-        </div>
-
-        {/* Live Supabase KPIs */}
-        <div className="mb-2.5 grid grid-cols-4 gap-2">
-          {[
-            { label: 'Trainees', val: stats.totalTrainees ?? 10, c: 'text-sky-600' },
-            { label: 'Trainers', val: stats.totalTrainers ?? 5, c: 'text-indigo-600' },
-            { label: 'Courses', val: stats.availableCourses ?? 8, c: 'text-emerald-600' },
-            { label: 'Certs', val: stats.certificationsIssued ?? 6, c: 'text-amber-600' },
-          ].map((k, i) => (
-            <motion.div
-              key={k.label}
-              initial={{ opacity: 0, scale: 0.88 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.15 * i }}
-              className="rounded-lg border border-slate-200 bg-white p-2 text-center shadow-sm"
-            >
-              <p className="text-[8px] font-bold uppercase text-slate-400 sm:text-[9px]">{k.label}</p>
-              <p className={`text-sm font-black sm:text-lg ${k.c}`}>{k.val}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Skills Heatmap + User Approval */}
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm">
-            <p className="mb-1.5 text-[10px] font-bold text-slate-800">Org Skills Heatmap</p>
-            <div className="grid grid-cols-5 gap-1">
-              {heatmap.map((cls, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.06 * idx }}
-                  className={`h-5 rounded ${cls}`}
-                />
-              ))}
-            </div>
-            <div className="mt-1.5 flex items-center gap-2 text-[8px] font-semibold text-slate-500">
-              <span className="flex items-center gap-1"><i className="h-2 w-2 rounded bg-emerald-500" />Strong</span>
-              <span className="flex items-center gap-1"><i className="h-2 w-2 rounded bg-amber-400" />Moderate</span>
-              <span className="flex items-center gap-1"><i className="h-2 w-2 rounded bg-rose-400" />Gap</span>
-            </div>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.1 }}
-            className="hidden flex-col justify-between rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm sm:flex"
-          >
-            <p className="text-[10px] font-bold text-slate-800">Pending Approval Queue</p>
-            <div className="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5 text-[9px]">
-              <div>
-                <p className="font-bold text-slate-900">Karan Malhotra</p>
-                <p className="text-slate-500">Trainee • Registered</p>
-              </div>
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 2.0 }}
-                className="rounded-md bg-emerald-600 px-2 py-0.5 font-bold text-white"
-              >
-                Approve ✓
-              </motion.span>
-            </div>
-            <p className="text-[9px] font-semibold text-emerald-700">
-              ● All 72 Postgres tables protected with RLS
-            </p>
-          </motion.div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/login' }) {
+export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/register' }) {
   const { language } = useLanguage();
   const containerRef = useRef(null);
   const timerRef = useRef(null);
   const tickRef = useRef(null);
 
-  const [playing, setPlaying] = useState(true);
+  const [started, setStarted] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [ended, setEnded] = useState(false);
   const [sceneIdx, setSceneIdx] = useState(0);
-  const [sceneProgress, setSceneProgress] = useState(0);
-  const [muted, setMuted] = useState(true); // Start muted cleanly so browsers allow autoplay without nagging
+  const [sceneProgress, setSceneProgress] = useState(0); // 0..1
+  const [muted, setMuted] = useState(false);
   const [showCaptions, setShowCaptions] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -443,35 +46,148 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/login' }) {
     const certs = stats.certificationsIssued ?? 6;
     return [
       {
-        id: 'trainee',
-        label: 'Trainee Example',
-        role: 'Aarav Mehta',
-        icon: BookOpen,
+        id: 'intro',
+        chapter: '01 • Overview',
+        title: 'Capacity Connect',
+        headline: 'Empowering Skills. Transforming Careers.',
+        image: virtualClassroom,
+        zoomFrom: 1.0,
+        zoomTo: 1.1,
         accent: '#3aa17e',
         narration:
-          'Example 1 — Trainee Workspace: Aarav Mehta enrolls in courses, tracks completion bars live, chats with the AI Assistant and Voice Tutor, and scores 95% on server-graded assessments.',
+          'Welcome to Capacity Connect — a unified, AI-powered digital learning and workforce capacity building platform connecting trainees, trainers, and administrators.',
+      },
+      {
+        id: 'trainee',
+        chapter: '02 • Trainee Workspace',
+        title: 'AI Learning & Voice Tutor',
+        headline: 'Learn, Practice & Track Real Progress',
+        image: promoAi,
+        zoomFrom: 1.08,
+        zoomTo: 1.0,
+        accent: '#6366f1',
+        narration:
+          'Trainees explore curated courses, complete timed assessments with auto-save and instant server-side scoring, chat with the AI Assistant and Voice Tutor, and monitor mastery analytics.',
       },
       {
         id: 'trainer',
-        label: 'Trainer Example',
-        role: 'Dr. Ananya Sharma',
-        icon: GraduationCap,
+        chapter: '03 • Trainer Studio',
+        title: 'Guided Mentorship & Skills',
+        headline: 'Verify Competencies & Lead Live Sessions',
+        image: promoTrainer,
+        zoomFrom: 1.0,
+        zoomTo: 1.09,
         accent: '#f58a1f',
         narration:
-          'Example 2 — Trainer Studio: Dr. Ananya Sharma monitors cohort scores in real time inside Trainee Management and approves verified Python and Machine Learning skills.',
+          'Expert trainers manage cohorts, conduct live sessions with QR attendance, share structured resources, and verify practical learner competencies from one clean workspace.',
       },
       {
         id: 'admin',
-        label: 'Admin Example',
-        role: 'Platform Administrator',
-        icon: ShieldCheck,
-        accent: '#6366f1',
-        narration: `Example 3 — Admin Command Center: View live Supabase metrics across ${t} trainees, ${tr} trainers, ${c} courses, and ${certs} certificates, plus organizational skills heatmaps and user approvals.`,
+        chapter: '04 • Admin Command',
+        title: 'Workforce Intelligence & ROI',
+        headline: 'Data-Backed Decisions Across Every Team',
+        image: promoAnalytics,
+        zoomFrom: 1.07,
+        zoomTo: 1.0,
+        accent: '#14b8a6',
+        narration:
+          'Administrators track live Supabase metrics, organizational skills heatmaps, training ROI, dropout risk alerts, and workforce scenario plans in real time.',
+      },
+      {
+        id: 'certs',
+        chapter: '05 • Verified Credentials',
+        title: 'QR-Verified Certifications',
+        headline: 'Tamper-Evident Achievements You Can Share',
+        image: promoCerts,
+        zoomFrom: 1.0,
+        zoomTo: 1.08,
+        accent: '#f59e0b',
+        narration:
+          'Every completed course issues a unique digital certificate and verifiable skill credential with a QR code anyone can authenticate publicly in a single click.',
+      },
+      {
+        id: 'impact',
+        chapter: '06 • Live Impact',
+        title: 'Built For Real Organizations',
+        headline: `${t} Trainees • ${tr} Trainers • ${c} Courses • ${certs} Certificates`,
+        image: virtualClassroom,
+        zoomFrom: 1.05,
+        zoomTo: 1.12,
+        accent: '#3aa17e',
+        isOutro: true,
+        narration: `Today Capacity Connect powers ${t} trainees, ${tr} registered trainers, ${c} courses, and ${certs} issued certifications. Sign up now and launch your workspace.`,
       },
     ];
   }, [stats.totalTrainees, stats.totalTrainers, stats.availableCourses, stats.certificationsIssued]);
 
   const active = scenes[sceneIdx];
+
+  const voicesRef = useRef([]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const loadVoices = () => {
+      voicesRef.current = window.speechSynthesis.getVoices() || [];
+    };
+    loadVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
+    return () => window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
+  }, []);
+
+  const pickFemaleVoice = (targetLang) => {
+    const list = voicesRef.current?.length
+      ? voicesRef.current
+      : typeof window !== 'undefined' && 'speechSynthesis' in window
+        ? window.speechSynthesis.getVoices() || []
+        : [];
+    if (!list.length) return null;
+
+    const langPrefix = (targetLang || 'en-US').toLowerCase().split('-')[0];
+    const femaleHints = [
+      'google uk english female',
+      'aria',
+      'jenny',
+      'neerja',
+      'swara',
+      'heera',
+      'kalpana',
+      'zira',
+      'hazel',
+      'susan',
+      'sonia',
+      'libby',
+      'natasha',
+      'emma',
+      'samantha',
+      'karen',
+      'moira',
+      'tessa',
+      'victoria',
+      'veena',
+      'lekha',
+      'raveena',
+      'aditi',
+      'salli',
+      'joanna',
+      'kendra',
+      'female',
+    ];
+    const maleHints = ['david', 'mark', 'guy', 'george', 'daniel', 'ravi', 'prabhat', 'madhur', 'richard', 'alex', 'fred', 'male'];
+
+    const isFemale = (v) => femaleHints.some((h) => v.name.toLowerCase().includes(h));
+    const isNotMale = (v) => !maleHints.some((h) => v.name.toLowerCase().includes(h));
+    const matchesLang = (v) => v.lang?.toLowerCase().startsWith(langPrefix);
+
+    return (
+      list.find((v) => matchesLang(v) && isFemale(v)) ||
+      list.find((v) => matchesLang(v) && isNotMale(v) && /natural|neural|online/i.test(v.name)) ||
+      list.find((v) => v.lang?.toLowerCase().startsWith('en') && isFemale(v)) ||
+      list.find((v) => matchesLang(v) && isNotMale(v)) ||
+      list.find((v) => isFemale(v)) ||
+      list.find((v) => matchesLang(v)) ||
+      list[0]
+    );
+  };
 
   const stopSpeech = () => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -483,8 +199,17 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/login' }) {
     if (muted || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = SPEECH_LANG[language] || 'en-US';
-    u.rate = 0.98;
+    const targetLang = SPEECH_LANG[language] || 'en-US';
+    const voice = pickFemaleVoice(targetLang);
+    if (voice) {
+      u.voice = voice;
+      u.lang = voice.lang || targetLang;
+    } else {
+      u.lang = targetLang;
+    }
+    u.rate = 0.96;
+    u.pitch = 1.08;
+    u.volume = 1;
     window.speechSynthesis.speak(u);
   };
 
@@ -499,10 +224,12 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/login' }) {
     };
   }, []);
 
+  // Drive playback timer & voiceover whenever scene or playing state changes
   useEffect(() => {
     clearTimeout(timerRef.current);
     clearInterval(tickRef.current);
-    if (!playing) {
+
+    if (!playing || !started) {
       stopSpeech();
       return;
     }
@@ -512,21 +239,51 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/login' }) {
 
     const startTime = Date.now();
     tickRef.current = setInterval(() => {
-      setSceneProgress(Math.min(1, (Date.now() - startTime) / SCENE_DURATION_MS));
+      const p = Math.min(1, (Date.now() - startTime) / SCENE_DURATION_MS);
+      setSceneProgress(p);
     }, 80);
 
     timerRef.current = setTimeout(() => {
-      setSceneIdx((i) => (i + 1) % scenes.length);
+      if (sceneIdx < scenes.length - 1) {
+        setSceneIdx((i) => i + 1);
+      } else {
+        setPlaying(false);
+        setEnded(true);
+        setSceneProgress(1);
+      }
     }, SCENE_DURATION_MS);
 
     return () => {
       clearTimeout(timerRef.current);
       clearInterval(tickRef.current);
     };
-  }, [playing, sceneIdx, muted, language]);
+  }, [playing, sceneIdx, started, muted, language]);
 
-  const selectRole = (idx) => {
-    setSceneIdx(idx);
+  const startOrToggle = () => {
+    if (!started || ended) {
+      setStarted(true);
+      setEnded(false);
+      setSceneIdx(0);
+      setSceneProgress(0);
+      setPlaying(true);
+    } else {
+      setPlaying((p) => !p);
+    }
+  };
+
+  const goScene = (idx) => {
+    const clamped = Math.max(0, Math.min(scenes.length - 1, idx));
+    setStarted(true);
+    setEnded(false);
+    setSceneIdx(clamped);
+    setSceneProgress(0);
+    setPlaying(true);
+  };
+
+  const replay = () => {
+    setStarted(true);
+    setEnded(false);
+    setSceneIdx(0);
     setSceneProgress(0);
     setPlaying(true);
   };
@@ -538,156 +295,217 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/login' }) {
     } catch (_) {}
   };
 
+  const totalSecs = Math.round((scenes.length * SCENE_DURATION_MS) / 1000);
+  const currentSecs = Math.min(
+    totalSecs,
+    Math.round(((sceneIdx + sceneProgress) * SCENE_DURATION_MS) / 1000)
+  );
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
   return (
     <div
       ref={containerRef}
-      className="mx-auto mb-16 max-w-5xl overflow-hidden rounded-[2rem] border-4 border-white/10 bg-[#141512] p-4 shadow-2xl sm:p-6"
+      className="relative mx-auto mb-16 max-w-5xl overflow-hidden rounded-[2rem] border-4 border-white/10 bg-[#141512] shadow-2xl"
     >
-      {/* Top Role Switcher Tabs */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
-          {scenes.map((s, idx) => {
-            const Icon = s.icon;
-            const isSel = idx === sceneIdx;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => selectRole(idx)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide transition ${
-                  isSel
-                    ? 'text-white shadow-md'
-                    : 'border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
-                }`}
-                style={isSel ? { backgroundColor: s.accent } : undefined}
-              >
-                <Icon className="h-3.5 w-3.5" /> {s.label}
-              </button>
-            );
-          })}
-        </div>
-        <Link to={ctaTo} className="inline-flex items-center gap-1 text-xs font-bold text-[#fff1ce] hover:text-[#f58a1f]">
-          Try Live Workspace <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
-
-      {/* Live Animated Role Workspace Frame */}
-      <div className="relative h-[300px] w-full overflow-hidden rounded-2xl bg-[#1b1c19] sm:h-[360px]">
+      <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#141512]">
+        {/* Animated AI-generated scene layer with smooth Ken Burns zoom */}
         <AnimatePresence mode="wait">
           <motion.div
             key={active.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.4 }}
-            className="h-full w-full p-2 sm:p-3"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7 }}
+            className="absolute inset-0"
           >
-            {active.id === 'trainee' && <TraineeLiveScene />}
-            {active.id === 'trainer' && <TrainerLiveScene />}
-            {active.id === 'admin' && <AdminLiveScene stats={stats} />}
+            <motion.img
+              src={active.image}
+              alt={active.title}
+              initial={{ scale: active.zoomFrom }}
+              animate={{ scale: playing ? active.zoomTo : active.zoomFrom }}
+              transition={{ duration: SCENE_DURATION_MS / 1000, ease: 'linear' }}
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25" />
           </motion.div>
         </AnimatePresence>
-      </div>
 
-      {/* Caption strip */}
-      {showCaptions && (
-        <p className="mt-3 rounded-xl bg-white/5 px-4 py-2 text-center text-xs font-medium text-slate-200">
-          {active.narration}
-        </p>
-      )}
-
-      {/* Playback controls */}
-      <div className="mt-3 flex flex-col gap-2">
-        <div className="flex gap-1.5">
-          {scenes.map((s, idx) => {
-            const pct = idx < sceneIdx ? 100 : idx === sceneIdx ? sceneProgress * 100 : 0;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => selectRole(idx)}
-                className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/20 transition hover:h-2"
-                aria-label={`View ${s.label}`}
-              >
-                <div
-                  className="h-full rounded-full"
-                  style={{ width: `${pct}%`, backgroundColor: s.accent }}
-                />
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center justify-between text-white">
-          <div className="flex items-center gap-2">
+        {/* Idle poster overlay before first play */}
+        {!started && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/25 px-4 text-center">
             <button
               type="button"
-              onClick={() => selectRole((sceneIdx - 1 + scenes.length) % scenes.length)}
-              className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10"
-              aria-label="Previous role"
+              onClick={startOrToggle}
+              className="group flex h-20 w-20 items-center justify-center rounded-full bg-white/95 text-[#1d1e1b] shadow-2xl transition hover:scale-110 hover:bg-[#f58a1f] hover:text-white"
+              aria-label="Play AI-narrated Capacity Connect walkthrough video"
             >
-              <SkipBack className="h-4 w-4" />
+              <Play className="ml-1 h-8 w-8 fill-current" />
             </button>
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f58a1f] text-white transition hover:bg-[#e07810]"
-              aria-label={playing ? 'Pause walkthrough' : 'Play walkthrough'}
-            >
-              {playing ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4 fill-current" />}
-            </button>
-            <button
-              type="button"
-              onClick={() => selectRole((sceneIdx + 1) % scenes.length)}
-              className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10"
-              aria-label="Next role"
-            >
-              <SkipForward className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => selectRole(0)}
-              className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10"
-              aria-label="Restart"
-              title="Restart walkthrough"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
-            <span className="ml-1 text-[11px] font-semibold text-slate-400">
-              {sceneIdx + 1} / {scenes.length} • {active.role}
+            <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#fff1ce] backdrop-blur">
+              Watch AI Walkthrough Video • {fmt(totalSecs)}
             </span>
           </div>
+        )}
 
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setShowCaptions((c) => !c)}
-              className={`rounded-lg p-1.5 ${showCaptions ? 'bg-white/15 text-[#f9b932]' : 'text-slate-400 hover:bg-white/10'}`}
-              title="Toggle description"
+        {/* Active Video HUD */}
+        {started && (
+          <>
+            {/* Top chapter bar */}
+            <div className="absolute left-5 right-5 top-4 flex items-center justify-between gap-2">
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow"
+                style={{ backgroundColor: active.accent }}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full bg-white ${playing ? 'animate-pulse' : ''}`} />
+                {active.chapter}
+              </span>
+              <span className="rounded-full bg-black/55 px-3 py-1 text-[11px] font-bold text-slate-200 backdrop-blur">
+                AI Generated Scenes • Female Voiceover
+              </span>
+            </div>
+
+            {/* Center/lower title & outro CTA */}
+            <motion.div
+              key={`txt-${active.id}`}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className={`absolute left-6 right-6 text-white sm:left-10 sm:right-10 ${
+                active.isOutro ? 'bottom-28 sm:bottom-32' : 'bottom-24 sm:bottom-28'
+              }`}
             >
-              <Subtitles className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (!muted) stopSpeech();
-                setMuted((m) => !m);
-              }}
-              className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10"
-              title={muted ? 'Turn on AI voiceover' : 'Mute voiceover'}
-            >
-              {muted ? <VolumeX className="h-4 w-4 text-slate-400" /> : <Volume2 className="h-4 w-4 text-[#5ee3b4]" />}
-            </button>
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10"
-              title="Fullscreen"
-            >
-              {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-            </button>
-          </div>
-        </div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#f9b932]">
+                {active.title}
+              </p>
+              <h3 className="font-display-bold mt-1 text-xl uppercase leading-tight drop-shadow sm:text-3xl md:text-4xl">
+                {active.headline}
+              </h3>
+
+              {active.isOutro && (
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Link to={ctaTo} className="btn-orange !py-2.5 !px-5 text-xs">
+                    Get Started Free <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={replay}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold text-white backdrop-blur hover:bg-white/20"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" /> Replay Video
+                  </button>
+                </div>
+              )}
+            </motion.div>
+
+            {/* Synced caption strip */}
+            {showCaptions && (
+              <div className="pointer-events-none absolute bottom-14 left-6 right-6 flex justify-center sm:bottom-16">
+                <p className="max-w-3xl rounded-xl bg-black/70 px-4 py-1.5 text-center text-[11px] font-medium text-slate-100 backdrop-blur sm:text-xs">
+                  {active.narration}
+                </p>
+              </div>
+            )}
+
+            {/* Bottom cinema control bar */}
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/95 to-black/40 px-4 pb-3 pt-3 sm:px-6">
+              {/* Segmented clickable scrubber */}
+              <div className="mb-2.5 flex gap-1.5">
+                {scenes.map((s, idx) => {
+                  const pct = idx < sceneIdx ? 100 : idx === sceneIdx ? sceneProgress * 100 : 0;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => goScene(idx)}
+                      className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/25 transition hover:h-2"
+                      aria-label={`Jump to ${s.title}`}
+                    >
+                      <div
+                        className="h-full rounded-full bg-[#3aa17e]"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between gap-3 text-white">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <button
+                    type="button"
+                    onClick={() => goScene(sceneIdx - 1)}
+                    disabled={sceneIdx === 0}
+                    className="rounded-lg p-1.5 text-slate-200 hover:bg-white/15 disabled:opacity-40"
+                    aria-label="Previous scene"
+                  >
+                    <SkipBack className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={startOrToggle}
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f58a1f] text-white transition hover:bg-[#e07810]"
+                    aria-label={playing ? 'Pause video' : 'Play video'}
+                  >
+                    {playing ? (
+                      <Pause className="h-4 w-4" />
+                    ) : ended ? (
+                      <RotateCcw className="h-4 w-4" />
+                    ) : (
+                      <Play className="ml-0.5 h-4 w-4 fill-current" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goScene(sceneIdx + 1)}
+                    disabled={sceneIdx >= scenes.length - 1}
+                    className="rounded-lg p-1.5 text-slate-200 hover:bg-white/15 disabled:opacity-40"
+                    aria-label="Next scene"
+                  >
+                    <SkipForward className="h-4 w-4" />
+                  </button>
+                  <span className="ml-1 font-mono text-[11px] font-semibold text-slate-300">
+                    {fmt(currentSecs)} / {fmt(totalSecs)}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setShowCaptions((c) => !c)}
+                    className={`rounded-lg p-1.5 transition ${
+                      showCaptions ? 'bg-white/20 text-[#f9b932]' : 'text-slate-300 hover:bg-white/15'
+                    }`}
+                    aria-label="Toggle captions"
+                    title="Toggle subtitles"
+                  >
+                    <Subtitles className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!muted) stopSpeech();
+                      setMuted((m) => !m);
+                    }}
+                    className="rounded-lg p-1.5 text-slate-200 hover:bg-white/15"
+                    aria-label={muted ? 'Unmute narration' : 'Mute narration'}
+                    title={muted ? 'Unmute AI voiceover' : 'Mute AI voiceover'}
+                  >
+                    {muted ? <VolumeX className="h-4 w-4 text-rose-400" /> : <Volume2 className="h-4 w-4 text-[#5ee3b4]" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    className="rounded-lg p-1.5 text-slate-200 hover:bg-white/15"
+                    aria-label="Toggle fullscreen"
+                    title="Fullscreen"
+                  >
+                    {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
