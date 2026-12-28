@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, Edit3, Plus, Trash2, Users } from 'lucide-react';
+import { BookOpen, Edit3, Plus, Radio, Trash2, Users, Video } from 'lucide-react';
 import api, { getErrorMessage } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { Badge, EmptyState, LoadingState, Modal, PageHeader } from '../../components/UIPrimitives';
@@ -26,6 +26,55 @@ export default function TrainerCoursesPage({ openCreate = false }) {
   const [form, setForm] = useState(EMPTY_COURSE);
   const [thumbnailFile, setThumbnailFile] = useState(null);
   const [saving, setSaving] = useState(false);
+
+  // Module Live & Recorded Video modal state
+  const [videoCourse, setVideoCourse] = useState(null);
+  const [activeModIdx, setActiveModIdx] = useState(0);
+  const [modForm, setModForm] = useState({
+    liveStatus: 'upcoming',
+    liveUrl: '',
+    liveScheduledAt: '',
+    recordedUrl: '',
+    recordingDuration: '',
+  });
+  const [savingMod, setSavingMod] = useState(false);
+
+  const openVideoManager = (course, idx = 0) => {
+    const mod = (course.modules || [])[idx];
+    setVideoCourse(course);
+    setActiveModIdx(idx);
+    setModForm({
+      liveStatus: mod?.liveStatus || 'upcoming',
+      liveUrl: mod?.liveUrl || '',
+      liveScheduledAt: mod?.liveScheduledAt ? String(mod.liveScheduledAt).slice(0, 16) : '',
+      recordedUrl: mod?.recordedUrl || '',
+      recordingDuration: mod?.recordingDuration || '',
+    });
+  };
+
+  const handleSaveModuleVideo = async (e) => {
+    e.preventDefault();
+    const mod = (videoCourse?.modules || [])[activeModIdx];
+    if (!videoCourse || !mod) return;
+    setSavingMod(true);
+    try {
+      const modId = mod._id || mod.id;
+      const { data } = await api.put(`/courses/${videoCourse._id}/modules/${modId}/video`, {
+        liveStatus: modForm.liveStatus,
+        liveUrl: modForm.liveUrl,
+        liveScheduledAt: modForm.liveScheduledAt ? new Date(modForm.liveScheduledAt).toISOString() : null,
+        recordedUrl: modForm.recordedUrl,
+        recordingDuration: modForm.recordingDuration,
+      });
+      toast.success(data.message || 'Module live & recording updated! Enrolled trainees notified.');
+      setVideoCourse(null);
+      load();
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    } finally {
+      setSavingMod(false);
+    }
+  };
 
   const load = async () => {
     setLoading(true);
@@ -171,8 +220,17 @@ export default function TrainerCoursesPage({ openCreate = false }) {
                   </span>
                 </div>
               </div>
-              <div className="flex gap-2 border-t border-slate-100 pt-3">
-                <button type="button" onClick={() => startEdit(c)} className="btn-secondary flex-1 !py-1.5 text-xs">
+              <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                {(c.modules || []).length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => openVideoManager(c, 0)}
+                    className="btn-emerald flex-1 !py-1.5 text-xs"
+                  >
+                    <Radio className="h-3.5 w-3.5" /> Live & Video
+                  </button>
+                )}
+                <button type="button" onClick={() => startEdit(c)} className="btn-secondary !py-1.5 !px-3 text-xs">
                   <Edit3 className="h-3.5 w-3.5" /> Edit
                 </button>
                 <button type="button" onClick={() => handleDelete(c._id)} className="btn-secondary !py-1.5 !px-3 text-xs text-rose-600 hover:bg-rose-50">
@@ -295,6 +353,106 @@ export default function TrainerCoursesPage({ openCreate = false }) {
             </button>
           </div>
         </form>
+      </Modal>
+
+      {/* Trainer Module Live & Recorded Video Modal */}
+      <Modal
+        open={Boolean(videoCourse)}
+        onClose={() => setVideoCourse(null)}
+        title={`Live & Recorded Videos — ${videoCourse?.title || ''}`}
+      >
+        {videoCourse && (
+          <form onSubmit={handleSaveModuleVideo} className="space-y-4">
+            <div>
+              <label className="dash-label">Select Course Module</label>
+              <select
+                value={activeModIdx}
+                onChange={(e) => openVideoManager(videoCourse, Number(e.target.value))}
+                className="dash-input"
+              >
+                {(videoCourse.modules || []).map((m, i) => (
+                  <option key={m._id || m.id || i} value={i}>
+                    {i + 1}. {m.title} ({m.liveStatus || 'upcoming'})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="dash-label">Live Session Status</label>
+                <select
+                  value={modForm.liveStatus}
+                  onChange={(e) => setModForm((f) => ({ ...f, liveStatus: e.target.value }))}
+                  className="dash-input"
+                >
+                  <option value="live">LIVE NOW (Notifies trainees)</option>
+                  <option value="upcoming">Upcoming Live</option>
+                  <option value="ended">Live Ended (Replay Ready)</option>
+                </select>
+              </div>
+              <div>
+                <label className="dash-label">Scheduled Date & Time</label>
+                <input
+                  type="datetime-local"
+                  value={modForm.liveScheduledAt}
+                  onChange={(e) => setModForm((f) => ({ ...f, liveScheduledAt: e.target.value }))}
+                  className="dash-input"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="dash-label">1. Live Video Room URL (Jitsi / Meet / Zoom)</label>
+              <input
+                type="url"
+                value={modForm.liveUrl}
+                onChange={(e) => setModForm((f) => ({ ...f, liveUrl: e.target.value }))}
+                placeholder="https://meet.jit.si/CapacityConnect-..."
+                className="dash-input"
+              />
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="sm:col-span-2">
+                <label className="dash-label">2. Recorded Video URL (YouTube / MP4)</label>
+                <input
+                  type="url"
+                  value={modForm.recordedUrl}
+                  onChange={(e) => setModForm((f) => ({ ...f, recordedUrl: e.target.value }))}
+                  placeholder="https://www.youtube.com/watch?v=..."
+                  className="dash-input"
+                />
+              </div>
+              <div>
+                <label className="dash-label">Duration</label>
+                <input
+                  type="text"
+                  value={modForm.recordingDuration}
+                  onChange={(e) => setModForm((f) => ({ ...f, recordingDuration: e.target.value }))}
+                  placeholder="19:13"
+                  className="dash-input"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+              {modForm.liveUrl && (
+                <a href={modForm.liveUrl} target="_blank" rel="noreferrer" className="btn-secondary !py-2 text-xs">
+                  <Video className="h-3.5 w-3.5 text-rose-600" /> Host Live Room
+                </a>
+              )}
+              <div className="ml-auto flex gap-2">
+                <button type="button" onClick={() => setVideoCourse(null)} className="btn-secondary">
+                  Cancel
+                </button>
+                <button type="submit" disabled={savingMod} className="btn-emerald">
+                  {savingMod ? 'Saving...' : 'Save & Notify Trainees'}
+                </button>
+              </div>
+            </div>
+          </form>
+        )}
       </Modal>
     </div>
   );

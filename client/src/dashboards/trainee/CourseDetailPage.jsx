@@ -8,8 +8,27 @@ import {
   Clock,
   ExternalLink,
   FileText,
+  Play,
+  Radio,
   Video,
 } from 'lucide-react';
+
+const toEmbedUrl = (raw) => {
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    if (u.hostname.includes('youtube.com')) {
+      const v = u.searchParams.get('v');
+      if (v) return `https://www.youtube-nocookie.com/embed/${v}?rel=0`;
+      if (u.pathname.startsWith('/embed/')) return raw;
+    }
+    if (u.hostname === 'youtu.be') {
+      const id = u.pathname.replace('/', '');
+      if (id) return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+    }
+  } catch (_) {}
+  return null;
+};
 import api, { getErrorMessage, resolveMediaUrl } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { Avatar, Badge, LoadingState, StarRating } from '../../components/UIPrimitives';
@@ -20,6 +39,7 @@ export default function CourseDetailPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [openRecId, setOpenRecId] = useState(null);
 
   const load = async () => {
     try {
@@ -185,39 +205,154 @@ export default function CourseDetailPage() {
             )}
           </div>
 
-          {/* Modules */}
+          {/* Modules with Live Video Session + Recorded Video + Trainer Connection */}
           <div className="dash-card">
-            <h2 className="text-base font-bold text-slate-900">Course Modules</h2>
-            <div className="mt-3 space-y-2.5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-bold text-slate-900">Course Modules — Live & Recorded Classes</h2>
+              <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+                <Avatar name={course.trainer?.fullName} src={course.trainer?.avatarUrl} size="sm" />
+                <span>Instructor: {course.trainer?.fullName}</span>
+              </div>
+            </div>
+            <div className="mt-3 space-y-4">
               {(course.modules || []).length === 0 ? (
                 <p className="text-sm text-slate-500">No structured modules added yet.</p>
               ) : (
                 course.modules.map((mod, idx) => {
-                  const completed = doneModules.has(String(mod._id));
+                  const modId = String(mod._id || mod.id || idx);
+                  const completed = doneModules.has(modId);
+                  const isLive = mod.liveStatus === 'live';
+                  const recOpen = openRecId === modId;
+                  const embedUrl = toEmbedUrl(mod.recordedUrl);
+                  const isDirectVideo = mod.recordedUrl && /\.(mp4|webm|ogg)(\?|$)/i.test(mod.recordedUrl);
+
                   return (
                     <div
-                      key={mod._id || idx}
-                      className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-4 py-3"
+                      key={modId}
+                      className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
                     >
-                      <div>
-                        <p className="text-sm font-bold text-slate-900">
-                          {idx + 1}. {mod.title}
-                        </p>
-                        <p className="text-xs text-slate-500">{mod.durationMinutes} min</p>
+                      {/* Module Header */}
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-4 py-3">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="text-sm font-bold text-slate-900">
+                              {idx + 1}. {mod.title}
+                            </p>
+                            {isLive ? (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                                <Radio className="h-3 w-3 animate-pulse" /> Live Now
+                              </span>
+                            ) : mod.liveStatus === 'ended' ? (
+                              <Badge tone="slate">Live Ended</Badge>
+                            ) : (
+                              <Badge tone="indigo">Upcoming Live</Badge>
+                            )}
+                          </div>
+                          <p className="mt-0.5 text-xs text-slate-500">
+                            {mod.durationMinutes} min • Hosted by <strong className="text-slate-700">{course.trainer?.fullName}</strong>
+                            {mod.liveScheduledAt && (
+                              <> • {new Date(mod.liveScheduledAt).toLocaleString()}</>
+                            )}
+                          </p>
+                        </div>
+
+                        {myEnrollment && (
+                          <button
+                            type="button"
+                            disabled={completed || busy}
+                            onClick={() => markComplete({ moduleId: modId })}
+                            className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                              completed
+                                ? 'bg-emerald-50 text-emerald-700'
+                                : 'bg-indigo-600 text-white hover:bg-indigo-700'
+                            }`}
+                          >
+                            {completed ? '✓ Completed' : 'Mark Done'}
+                          </button>
+                        )}
                       </div>
-                      {myEnrollment && (
-                        <button
-                          type="button"
-                          disabled={completed || busy}
-                          onClick={() => markComplete({ moduleId: mod._id })}
-                          className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                            completed
-                              ? 'bg-emerald-50 text-emerald-700'
-                              : 'bg-indigo-600 text-white hover:bg-indigo-700'
-                          }`}
-                        >
-                          {completed ? '✓ Completed' : 'Mark Done'}
-                        </button>
+
+                      {/* Step 1: Live Video Session | Step 2: Recorded Video */}
+                      <div className="grid gap-3 p-4 sm:grid-cols-2">
+                        {/* Live Video Card */}
+                        <div className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${isLive ? 'border-rose-200 bg-rose-50/60' : 'border-slate-200 bg-slate-50'}`}>
+                          <div className="flex items-center gap-2.5">
+                            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white ${isLive ? 'bg-rose-600' : 'bg-indigo-600'}`}>
+                              <Radio className={`h-4 w-4 ${isLive ? 'animate-pulse' : ''}`} />
+                            </div>
+                            <div>
+                              <p className="text-xs font-bold text-slate-900">1. Live Video Session</p>
+                              <p className="text-[11px] text-slate-500">
+                                {isLive ? `Live with ${course.trainer?.fullName}` : 'Trainer-hosted room'}
+                              </p>
+                            </div>
+                          </div>
+                          {mod.liveUrl ? (
+                            <a
+                              href={mod.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold text-white transition ${
+                                isLive ? 'bg-rose-600 hover:bg-rose-700' : 'bg-indigo-600 hover:bg-indigo-700'
+                              }`}
+                            >
+                              {isLive ? 'Join Live' : 'Open Room'}
+                            </a>
+                          ) : (
+                            <span className="text-[11px] text-slate-400">Not scheduled</span>
+                          )}
+                        </div>
+
+                        {/* Recorded Video Card */}
+                        <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                          <div className="flex items-center gap-2.5">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#3aa17e] text-white">
+                              <Video className="h-4 w-4" />
+                            </div>
+                            <div>
+                              <p className="text-xs font-bold text-slate-900">2. Recorded Video</p>
+                              <p className="text-[11px] text-slate-500">
+                                {mod.recordingDuration ? `${mod.recordingDuration} • After live class` : 'On-demand replay'}
+                              </p>
+                            </div>
+                          </div>
+                          {mod.recordedUrl ? (
+                            <button
+                              type="button"
+                              onClick={() => setOpenRecId(recOpen ? null : modId)}
+                              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#3aa17e] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#2f8b6c]"
+                            >
+                              <Play className="h-3 w-3 fill-current" />
+                              {recOpen ? 'Hide' : 'Watch'}
+                            </button>
+                          ) : (
+                            <span className="text-[11px] text-slate-400">Coming soon</span>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Inline Recorded Video Player */}
+                      {recOpen && mod.recordedUrl && (
+                        <div className="border-t border-slate-100 bg-[#141512] p-3">
+                          {embedUrl ? (
+                            <iframe
+                              src={embedUrl}
+                              title={`${mod.title} recorded lecture`}
+                              className="aspect-video w-full rounded-xl"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                            />
+                          ) : isDirectVideo ? (
+                            <video src={mod.recordedUrl} controls className="aspect-video w-full rounded-xl bg-black" />
+                          ) : (
+                            <div className="flex items-center justify-between rounded-xl bg-white/10 p-4 text-xs text-white">
+                              <span>Recorded video link ready:</span>
+                              <a href={mod.recordedUrl} target="_blank" rel="noreferrer" className="btn-emerald !py-1.5 text-xs">
+                                Open Recording <ExternalLink className="h-3 w-3" />
+                              </a>
+                            </div>
+                          )}
+                        </div>
                       )}
                     </div>
                   );

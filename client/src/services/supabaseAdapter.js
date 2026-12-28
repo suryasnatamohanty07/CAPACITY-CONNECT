@@ -550,6 +550,22 @@ export const handleSupabaseRequest = async (config) => {
       }
     }
 
+    if (url.match(/^\/courses\/[^/]+\/modules\/[^/]+\/video$/) && method === 'put') {
+      const parts = url.split('/');
+      const courseId = parts[2];
+      const moduleId = parts[4];
+      try {
+        const res = await callCourseEnroll('update_module_video', {
+          courseId,
+          moduleId,
+          moduleUpdate: body,
+        }, currentUser);
+        return ok(res);
+      } catch (err) {
+        return fail(err.status || 400, err.message || 'Could not update module video settings.');
+      }
+    }
+
     if (url.match(/^\/courses\/[^/]+$/) && method === 'get') {
       const cid = url.split('/')[2];
       const [cRes, rRes, aRes, fRes, trainerMap, enrData] = await Promise.all([
