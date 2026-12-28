@@ -8,6 +8,7 @@ import {
   Clock,
   ExternalLink,
   FileText,
+  History,
   Play,
   Radio,
   Video,
@@ -95,7 +96,8 @@ export default function CourseDetailPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
-  const [openRecId, setOpenRecId] = useState(null);
+  const [activeVideo, setActiveVideo] = useState(null); // { modId, key, title, url, isLiveReplay }
+  const [watchedPrevKeys, setWatchedPrevKeys] = useState(new Set());
 
   const load = async () => {
     try {
@@ -285,9 +287,12 @@ export default function CourseDetailPage() {
                   const modId = String(mod._id || mod.id || idx);
                   const completed = doneModules.has(modId);
                   const isLive = mod.liveStatus === 'live';
-                  const recOpen = openRecId === modId;
-                  const ytId = extractYouTubeId(mod.recordedUrl);
-                  const isDirectVideo = mod.recordedUrl && /\.(mp4|webm|ogg)(\?|$)/i.test(mod.recordedUrl);
+                  const prevVideos = Array.isArray(mod.previousVideos) ? mod.previousVideos : [];
+                  const activeForMod = activeVideo?.modId === modId ? activeVideo : null;
+                  const activeYtId = extractYouTubeId(activeForMod?.url);
+                  const activeIsDirect = activeForMod?.url && /\.(mp4|webm|ogg)(\?|$)/i.test(activeForMod.url);
+                  const liveReplayKey = `${modId}:live-replay`;
+                  const isReplayOpen = activeForMod?.key === liveReplayKey;
 
                   return (
                     <div
@@ -364,73 +369,179 @@ export default function CourseDetailPage() {
                           )}
                         </div>
 
-                        {/* Recorded Video Card */}
-                        <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                        {/* Recorded Video of THIS Live Class */}
+                        <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
                           <div className="flex items-center gap-2.5">
                             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#3aa17e] text-white">
                               <Video className="h-4 w-4" />
                             </div>
                             <div>
-                              <p className="text-xs font-bold text-slate-900">2. Recorded Video</p>
-                              <p className="text-[11px] text-slate-500">
-                                {mod.recordingDuration ? `${mod.recordingDuration} • After live class` : 'On-demand replay'}
+                              <p className="text-xs font-bold text-slate-900">2. Recording of This Live Video</p>
+                              <p className="text-[11px] text-slate-600">
+                                {mod.recordingDuration ? `${mod.recordingDuration} • ` : ''}
+                                {isLive ? 'Replay of live session (updates post-class)' : mod.liveStatus === 'ended' ? 'Full live session replay' : 'Same live class replay'}
                               </p>
                             </div>
                           </div>
                           {mod.recordedUrl ? (
                             <button
                               type="button"
-                              onClick={() => setOpenRecId(recOpen ? null : modId)}
+                              onClick={() =>
+                                setActiveVideo(
+                                  isReplayOpen
+                                    ? null
+                                    : {
+                                        modId,
+                                        key: liveReplayKey,
+                                        title: mod.liveRecordingTitle || `Live Session Replay: ${mod.title}`,
+                                        url: mod.recordedUrl,
+                                        isLiveReplay: true,
+                                      }
+                                )
+                              }
                               className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#3aa17e] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#2f8b6c]"
                             >
                               <Play className="h-3 w-3 fill-current" />
-                              {recOpen ? 'Hide' : 'Watch'}
+                              {isReplayOpen ? 'Hide' : 'Watch Replay'}
                             </button>
                           ) : (
-                            <span className="text-[11px] text-slate-400">Coming soon</span>
+                            <span className="text-[11px] text-slate-400">After live ends</span>
                           )}
                         </div>
                       </div>
 
-                      {/* Inline Recorded Video Player (auto-marks Done when video ends) */}
-                      {recOpen && mod.recordedUrl && (
+                      {/* 3. Previous Videos Taught */}
+                      {prevVideos.length > 0 && (
+                        <div className="border-t border-slate-100 bg-slate-50/60 px-4 py-3">
+                          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-600">
+                            <History className="h-3.5 w-3.5 text-indigo-600" />
+                            3. Previous Videos Taught ({prevVideos.length})
+                          </p>
+                          <div className="space-y-2">
+                            {prevVideos.map((pv, pIdx) => {
+                              const pvKey = `${modId}:prev:${pv.id || pIdx}`;
+                              const isPvOpen = activeForMod?.key === pvKey;
+                              const isPvWatched = watchedPrevKeys.has(pvKey);
+                              return (
+                                <div
+                                  key={pvKey}
+                                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2"
+                                >
+                                  <div className="min-w-0">
+                                    <p className="truncate text-xs font-bold text-slate-800">{pv.title}</p>
+                                    <p className="text-[11px] text-slate-500">
+                                      {pv.duration || 'Recorded'}
+                                      {pv.taughtAt ? ` • Taught ${pv.taughtAt}` : ''}
+                                      {pv.instructor ? ` • ${pv.instructor}` : ''}
+                                      {isPvWatched && (
+                                        <span className="ml-2 font-bold text-emerald-600">✓ Watched</span>
+                                      )}
+                                    </p>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setActiveVideo(
+                                        isPvOpen
+                                          ? null
+                                          : {
+                                              modId,
+                                              key: pvKey,
+                                              title: pv.title,
+                                              url: pv.url,
+                                              isLiveReplay: false,
+                                            }
+                                      )
+                                    }
+                                    className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                                      isPvOpen
+                                        ? 'bg-indigo-700 text-white'
+                                        : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+                                    }`}
+                                  >
+                                    <Play className="h-3 w-3 fill-current" />
+                                    {isPvOpen ? 'Hide' : 'Watch'}
+                                  </button>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Inline Player for Live Session Replay or Previous Taught Video */}
+                      {activeForMod && (
                         <div className="border-t border-slate-100 bg-[#141512] p-3">
-                          {ytId ? (
+                          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+                            <span className="text-xs font-bold text-white">
+                              {activeForMod.isLiveReplay ? '🔴 Live Session Replay: ' : '📚 Previous Video: '}
+                              {activeForMod.title}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setActiveVideo(null)}
+                              className="text-[11px] font-semibold text-slate-300 hover:text-white"
+                            >
+                              Close player
+                            </button>
+                          </div>
+                          {activeYtId ? (
                             <YouTubeModulePlayer
-                              videoId={ytId}
-                              title={`${mod.title} recorded lecture`}
-                              onEnded={() => handleVideoEnded(modId)}
+                              key={activeForMod.key}
+                              videoId={activeYtId}
+                              title={activeForMod.title}
+                              onEnded={() => {
+                                if (activeForMod.isLiveReplay) handleVideoEnded(modId);
+                                else {
+                                  setWatchedPrevKeys((prev) => new Set([...prev, activeForMod.key]));
+                                  toast.success('Previous lecture marked as Watched!');
+                                }
+                              }}
                             />
-                          ) : isDirectVideo ? (
+                          ) : activeIsDirect ? (
                             <video
-                              src={mod.recordedUrl}
+                              key={activeForMod.key}
+                              src={activeForMod.url}
                               controls
-                              onEnded={() => handleVideoEnded(modId)}
+                              onEnded={() => {
+                                if (activeForMod.isLiveReplay) handleVideoEnded(modId);
+                                else {
+                                  setWatchedPrevKeys((prev) => new Set([...prev, activeForMod.key]));
+                                  toast.success('Previous lecture marked as Watched!');
+                                }
+                              }}
                               className="aspect-video w-full rounded-xl bg-black"
                             />
                           ) : (
                             <div className="flex items-center justify-between rounded-xl bg-white/10 p-4 text-xs text-white">
-                              <span>Recorded video link ready:</span>
+                              <span>Video link ready:</span>
                               <a
-                                href={mod.recordedUrl}
+                                href={activeForMod.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                onClick={() => handleVideoEnded(modId)}
+                                onClick={() => {
+                                  if (activeForMod.isLiveReplay) handleVideoEnded(modId);
+                                  else setWatchedPrevKeys((prev) => new Set([...prev, activeForMod.key]));
+                                }}
                                 className="btn-emerald !py-1.5 text-xs"
                               >
-                                Open Recording <ExternalLink className="h-3 w-3" />
+                                Open Video <ExternalLink className="h-3 w-3" />
                               </a>
                             </div>
                           )}
                           <p className="mt-2 flex items-center justify-between px-1 text-[11px] text-slate-300">
                             <span>
-                              {completed
-                                ? '✓ Module completed — progress saved to Supabase.'
-                                : myEnrollment
-                                  ? 'Finish watching this video to automatically mark this module as Done.'
-                                  : 'Enroll in this course to automatically track completion.'}
+                              {activeForMod.isLiveReplay
+                                ? completed
+                                  ? '✓ Module completed — progress saved to Supabase.'
+                                  : myEnrollment
+                                    ? 'Finish watching the live class recording to automatically mark this module as Done.'
+                                    : 'Enroll in this course to automatically track completion.'
+                                : watchedPrevKeys.has(activeForMod.key)
+                                  ? '✓ You finished watching this previous taught lecture.'
+                                  : 'Watch this earlier class anytime to strengthen your fundamentals.'}
                             </span>
-                            {myEnrollment && !completed && (
+                            {activeForMod.isLiveReplay && myEnrollment && !completed && (
                               <button
                                 type="button"
                                 disabled={busy}

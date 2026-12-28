@@ -37,7 +37,11 @@ export default function TrainerCoursesPage({ openCreate = false }) {
     liveScheduledAt: '',
     recordedUrl: '',
     recordingDuration: '',
+    previousVideos: [],
   });
+  const [newPrevTitle, setNewPrevTitle] = useState('');
+  const [newPrevUrl, setNewPrevUrl] = useState('');
+  const [newPrevDuration, setNewPrevDuration] = useState('');
   const [savingMod, setSavingMod] = useState(false);
 
   const openVideoManager = (course, idx = 0) => {
@@ -50,7 +54,31 @@ export default function TrainerCoursesPage({ openCreate = false }) {
       liveScheduledAt: mod?.liveScheduledAt ? String(mod.liveScheduledAt).slice(0, 16) : '',
       recordedUrl: mod?.recordedUrl || '',
       recordingDuration: mod?.recordingDuration || '',
+      previousVideos: Array.isArray(mod?.previousVideos) ? mod.previousVideos : [],
     });
+    setNewPrevTitle('');
+    setNewPrevUrl('');
+    setNewPrevDuration('');
+  };
+
+  const addPreviousVideo = () => {
+    if (!newPrevTitle.trim() || !newPrevUrl.trim()) return;
+    setModForm((f) => ({
+      ...f,
+      previousVideos: [
+        ...(f.previousVideos || []),
+        {
+          id: `pv-${Date.now()}`,
+          title: newPrevTitle.trim(),
+          url: newPrevUrl.trim(),
+          duration: newPrevDuration.trim() || '15:00',
+          taughtAt: new Date().toISOString().slice(0, 10),
+        },
+      ],
+    }));
+    setNewPrevTitle('');
+    setNewPrevUrl('');
+    setNewPrevDuration('');
   };
 
   const handleSaveModuleVideo = async (e) => {
@@ -66,8 +94,9 @@ export default function TrainerCoursesPage({ openCreate = false }) {
         liveScheduledAt: modForm.liveScheduledAt ? new Date(modForm.liveScheduledAt).toISOString() : null,
         recordedUrl: modForm.recordedUrl,
         recordingDuration: modForm.recordingDuration,
+        previousVideos: modForm.previousVideos || [],
       });
-      toast.success(data.message || 'Module live & recording updated! Enrolled trainees notified.');
+      toast.success(data.message || 'Live session replay & previous videos updated!');
       setVideoCourse(null);
       load();
     } catch (err) {
@@ -416,7 +445,7 @@ export default function TrainerCoursesPage({ openCreate = false }) {
 
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="sm:col-span-2">
-                <label className="dash-label">2. Recorded Video URL (YouTube / MP4)</label>
+                <label className="dash-label">2. Recording of This Live Video (Replay URL)</label>
                 <input
                   type="url"
                   value={modForm.recordedUrl}
@@ -434,6 +463,62 @@ export default function TrainerCoursesPage({ openCreate = false }) {
                   placeholder="19:13"
                   className="dash-input"
                 />
+              </div>
+            </div>
+
+            {/* 3. Previous Videos Taught */}
+            <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <p className="text-xs font-bold text-slate-800">
+                3. Previous Videos Taught ({(modForm.previousVideos || []).length})
+              </p>
+              {(modForm.previousVideos || []).map((pv, i) => (
+                <div key={pv.id || i} className="flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-1.5 text-xs">
+                  <span className="truncate font-medium text-slate-700">
+                    {pv.title} <span className="text-slate-400">({pv.duration || '15:00'})</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setModForm((f) => ({
+                        ...f,
+                        previousVideos: f.previousVideos.filter((_, idx) => idx !== i),
+                      }))
+                    }
+                    className="text-rose-600 hover:underline"
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+              <div className="grid gap-2 pt-1 sm:grid-cols-12">
+                <input
+                  type="text"
+                  value={newPrevTitle}
+                  onChange={(e) => setNewPrevTitle(e.target.value)}
+                  placeholder="Previous class title..."
+                  className="dash-input !py-1.5 text-xs sm:col-span-5"
+                />
+                <input
+                  type="url"
+                  value={newPrevUrl}
+                  onChange={(e) => setNewPrevUrl(e.target.value)}
+                  placeholder="YouTube/MP4 URL..."
+                  className="dash-input !py-1.5 text-xs sm:col-span-4"
+                />
+                <input
+                  type="text"
+                  value={newPrevDuration}
+                  onChange={(e) => setNewPrevDuration(e.target.value)}
+                  placeholder="14:20"
+                  className="dash-input !py-1.5 text-xs sm:col-span-2"
+                />
+                <button
+                  type="button"
+                  onClick={addPreviousVideo}
+                  className="btn-primary !px-2 !py-1.5 text-xs sm:col-span-1"
+                >
+                  +
+                </button>
               </div>
             </div>
 
