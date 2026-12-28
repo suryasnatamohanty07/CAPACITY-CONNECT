@@ -180,7 +180,6 @@ export default function AIAssistantPage() {
     <div className="space-y-4">
       <PageHeader
         title="AI Learning & Voice Assistant"
-        description="Unified multilingual chat and live voice tutor powered by Capacity Connect's Supabase Edge Function."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={engineMode === 'live_llm' ? 'emerald' : 'sky'}>

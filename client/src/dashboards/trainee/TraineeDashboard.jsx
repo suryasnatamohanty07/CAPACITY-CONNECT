@@ -50,7 +50,7 @@ const NAV_ITEMS = [
   { group: 'Learning', to: '/trainee/marketplace', label: 'Training Marketplace', icon: ShoppingBag },
   { group: 'Learning', to: '/trainee/assessments', label: 'Assessments', icon: ClipboardCheck },
   { group: 'AI Intelligence', to: '/trainee/career-paths', label: 'Career Path Explorer', icon: RouteIcon },
-  { group: 'AI Intelligence', to: '/trainee/profile-intel', label: 'AI Profile Intel', icon: FileSearch },
+  { group: 'AI Intelligence', to: '/trainee/profile-intel', label: 'Profile Intel', icon: FileSearch },
   { group: 'AI Intelligence', to: '/trainee/assistant', label: 'AI Assistant & Voice', icon: Bot },
   { group: 'AI Intelligence', to: '/trainee/readiness', label: 'Career Readiness', icon: Gauge },
   { group: 'Growth & Community', to: '/trainee/opportunities', label: 'Internal Opportunities', icon: Briefcase },

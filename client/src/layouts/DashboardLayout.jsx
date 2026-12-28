@@ -11,18 +11,15 @@ import {
   User as UserIcon,
   X,
   CheckCheck,
-  Globe,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { BrandLogo } from '../components/BrandElements';
 import { Avatar } from '../components/UIPrimitives';
 import { useAuth } from '../context/AuthContext';
-import { useLanguage } from '../context/LanguageContext';
 import api from '../services/api';
 
 export default function DashboardLayout({ navItems, roleLabel, children }) {
   const { user, logout } = useAuth();
-  const { language, setLanguage, languages, t } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -263,23 +260,6 @@ export default function DashboardLayout({ navItems, roleLabel, children }) {
 
           {/* Actions */}
           <div className="flex items-center gap-2.5">
-            {/* Multilingual Switcher (EN / HI / OR) */}
-            <div className="hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 sm:flex">
-              <Globe className="h-4 w-4 text-indigo-600" />
-              <select
-                value={language}
-                onChange={(e) => setLanguage(e.target.value)}
-                aria-label="Select interface language"
-                className="bg-transparent text-xs font-bold text-slate-700 focus:outline-none"
-              >
-                {languages.map((l) => (
-                  <option key={l.code} value={l.code}>
-                    {l.native}
-                  </option>
-                ))}
-              </select>
-            </div>
-
             {/* Notifications Bell */}
             <div className="relative" ref={notifRef}>
               <button
