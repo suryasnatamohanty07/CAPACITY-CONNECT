@@ -1,0 +1,39 @@
+AARAV MEHTA
+Email: aarav.mehta@learner.io | Phone: +91 98765 43210
+Target Role: AI Engineer
+Location: Bhubaneswar, India
+GitHub: https://github.com/aarav-mehta-demo | LinkedIn: https://linkedin.com/in/aarav-mehta-demo
+
+PROFESSIONAL SUMMARY
+Motivated B.Tech Computer Science graduate and trainee focused on building reliable AI applications, REST APIs, and executive data dashboards. Experienced in Python, Machine Learning, React, and SQL with strong problem-solving and team collaboration skills.
+
+EDUCATION
+B.Tech in Computer Science and Engineering (2022 - 2026)
+National Institute of Technology, Rourkela | CGPA: 8.6 / 10
+
+WORK EXPERIENCE
+AI & Full-Stack Engineering Intern (May 2025 - Aug 2025)
+CivicTech Analytics Lab
+- Built an NLP document classification pipeline using Python and Scikit-learn, improving triage speed by 35%.
+- Developed interactive React and Tailwind CSS analytics dashboards connected to PostgreSQL and Supabase APIs.
+- Collaborated in an agile team of 4 engineers to write unit tests, REST endpoints, and technical documentation.
+
+TECHNICAL SKILLS
+Python, Machine Learning, Deep Learning, Natural Language Processing, SQL, PostgreSQL, JavaScript, React, Node.js, REST API, Docker, Git, AWS, Data Analytics, Statistics
+
+SOFT SKILLS
+Communication, Problem Solving, Team Collaboration, Leadership, Time Management
+
+PROJECTS
+1. AI-Based Healthcare Triage Assistant
+   - Engineered a Python and Machine Learning assistant that summarizes patient symptoms and recommends triage priority.
+   - Tech Stack: Python, FastAPI, Scikit-learn, React, Docker, Supabase
+
+2. Capacity Connect Executive Analytics Dashboard
+   - Designed role-based analytics dashboards displaying course completion, assessment trends, and cohort readiness.
+   - Tech Stack: React, Vite, Tailwind CSS, Recharts, SQL, Node.js
+
+CERTIFICATIONS
+- AWS Certified Cloud Practitioner (2025)
+- Capacity Connect Applied Artificial Intelligence Foundations (2026)
+- Capacity Connect Data Analytics & Executive Dashboards (2026)
