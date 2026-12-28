@@ -1,0 +1,436 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ArrowRight,
+  Maximize2,
+  Minimize2,
+  Pause,
+  Play,
+  RotateCcw,
+  SkipBack,
+  SkipForward,
+  Subtitles,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import virtualClassroom from '../assets/virtual-classroom.jpg';
+import promoAi from '../assets/promo-scene-ai.jpg';
+import promoTrainer from '../assets/promo-scene-trainer.jpg';
+import promoAnalytics from '../assets/promo-scene-analytics.jpg';
+import promoCerts from '../assets/promo-scene-certs.jpg';
+import { useLanguage } from '../context/LanguageContext';
+
+const SCENE_DURATION_MS = 7500;
+const SPEECH_LANG = { en: 'en-US', hi: 'hi-IN', or: 'or-IN' };
+
+export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/register' }) {
+  const { language } = useLanguage();
+  const containerRef = useRef(null);
+  const timerRef = useRef(null);
+  const tickRef = useRef(null);
+
+  const [started, setStarted] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const [sceneIdx, setSceneIdx] = useState(0);
+  const [sceneProgress, setSceneProgress] = useState(0); // 0..1
+  const [muted, setMuted] = useState(false);
+  const [showCaptions, setShowCaptions] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const scenes = useMemo(() => {
+    const t = stats.totalTrainees ?? 10;
+    const tr = stats.totalTrainers ?? 5;
+    const c = stats.availableCourses ?? 8;
+    const certs = stats.certificationsIssued ?? 6;
+    return [
+      {
+        id: 'intro',
+        chapter: '01 • Overview',
+        title: 'Capacity Connect',
+        headline: 'Empowering Skills. Transforming Careers.',
+        image: virtualClassroom,
+        zoomFrom: 1.0,
+        zoomTo: 1.1,
+        accent: '#3aa17e',
+        narration:
+          'Welcome to Capacity Connect — a unified, AI-powered digital learning and workforce capacity building platform connecting trainees, trainers, and administrators.',
+      },
+      {
+        id: 'trainee',
+        chapter: '02 • Trainee Workspace',
+        title: 'AI Learning & Voice Tutor',
+        headline: 'Learn, Practice & Track Real Progress',
+        image: promoAi,
+        zoomFrom: 1.08,
+        zoomTo: 1.0,
+        accent: '#6366f1',
+        narration:
+          'Trainees explore curated courses, complete timed assessments with auto-save and instant server-side scoring, chat with the AI Assistant and Voice Tutor, and monitor mastery analytics.',
+      },
+      {
+        id: 'trainer',
+        chapter: '03 • Trainer Studio',
+        title: 'Guided Mentorship & Skills',
+        headline: 'Verify Competencies & Lead Live Sessions',
+        image: promoTrainer,
+        zoomFrom: 1.0,
+        zoomTo: 1.09,
+        accent: '#f58a1f',
+        narration:
+          'Expert trainers manage cohorts, conduct live sessions with QR attendance, share structured resources, and verify practical learner competencies from one clean workspace.',
+      },
+      {
+        id: 'admin',
+        chapter: '04 • Admin Command',
+        title: 'Workforce Intelligence & ROI',
+        headline: 'Data-Backed Decisions Across Every Team',
+        image: promoAnalytics,
+        zoomFrom: 1.07,
+        zoomTo: 1.0,
+        accent: '#14b8a6',
+        narration:
+          'Administrators track live Supabase metrics, organizational skills heatmaps, training ROI, dropout risk alerts, and workforce scenario plans in real time.',
+      },
+      {
+        id: 'certs',
+        chapter: '05 • Verified Credentials',
+        title: 'QR-Verified Certifications',
+        headline: 'Tamper-Evident Achievements You Can Share',
+        image: promoCerts,
+        zoomFrom: 1.0,
+        zoomTo: 1.08,
+        accent: '#f59e0b',
+        narration:
+          'Every completed course issues a unique digital certificate and verifiable skill credential with a QR code anyone can authenticate publicly in a single click.',
+      },
+      {
+        id: 'impact',
+        chapter: '06 • Live Impact',
+        title: 'Built For Real Organizations',
+        headline: `${t} Trainees • ${tr} Trainers • ${c} Courses • ${certs} Certificates`,
+        image: virtualClassroom,
+        zoomFrom: 1.05,
+        zoomTo: 1.12,
+        accent: '#3aa17e',
+        isOutro: true,
+        narration: `Today Capacity Connect powers ${t} trainees, ${tr} registered trainers, ${c} courses, and ${certs} issued certifications. Sign up now and launch your workspace.`,
+      },
+    ];
+  }, [stats.totalTrainees, stats.totalTrainers, stats.availableCourses, stats.certificationsIssued]);
+
+  const active = scenes[sceneIdx];
+
+  const stopSpeech = () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  };
+
+  const speakText = (text) => {
+    if (muted || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = SPEECH_LANG[language] || 'en-US';
+    u.rate = 0.98;
+    window.speechSynthesis.speak(u);
+  };
+
+  useEffect(() => {
+    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs);
+      clearTimeout(timerRef.current);
+      clearInterval(tickRef.current);
+      stopSpeech();
+    };
+  }, []);
+
+  // Drive playback timer & voiceover whenever scene or playing state changes
+  useEffect(() => {
+    clearTimeout(timerRef.current);
+    clearInterval(tickRef.current);
+
+    if (!playing || !started) {
+      stopSpeech();
+      return;
+    }
+
+    setSceneProgress(0);
+    speakText(scenes[sceneIdx].narration);
+
+    const startTime = Date.now();
+    tickRef.current = setInterval(() => {
+      const p = Math.min(1, (Date.now() - startTime) / SCENE_DURATION_MS);
+      setSceneProgress(p);
+    }, 80);
+
+    timerRef.current = setTimeout(() => {
+      if (sceneIdx < scenes.length - 1) {
+        setSceneIdx((i) => i + 1);
+      } else {
+        setPlaying(false);
+        setEnded(true);
+        setSceneProgress(1);
+      }
+    }, SCENE_DURATION_MS);
+
+    return () => {
+      clearTimeout(timerRef.current);
+      clearInterval(tickRef.current);
+    };
+  }, [playing, sceneIdx, started, muted, language]);
+
+  const startOrToggle = () => {
+    if (!started || ended) {
+      setStarted(true);
+      setEnded(false);
+      setSceneIdx(0);
+      setSceneProgress(0);
+      setPlaying(true);
+    } else {
+      setPlaying((p) => !p);
+    }
+  };
+
+  const goScene = (idx) => {
+    const clamped = Math.max(0, Math.min(scenes.length - 1, idx));
+    setStarted(true);
+    setEnded(false);
+    setSceneIdx(clamped);
+    setSceneProgress(0);
+    setPlaying(true);
+  };
+
+  const replay = () => {
+    setStarted(true);
+    setEnded(false);
+    setSceneIdx(0);
+    setSceneProgress(0);
+    setPlaying(true);
+  };
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) await containerRef.current?.requestFullscreen?.();
+      else await document.exitFullscreen?.();
+    } catch (_) {}
+  };
+
+  const totalSecs = Math.round((scenes.length * SCENE_DURATION_MS) / 1000);
+  const currentSecs = Math.min(
+    totalSecs,
+    Math.round(((sceneIdx + sceneProgress) * SCENE_DURATION_MS) / 1000)
+  );
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative mx-auto mb-16 max-w-5xl overflow-hidden rounded-[2rem] border-4 border-white/10 bg-[#141512] shadow-2xl"
+    >
+      <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#141512]">
+        {/* Animated AI-generated scene layer with smooth Ken Burns zoom */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7 }}
+            className="absolute inset-0"
+          >
+            <motion.img
+              src={active.image}
+              alt={active.title}
+              initial={{ scale: active.zoomFrom }}
+              animate={{ scale: playing ? active.zoomTo : active.zoomFrom }}
+              transition={{ duration: SCENE_DURATION_MS / 1000, ease: 'linear' }}
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25" />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Idle poster overlay before first play */}
+        {!started && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/25 px-4 text-center">
+            <button
+              type="button"
+              onClick={startOrToggle}
+              className="group flex h-20 w-20 items-center justify-center rounded-full bg-white/95 text-[#1d1e1b] shadow-2xl transition hover:scale-110 hover:bg-[#f58a1f] hover:text-white"
+              aria-label="Play AI-narrated Capacity Connect walkthrough video"
+            >
+              <Play className="ml-1 h-8 w-8 fill-current" />
+            </button>
+            <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#fff1ce] backdrop-blur">
+              Watch AI Walkthrough Video • {fmt(totalSecs)}
+            </span>
+          </div>
+        )}
+
+        {/* Active Video HUD */}
+        {started && (
+          <>
+            {/* Top chapter bar */}
+            <div className="absolute left-5 right-5 top-4 flex items-center justify-between gap-2">
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow"
+                style={{ backgroundColor: active.accent }}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full bg-white ${playing ? 'animate-pulse' : ''}`} />
+                {active.chapter}
+              </span>
+              <span className="rounded-full bg-black/55 px-3 py-1 text-[11px] font-bold text-slate-200 backdrop-blur">
+                AI Generated Scenes & Voiceover
+              </span>
+            </div>
+
+            {/* Center/lower title & outro CTA */}
+            <motion.div
+              key={`txt-${active.id}`}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className={`absolute left-6 right-6 text-white sm:left-10 sm:right-10 ${
+                active.isOutro ? 'bottom-28 sm:bottom-32' : 'bottom-24 sm:bottom-28'
+              }`}
+            >
+              <p className="text-xs font-bold uppercase tracking-widest text-[#f9b932]">
+                {active.title}
+              </p>
+              <h3 className="font-display-bold mt-1 text-xl uppercase leading-tight drop-shadow sm:text-3xl md:text-4xl">
+                {active.headline}
+              </h3>
+
+              {active.isOutro && (
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Link to={ctaTo} className="btn-orange !py-2.5 !px-5 text-xs">
+                    Get Started Free <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={replay}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold text-white backdrop-blur hover:bg-white/20"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" /> Replay Video
+                  </button>
+                </div>
+              )}
+            </motion.div>
+
+            {/* Synced caption strip */}
+            {showCaptions && (
+              <div className="pointer-events-none absolute bottom-14 left-6 right-6 flex justify-center sm:bottom-16">
+                <p className="max-w-3xl rounded-xl bg-black/70 px-4 py-1.5 text-center text-[11px] font-medium text-slate-100 backdrop-blur sm:text-xs">
+                  {active.narration}
+                </p>
+              </div>
+            )}
+
+            {/* Bottom cinema control bar */}
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/95 to-black/40 px-4 pb-3 pt-3 sm:px-6">
+              {/* Segmented clickable scrubber */}
+              <div className="mb-2.5 flex gap-1.5">
+                {scenes.map((s, idx) => {
+                  const pct = idx < sceneIdx ? 100 : idx === sceneIdx ? sceneProgress * 100 : 0;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => goScene(idx)}
+                      className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/25 transition hover:h-2"
+                      aria-label={`Jump to ${s.title}`}
+                    >
+                      <div
+                        className="h-full rounded-full bg-[#3aa17e]"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between gap-3 text-white">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <button
+                    type="button"
+                    onClick={() => goScene(sceneIdx - 1)}
+                    disabled={sceneIdx === 0}
+                    className="rounded-lg p-1.5 text-slate-200 hover:bg-white/15 disabled:opacity-40"
+                    aria-label="Previous scene"
+                  >
+                    <SkipBack className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={startOrToggle}
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f58a1f] text-white transition hover:bg-[#e07810]"
+                    aria-label={playing ? 'Pause video' : 'Play video'}
+                  >
+                    {playing ? (
+                      <Pause className="h-4 w-4" />
+                    ) : ended ? (
+                      <RotateCcw className="h-4 w-4" />
+                    ) : (
+                      <Play className="ml-0.5 h-4 w-4 fill-current" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goScene(sceneIdx + 1)}
+                    disabled={sceneIdx >= scenes.length - 1}
+                    className="rounded-lg p-1.5 text-slate-200 hover:bg-white/15 disabled:opacity-40"
+                    aria-label="Next scene"
+                  >
+                    <SkipForward className="h-4 w-4" />
+                  </button>
+                  <span className="ml-1 font-mono text-[11px] font-semibold text-slate-300">
+                    {fmt(currentSecs)} / {fmt(totalSecs)}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setShowCaptions((c) => !c)}
+                    className={`rounded-lg p-1.5 transition ${
+                      showCaptions ? 'bg-white/20 text-[#f9b932]' : 'text-slate-300 hover:bg-white/15'
+                    }`}
+                    aria-label="Toggle captions"
+                    title="Toggle subtitles"
+                  >
+                    <Subtitles className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!muted) stopSpeech();
+                      setMuted((m) => !m);
+                    }}
+                    className="rounded-lg p-1.5 text-slate-200 hover:bg-white/15"
+                    aria-label={muted ? 'Unmute narration' : 'Mute narration'}
+                    title={muted ? 'Unmute AI voiceover' : 'Mute AI voiceover'}
+                  >
+                    {muted ? <VolumeX className="h-4 w-4 text-rose-400" /> : <Volume2 className="h-4 w-4 text-[#5ee3b4]" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    className="rounded-lg p-1.5 text-slate-200 hover:bg-white/15"
+                    aria-label="Toggle fullscreen"
+                    title="Fullscreen"
+                  >
+                    {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

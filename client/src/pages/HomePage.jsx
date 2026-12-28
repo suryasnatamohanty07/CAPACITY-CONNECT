@@ -36,7 +36,7 @@ import { Avatar, Badge, Modal } from '../components/UIPrimitives';
 import heroLearner1 from '../assets/hero-learner-1.jpg';
 import heroLearner2 from '../assets/hero-learner-2.jpg';
 import heroLearner3 from '../assets/hero-learner-3.jpg';
-import virtualClassroom from '../assets/virtual-classroom.jpg';
+import PlatformVideoPlayer from '../components/PlatformVideoPlayer';
 
 const SHOWCASE_TABS = [
   {
@@ -625,23 +625,11 @@ export default function HomePage() {
       {/* ================= F. VIRTUAL CLASSROOM SHOWCASE + ANNOUNCEMENTS (DARK GRID) ================= */}
       <section className="bg-chalk-grid py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Generated Virtual Classroom photo card matching reference */}
-          <div className="relative mx-auto mb-16 max-w-5xl overflow-hidden rounded-[2rem] border-4 border-white/10 shadow-2xl">
-            <img
-              src={virtualClassroom}
-              alt="Learner engaging in virtual classroom training"
-              className="aspect-[16/8] w-full object-cover"
-            />
-            <div className="absolute inset-0 flex items-center justify-center bg-black/25">
-              <Link
-                to={isAuthenticated ? `/${user.role}` : '/register'}
-                className="flex h-20 w-20 items-center justify-center rounded-full bg-white/90 text-[#1d1e1b] shadow-2xl transition hover:scale-110 hover:bg-[#f58a1f] hover:text-white"
-                aria-label="Start learning"
-              >
-                <Play className="ml-1 h-8 w-8 fill-current" />
-              </Link>
-            </div>
-          </div>
+          {/* Interactive AI-Narrated Capacity Connect Explainer Video */}
+          <PlatformVideoPlayer
+            stats={homeData.stats}
+            ctaTo={isAuthenticated ? `/${user.role}` : '/register'}
+          />
 
           {/* Latest Announcements */}
           <div className="mb-8 flex items-center gap-3">
