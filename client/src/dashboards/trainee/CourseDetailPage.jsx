@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -13,22 +13,78 @@ import {
   Video,
 } from 'lucide-react';
 
-const toEmbedUrl = (raw) => {
+const extractYouTubeId = (raw) => {
   if (!raw) return null;
   try {
     const u = new URL(raw);
     if (u.hostname.includes('youtube.com')) {
       const v = u.searchParams.get('v');
-      if (v) return `https://www.youtube-nocookie.com/embed/${v}?rel=0`;
-      if (u.pathname.startsWith('/embed/')) return raw;
+      if (v) return v;
+      const parts = u.pathname.split('/embed/');
+      if (parts[1]) return parts[1].split('?')[0];
     }
     if (u.hostname === 'youtu.be') {
-      const id = u.pathname.replace('/', '');
-      if (id) return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+      const id = u.pathname.replace('/', '').split('?')[0];
+      if (id) return id;
     }
   } catch (_) {}
   return null;
 };
+
+let ytApiPromise = null;
+const loadYouTubeAPI = () => {
+  if (typeof window === 'undefined') return Promise.resolve(null);
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise((resolve) => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      prev?.();
+      resolve(window.YT);
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.body.appendChild(tag);
+  });
+  return ytApiPromise;
+};
+
+function YouTubeModulePlayer({ videoId, title, onEnded }) {
+  const hostRef = useRef(null);
+  const endedRef = useRef(onEnded);
+  endedRef.current = onEnded;
+
+  useEffect(() => {
+    let player = null;
+    let active = true;
+    loadYouTubeAPI().then((YT) => {
+      if (!active || !hostRef.current || !YT?.Player) return;
+      player = new YT.Player(hostRef.current, {
+        videoId,
+        width: '100%',
+        height: '100%',
+        playerVars: { rel: 0, modestbranding: 1, origin: window.location.origin },
+        events: {
+          onStateChange: (event) => {
+            if (event.data === 0) {
+              endedRef.current?.();
+            }
+          },
+        },
+      });
+    });
+    return () => {
+      active = false;
+      try { player?.destroy?.(); } catch (_) {}
+    };
+  }, [videoId]);
+
+  return (
+    <div className="aspect-video w-full overflow-hidden rounded-xl bg-black" aria-label={title}>
+      <div ref={hostRef} className="h-full w-full" />
+    </div>
+  );
+}
 import api, { getErrorMessage, resolveMediaUrl } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { Avatar, Badge, LoadingState, StarRating } from '../../components/UIPrimitives';
@@ -80,6 +136,13 @@ export default function CourseDetailPage() {
     } finally {
       setBusy(false);
     }
+  };
+
+  const handleVideoEnded = async (modId) => {
+    if (!myEnrollment) return;
+    if (doneModules.has(String(modId))) return;
+    toast.success('Video completed — marking module as Done!');
+    await markComplete({ moduleId: modId });
   };
 
   const handleClaimCertificate = async () => {
@@ -223,7 +286,7 @@ export default function CourseDetailPage() {
                   const completed = doneModules.has(modId);
                   const isLive = mod.liveStatus === 'live';
                   const recOpen = openRecId === modId;
-                  const embedUrl = toEmbedUrl(mod.recordedUrl);
+                  const ytId = extractYouTubeId(mod.recordedUrl);
                   const isDirectVideo = mod.recordedUrl && /\.(mp4|webm|ogg)(\?|$)/i.test(mod.recordedUrl);
 
                   return (
@@ -331,27 +394,55 @@ export default function CourseDetailPage() {
                         </div>
                       </div>
 
-                      {/* Inline Recorded Video Player */}
+                      {/* Inline Recorded Video Player (auto-marks Done when video ends) */}
                       {recOpen && mod.recordedUrl && (
                         <div className="border-t border-slate-100 bg-[#141512] p-3">
-                          {embedUrl ? (
-                            <iframe
-                              src={embedUrl}
+                          {ytId ? (
+                            <YouTubeModulePlayer
+                              videoId={ytId}
                               title={`${mod.title} recorded lecture`}
-                              className="aspect-video w-full rounded-xl"
-                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                              allowFullScreen
+                              onEnded={() => handleVideoEnded(modId)}
                             />
                           ) : isDirectVideo ? (
-                            <video src={mod.recordedUrl} controls className="aspect-video w-full rounded-xl bg-black" />
+                            <video
+                              src={mod.recordedUrl}
+                              controls
+                              onEnded={() => handleVideoEnded(modId)}
+                              className="aspect-video w-full rounded-xl bg-black"
+                            />
                           ) : (
                             <div className="flex items-center justify-between rounded-xl bg-white/10 p-4 text-xs text-white">
                               <span>Recorded video link ready:</span>
-                              <a href={mod.recordedUrl} target="_blank" rel="noreferrer" className="btn-emerald !py-1.5 text-xs">
+                              <a
+                                href={mod.recordedUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                onClick={() => handleVideoEnded(modId)}
+                                className="btn-emerald !py-1.5 text-xs"
+                              >
                                 Open Recording <ExternalLink className="h-3 w-3" />
                               </a>
                             </div>
                           )}
+                          <p className="mt-2 flex items-center justify-between px-1 text-[11px] text-slate-300">
+                            <span>
+                              {completed
+                                ? '✓ Module completed — progress saved to Supabase.'
+                                : myEnrollment
+                                  ? 'Finish watching this video to automatically mark this module as Done.'
+                                  : 'Enroll in this course to automatically track completion.'}
+                            </span>
+                            {myEnrollment && !completed && (
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => handleVideoEnded(modId)}
+                                className="font-bold text-[#5ee3b4] hover:underline"
+                              >
+                                Mark done now
+                              </button>
+                            )}
+                          </p>
                         </div>
                       )}
                     </div>
