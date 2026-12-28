@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Award,
-  CheckCircle2,
   ClipboardCheck,
   Clock,
   ExternalLink,
@@ -188,7 +187,6 @@ export default function CourseDetailPage() {
               </span>
             </div>
             <h1 className="font-display-bold mt-3 text-2xl uppercase sm:text-3xl">{course.title}</h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">{course.description}</p>
             <div className="mt-4 flex items-center gap-3">
               <Avatar name={course.trainer?.fullName} src={course.trainer?.avatarUrl} size="sm" />
               <span className="text-sm font-semibold text-[#fff1ce]">
@@ -211,16 +209,6 @@ export default function CourseDetailPage() {
                   />
                 </div>
                 <div className="mt-4 space-y-2">
-                  {myEnrollment.completionPercentage < 100 && (
-                    <button
-                      type="button"
-                      disabled={busy}
-                      onClick={() => markComplete({ completionPercentage: 100 })}
-                      className="btn-emerald w-full !py-2 text-xs"
-                    >
-                      Mark Course Completed
-                    </button>
-                  )}
                   <button
                     type="button"
                     disabled={busy}
@@ -247,29 +235,6 @@ export default function CourseDetailPage() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
-          {/* Learning Objectives & Skills */}
-          <div className="dash-card">
-            <h2 className="text-base font-bold text-slate-900">Learning Objectives</h2>
-            <ul className="mt-3 space-y-2">
-              {(course.learningObjectives || []).map((obj, idx) => (
-                <li key={idx} className="flex items-start gap-2 text-sm text-slate-700">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3aa17e]" />
-                  <span>{obj}</span>
-                </li>
-              ))}
-            </ul>
-            {(course.requiredSkills || []).length > 0 && (
-              <div className="mt-4 border-t border-slate-100 pt-4">
-                <p className="mb-2 text-xs font-bold uppercase text-slate-500">Required Skills</p>
-                <div className="flex flex-wrap gap-2">
-                  {course.requiredSkills.map((s) => (
-                    <Badge key={s} tone="indigo">{s}</Badge>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
           {/* Modules with Live Video Session + Recorded Video + Trainer Connection */}
           <div className="dash-card">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
