@@ -17,7 +17,6 @@ import {
   Route as RouteIcon,
   Settings,
   ShoppingBag,
-  Target,
   Trophy,
   User,
   UserPlus,
@@ -32,7 +31,6 @@ import TraineeAssessmentsPage from './TraineeAssessmentsPage';
 import TraineePerformancePage from './TraineePerformancePage';
 import CertificatesPage from './CertificatesPage';
 import FeedbackPage from './FeedbackPage';
-import SkillGapPage from './SkillGapPage';
 import CareerReadinessPage from './CareerReadinessPage';
 import AIAssistantPage from './AIAssistantPage';
 import GamificationPage from './GamificationPage';
@@ -54,7 +52,6 @@ const NAV_ITEMS = [
   { group: 'AI Intelligence', to: '/trainee/career-paths', label: 'Career Path Explorer', icon: RouteIcon },
   { group: 'AI Intelligence', to: '/trainee/profile-intel', label: 'AI Profile Intel', icon: FileSearch },
   { group: 'AI Intelligence', to: '/trainee/assistant', label: 'AI Assistant & Voice', icon: Bot },
-  { group: 'AI Intelligence', to: '/trainee/skill-gap', label: 'AI Skill Analyzer', icon: Target },
   { group: 'AI Intelligence', to: '/trainee/readiness', label: 'Career Readiness', icon: Gauge },
   { group: 'Growth & Community', to: '/trainee/opportunities', label: 'Internal Opportunities', icon: Briefcase },
   { group: 'Growth & Community', to: '/trainee/mentors', label: 'Find a Mentor', icon: UserPlus },
@@ -83,7 +80,6 @@ export default function TraineeDashboard() {
         <Route path="profile-intel" element={<ProfileIntelligencePage />} />
         <Route path="voice-tutor" element={<Navigate to="/trainee/assistant" replace />} />
         <Route path="assistant" element={<AIAssistantPage />} />
-        <Route path="skill-gap" element={<SkillGapPage />} />
         <Route path="readiness" element={<CareerReadinessPage />} />
         <Route path="opportunities" element={<InternalOpportunitiesPage mode="trainee" />} />
         <Route path="mentors" element={<FindMentorPage mode="trainee" />} />
