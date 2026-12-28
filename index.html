@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Capacity Connect — Digital Learning &amp; Capacity Building Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --charcoal: #1d1e1b;
@@ -26,643 +29,1404 @@
       --text: #1d1e1b;
       --muted: #64748b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; color: var(--text); }
-    body { overflow-x: hidden; background: var(--cream); }
-    button, input, select, textarea { font-family: inherit; }
-    a { color: inherit; text-decoration: none; }
 
-    .font-display { font-family: 'Archivo Black', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+    }
+
+    body {
+      overflow-x: hidden;
+      background: var(--cream);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .font-display {
+      font-family: 'Archivo Black', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
     .bg-chalk {
       background-color: var(--charcoal);
       background-image:
-        linear-gradient(rgba(255,255,255,.065) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.065) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, .065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .065) 1px, transparent 1px);
       background-size: 38px 38px;
     }
+
     .bg-chalk-sm {
       background-color: #22231f;
       background-image:
-        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px);
       background-size: 26px 26px;
     }
+
     .bg-cream {
       background-color: var(--cream);
       background-image:
-        linear-gradient(rgba(29,30,27,.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(29,30,27,.03) 1px, transparent 1px);
+        linear-gradient(rgba(29, 30, 27, .03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29, 30, 27, .03) 1px, transparent 1px);
       background-size: 40px 40px;
     }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-    .wave { width: 100%; overflow: hidden; line-height: 0; margin: -1px 0; }
-    .wave svg { display: block; width: 100%; height: 56px; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .wave {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      margin: -1px 0;
+    }
+
+    .wave svg {
+      display: block;
+      width: 100%;
+      height: 56px;
+    }
 
     /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 14px;
-      border: none; cursor: pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
     }
-    .btn:active { transform: scale(.98); }
-    .btn-orange { background: var(--orange); color: #fff; box-shadow: 0 8px 20px rgba(245,138,31,.28); }
-    .btn-orange:hover { background: #e07810; }
-    .btn-emerald { background: var(--emerald); color: #fff; }
-    .btn-emerald:hover { background: var(--emerald-dark); }
-    .btn-indigo { background: var(--indigo); color: #fff; border-radius: 12px; padding: 10px 16px; }
-    .btn-indigo:hover { background: #4338ca; }
-    .btn-dark { background: var(--charcoal); color: var(--cream); }
-    .btn-dark:hover { background: var(--emerald); color: #fff; }
-    .btn-outline-light { background: transparent; color: var(--cream); border: 2px solid rgba(255,241,206,.45); }
-    .btn-outline-light:hover { background: rgba(255,255,255,.1); border-color: var(--cream); }
-    .btn-outline-dark { background: #fff; color: #334155; border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; }
-    .btn-outline-dark:hover { background: #f8fafc; }
+
+    .btn:active {
+      transform: scale(.98);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(245, 138, 31, .28);
+    }
+
+    .btn-orange:hover {
+      background: #e07810;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-dark);
+    }
+
+    .btn-indigo {
+      background: var(--indigo);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+
+    .btn-indigo:hover {
+      background: #4338ca;
+    }
+
+    .btn-dark {
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+
+    .btn-dark:hover {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--cream);
+      border: 2px solid rgba(255, 241, 206, .45);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: var(--cream);
+    }
+
+    .btn-outline-dark {
+      background: #fff;
+      color: #334155;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+    }
+
+    .btn-outline-dark:hover {
+      background: #f8fafc;
+    }
 
     /* Navbar */
-    .navbar { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgba(255,255,255,.1); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-icon { width: 38px; height: 38px; border-radius: 12px; background: rgba(58,161,126,.2); border: 1px solid rgba(58,161,126,.55); display: flex; align-items: center; justify-content: center; }
-    .brand-text { font-family: 'Archivo Black', sans-serif; font-size: 16px; color: #fff; letter-spacing: -.01em; }
-    .brand-text span { color: var(--emerald); }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { font-size: 13px; font-weight: 600; color: #e2e8f0; }
-    .nav-links a:hover { color: #5ee3b4; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    @media (max-width: 900px) { .nav-links { display: none; } }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(58, 161, 126, .2);
+      border: 1px solid rgba(58, 161, 126, .55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 16px;
+      color: #fff;
+      letter-spacing: -.01em;
+    }
+
+    .brand-text span {
+      color: var(--emerald);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .nav-links a:hover {
+      color: #5ee3b4;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+    }
 
     /* Hero */
-    .hero { position: relative; padding: 48px 0 64px; text-align: center; overflow: hidden; }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      letter-spacing: .08em; text-transform: uppercase;
-      color: var(--yellow); background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.15);
+    .hero {
+      position: relative;
+      padding: 48px 0 64px;
+      text-align: center;
+      overflow: hidden;
     }
-    .hero h1 { font-size: clamp(34px, 6vw, 66px); line-height: 1.03; text-transform: uppercase; color: #fff; margin: 18px auto 0; max-width: 900px; }
-    .hero h1 span { color: var(--cream); }
-    .hero p { color: #cbd5e1; max-width: 640px; margin: 18px auto 0; font-size: 16px; line-height: 1.6; }
-    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
-    .motif { position: absolute; pointer-events: none; filter: drop-shadow(0 12px 18px rgba(0,0,0,.35)); }
-    @media (max-width: 820px) { .motif, .hero-num { display: none; } }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      background: rgba(255, 255, 255, .09);
+      border: 1px solid rgba(255, 255, 255, .15);
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 66px);
+      line-height: 1.03;
+      text-transform: uppercase;
+      color: #fff;
+      margin: 18px auto 0;
+      max-width: 900px;
+    }
+
+    .hero h1 span {
+      color: var(--cream);
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 640px;
+      margin: 18px auto 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .motif {
+      position: absolute;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35));
+    }
+
+    @media (max-width: 820px) {
+
+      .motif,
+      .hero-num {
+        display: none;
+      }
+    }
 
     /* Tilted overlapping cards */
-    .hero-cards { display: flex; align-items: flex-end; justify-content: center; margin: 44px auto 0; max-width: 720px; padding: 0 8px; }
-    .tilted-card {
-      border-radius: 26px; border: 4px solid var(--charcoal); overflow: hidden;
-      box-shadow: 0 22px 45px rgba(0,0,0,.45); transition: transform .25s ease, z-index .2s;
-      aspect-ratio: 3/4; background: var(--sky);
+    .hero-cards {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin: 44px auto 0;
+      max-width: 720px;
+      padding: 0 8px;
     }
-    .tilted-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-    .tc-1 { width: 220px; transform: rotate(-6deg); margin-right: -24px; z-index: 1; background: #5293c4; }
-    .tc-2 { width: 245px; z-index: 2; background: var(--orange); }
-    .tc-3 { width: 220px; transform: rotate(6deg); margin-left: -24px; z-index: 1; background: var(--emerald); }
-    .tilted-card:hover { transform: rotate(0deg) scale(1.04); z-index: 5; }
-    @media (max-width: 600px) { .tc-1, .tc-3 { width: 125px; margin-right: -14px; margin-left: -14px; } .tc-2 { width: 150px; } }
+
+    .tilted-card {
+      border-radius: 26px;
+      border: 4px solid var(--charcoal);
+      overflow: hidden;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, .45);
+      transition: transform .25s ease, z-index .2s;
+      aspect-ratio: 3/4;
+      background: var(--sky);
+    }
+
+    .tilted-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .tc-1 {
+      width: 220px;
+      transform: rotate(-6deg);
+      margin-right: -24px;
+      z-index: 1;
+      background: #5293c4;
+    }
+
+    .tc-2 {
+      width: 245px;
+      z-index: 2;
+      background: var(--orange);
+    }
+
+    .tc-3 {
+      width: 220px;
+      transform: rotate(6deg);
+      margin-left: -24px;
+      z-index: 1;
+      background: var(--emerald);
+    }
+
+    .tilted-card:hover {
+      transform: rotate(0deg) scale(1.04);
+      z-index: 5;
+    }
+
+    @media (max-width: 600px) {
+
+      .tc-1,
+      .tc-3 {
+        width: 125px;
+        margin-right: -14px;
+        margin-left: -14px;
+      }
+
+      .tc-2 {
+        width: 150px;
+      }
+    }
 
     /* Sections & Grids */
-    .section { padding: 68px 0; }
-    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
-    .section-head h2 { font-size: clamp(26px, 4vw, 38px); line-height: 1.08; text-transform: uppercase; }
-    .section-sub { font-size: 14px; max-width: 340px; line-height: 1.5; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      max-width: 340px;
+      line-height: 1.5;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .grid-4,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .stat-box {
-      display: flex; align-items: center; gap: 14px; background: var(--cream-soft);
-      border: 2px solid rgba(29,30,27,.1); border-radius: 20px; padding: 18px;
-      box-shadow: 0 6px 20px rgba(29,30,27,.06);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--cream-soft);
+      border: 2px solid rgba(29, 30, 27, .1);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(29, 30, 27, .06);
     }
-    .stat-icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; flex-shrink: 0; }
-    .stat-val { font-family: 'Archivo Black', sans-serif; font-size: 28px; color: var(--charcoal); line-height: 1.05; }
-    .stat-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #57534e; margin-top: 2px; }
+
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .stat-val {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 28px;
+      color: var(--charcoal);
+      line-height: 1.05;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #57534e;
+      margin-top: 2px;
+    }
 
     .feature-card {
-      border-radius: 26px; border: 1px solid rgba(255,255,255,.1); padding: 28px;
-      color: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.22); transition: transform .2s ease;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      padding: 28px;
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .22);
+      transition: transform .2s ease;
     }
-    .feature-card:hover { transform: translateY(-4px); }
-    .feature-card h3 { font-size: 18px; text-transform: uppercase; margin: 16px 0 8px; }
-    .feature-card p { font-size: 13.5px; color: #cbd5e1; line-height: 1.55; }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      text-transform: uppercase;
+      margin: 16px 0 8px;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
 
     /* Tabs Showcase */
-    .tab-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
     .tab-btn {
-      padding: 10px 20px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      letter-spacing: .05em; text-transform: uppercase; cursor: pointer;
-      border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: #e2e8f0;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, .25);
+      background: rgba(255, 255, 255, .06);
+      color: #e2e8f0;
     }
-    .tab-btn.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+    .tab-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
     .showcase-card {
-      background: var(--cream); border-radius: 28px; padding: 36px;
-      display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center;
-      box-shadow: 0 24px 55px rgba(0,0,0,.35);
+      background: var(--cream);
+      border-radius: 28px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, .35);
     }
-    @media (max-width: 820px) { .showcase-card { grid-template-columns: 1fr; padding: 24px; } }
+
+    @media (max-width: 820px) {
+      .showcase-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
 
     /* Course Cards */
     .course-card {
-      background: #fff; border-radius: 24px; border: 1px solid rgba(29,30,27,.08);
-      overflow: hidden; display: flex; flex-direction: column;
-      box-shadow: 0 6px 22px rgba(29,30,27,.06); transition: transform .2s ease;
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid rgba(29, 30, 27, .08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 22px rgba(29, 30, 27, .06);
+      transition: transform .2s ease;
     }
-    .course-card:hover { transform: translateY(-4px); }
-    .course-banner { padding: 20px; color: #fff; min-height: 148px; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .course-banner {
+      padding: 20px;
+      color: #fff;
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     .badge {
-      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
     }
-    .b-glass { background: rgba(255,255,255,.2); color: #fff; }
-    .b-orange { background: var(--orange); color: #fff; }
-    .b-emerald { background: #d1fae5; color: #065f46; }
-    .b-indigo { background: #e0e7ff; color: #3730a3; }
-    .b-sky { background: #e0f2fe; color: #075985; }
-    .b-rose { background: #ffe4e6; color: #be123c; }
-    .b-amber { background: #fef3c7; color: #92400e; }
-    .b-slate { background: #f1f5f9; color: #475569; }
-    .course-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-    .course-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .b-glass {
+      background: rgba(255, 255, 255, .2);
+      color: #fff;
+    }
+
+    .b-orange {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .b-emerald {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .b-indigo {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .b-sky {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .b-rose {
+      background: #ffe4e6;
+      color: #be123c;
+    }
+
+    .b-amber {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .b-slate {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .course-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .course-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
     /* Virtual Video Card */
     .video-frame {
-      position: relative; max-width: 920px; margin: 0 auto 48px;
-      border-radius: 28px; border: 4px solid rgba(255,255,255,.12); overflow: hidden;
-      box-shadow: 0 26px 55px rgba(0,0,0,.45);
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto 48px;
+      border-radius: 28px;
+      border: 4px solid rgba(255, 255, 255, .12);
+      overflow: hidden;
+      box-shadow: 0 26px 55px rgba(0, 0, 0, .45);
     }
-    .video-frame img { width: 100%; aspect-ratio: 16/8; object-fit: cover; display: block; }
+
+    .video-frame img {
+      width: 100%;
+      aspect-ratio: 16/8;
+      object-fit: cover;
+      display: block;
+    }
+
     .play-overlay {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(0,0,0,.22);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .22);
     }
+
     .play-circle {
-      width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,.92);
-      border: none; color: var(--charcoal); font-size: 26px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; padding-left: 5px;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .92);
+      border: none;
+      color: var(--charcoal);
+      font-size: 26px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 5px;
       transition: transform .2s ease, background .2s ease;
     }
-    .play-circle:hover { transform: scale(1.1); background: var(--orange); color: #fff; }
+
+    .play-circle:hover {
+      transform: scale(1.1);
+      background: var(--orange);
+      color: #fff;
+    }
 
     /* App / Dashboard Workspace View */
-    #app-view { display: none; min-height: 100vh; background: var(--slate-bg); }
-    .app-shell { display: flex; min-height: 100vh; }
-    .sidebar { width: 250px; background: #1b1c19; color: #e2e8f0; display: flex; flex-direction: column; flex-shrink: 0; }
-    .sidebar-head { padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,.1); }
-    .role-pill { display: inline-block; margin: 14px 18px 6px; padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; background: rgba(58,161,126,.18); color: #5ee3b4; }
-    .side-nav { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+    #app-view {
+      display: none;
+      min-height: 100vh;
+      background: var(--slate-bg);
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #1b1c19;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .role-pill {
+      display: inline-block;
+      margin: 14px 18px 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(58, 161, 126, .18);
+      color: #5ee3b4;
+    }
+
+    .side-nav {
+      flex: 1;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .side-link {
-      width: 100%; text-align: left; padding: 10px 14px; border-radius: 12px; border: none;
-      background: transparent; color: #cbd5e1; font-size: 13.5px; font-weight: 600; cursor: pointer;
-      display: flex; align-items: center; gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .side-link:hover { background: rgba(255,255,255,.08); color: #fff; }
-    .side-link.active { background: var(--orange); color: #fff; }
-    .side-foot { padding: 16px; border-top: 1px solid rgba(255,255,255,.1); }
-    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    .side-link:hover {
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+    }
+
+    .side-link.active {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .side-foot {
+      padding: 16px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
     .topbar {
-      height: 64px; background: #fff; border-bottom: 1px solid var(--border); padding: 0 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      height: 64px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .app-content { padding: 26px; max-width: 1260px; width: 100%; margin: 0 auto; }
-    .card { background: #fff; border-radius: 18px; border: 1px solid var(--border); padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,.04); }
+
+    .app-content {
+      padding: 26px;
+      max-width: 1260px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, .04);
+    }
+
     .input {
-      width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid #cbd5e1;
-      font-size: 14px; outline: none; background: #fff;
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
     }
-    .input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(79,70,229,.12); }
-    label.lbl { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #475569; margin-bottom: 6px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th { text-align: left; font-size: 11px; text-transform: uppercase; color: var(--muted); padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    td { padding: 12px 8px; border-bottom: 1px solid #f1f5f9; }
-    .table-wrap { overflow-x: auto; }
-    .progress-bar { height: 9px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
-    .progress-fill { height: 100%; border-radius: 999px; background: var(--emerald); transition: width .3s ease; }
+
+    .input:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, .12);
+    }
+
+    label.lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .progress-bar {
+      height: 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--emerald);
+      transition: width .3s ease;
+    }
 
     @media (max-width: 820px) {
-      .app-shell { flex-direction: column; }
-      .sidebar { width: 100%; }
-      .side-nav { flex-direction: row; overflow-x: auto; }
-      .side-link { white-space: nowrap; }
+      .app-shell {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .side-nav {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+
+      .side-link {
+        white-space: nowrap;
+      }
     }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,.62); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box { background: #fff; border-radius: 24px; max-width: 520px; width: 100%; overflow: hidden; box-shadow: 0 28px 60px rgba(0,0,0,.35); max-height: 90vh; overflow-y: auto; }
-    .modal-head { padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; }
-    .modal-body { padding: 22px 24px; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, .35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+    }
 
     /* Toast */
     #toast {
-      position: fixed; bottom: 22px; right: 22px; z-index: 120; padding: 12px 18px;
-      border-radius: 14px; background: #1d1e1b; color: #fff1ce; font-size: 13.5px; font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0,0,0,.3); display: none;
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 120;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: #1d1e1b;
+      color: #fff1ce;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+      display: none;
     }
   </style>
 </head>
+
 <body>
 
-<!-- ==================== PUBLIC LANDING PAGE ==================== -->
-<div id="landing-view">
-  <header class="navbar bg-chalk">
-    <div class="container nav-inner">
-      <a href="#home" class="brand">
-        <div class="brand-icon">
-          <svg viewBox="0 0 36 36" width="24" height="24" fill="none">
-            <path d="M7 13C7 10.79 8.79 9 11 9H22L28 15L22 21H14" stroke="#5ee3b4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M29 23C29 25.21 27.21 27 25 27H14L8 21L14 15H22" stroke="#3aa17e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="brand-text">CAPACITY <span>CONNECT</span></div>
-      </a>
-      <nav class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#courses">Courses</a>
-        <a href="#trainers">Trainers</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="btn" style="color:#fff;background:transparent;padding:8px 14px;" onclick="openAuthModal('login')">Login</button>
-        <button class="btn btn-emerald" style="padding:9px 18px;" onclick="openAuthModal('register')">Register</button>
-      </div>
-    </div>
-  </header>
-
-  <section id="home" class="hero bg-chalk">
-    <div class="container" style="position:relative;">
-      <!-- Pencil motif -->
-      <svg class="motif" style="left:24px;top:6px;width:118px;transform:rotate(-20deg);" viewBox="0 0 120 44" fill="none">
-        <rect x="28" y="8" width="76" height="28" rx="6" fill="#2f9e73"/>
-        <rect x="28" y="16" width="76" height="10" fill="#46bd90"/>
-        <polygon points="28,8 4,22 28,36" fill="#f7d7a8"/>
-        <polygon points="12,17.5 4,22 12,26.5" fill="#1d1e1b"/>
-        <rect x="96" y="8" width="12" height="28" rx="2" fill="#e5ebe8"/>
-        <rect x="106" y="8" width="10" height="28" rx="4" fill="#f58a1f"/>
-      </svg>
-      <!-- Book motif -->
-      <svg class="motif" style="right:26px;top:0;width:72px;transform:rotate(16deg);" viewBox="0 0 80 88" fill="none">
-        <rect x="12" y="12" width="56" height="68" rx="10" fill="#287c5d"/>
-        <rect x="8" y="8" width="56" height="68" rx="10" fill="#42b88c" stroke="#1d1e1b" stroke-width="2.5"/>
-        <rect x="16" y="18" width="38" height="20" rx="5" fill="#d9f5e8"/>
-        <rect x="16" y="46" width="38" height="6" rx="3" fill="#287c5d"/>
-        <path d="M56 76H18C13 76 11 73 11 69C11 65 14 63 18 63H64" stroke="#fff8e7" stroke-width="5" stroke-linecap="round"/>
-      </svg>
-      <!-- Bulb motif -->
-      <svg class="motif" style="right:16px;top:150px;width:68px;transform:rotate(10deg);" viewBox="0 0 84 96" fill="none">
-        <circle cx="42" cy="36" r="28" fill="#f9b932"/>
-        <path d="M31 58C31 63 35 66 42 66C49 66 53 63 53 58L55 48H29L31 58Z" fill="#f58a1f"/>
-        <path d="M35 44C35 38 39 36 42 30C45 36 49 38 49 44" stroke="#fff8e7" stroke-width="3.2" stroke-linecap="round"/>
-        <rect x="31" y="65" width="22" height="6" rx="3" fill="#94a3b8"/>
-        <rect x="33" y="73" width="18" height="6" rx="3" fill="#64748b"/>
-      </svg>
-      <div class="hero-num font-display" style="position:absolute;left:36px;top:145px;font-size:92px;color:#3aa17e;transform:rotate(-12deg);text-shadow:0 6px 0 #1f5c47;pointer-events:none;">1</div>
-
-      <span class="hero-eyebrow">&#10024; Frontend-Only Live Interactive Demo</span>
-      <h1 class="font-display">Empowering Skills.<br/><span>Transforming Careers.</span></h1>
-      <p>A unified digital platform for learning, training, skill development, competency mapping, and organizational capacity building.</p>
-      <div class="hero-cta">
-        <a href="#courses" class="btn btn-orange">Explore Courses &rarr;</a>
-        <button class="btn btn-outline-light" onclick="enterDashboard('admin')">Try Admin Dashboard</button>
-        <button class="btn btn-emerald" onclick="enterDashboard('trainee')">Try Trainee Portal</button>
-      </div>
-
-      <div class="hero-cards">
-        <div class="tilted-card tc-1"><img src="./client/src/assets/hero-learner-1.jpg" alt="Learner holding notebooks" /></div>
-        <div class="tilted-card tc-2"><img src="./client/src/assets/hero-learner-2.jpg" alt="Focused trainee" /></div>
-        <div class="tilted-card tc-3"><img src="./client/src/assets/hero-learner-3.jpg" alt="Creative learner" /></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Wave: dark -> cream -->
-  <div class="wave" style="background:#1d1e1b;">
-    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z" fill="#fff1ce"/></svg>
-  </div>
-
-  <!-- Stats + Feature cards -->
-  <section class="section bg-cream">
-    <div class="container">
-      <div class="grid-4" id="home-stats" style="margin-bottom:58px;"></div>
-
-      <div class="section-head">
-        <h2 class="font-display">Discover Smart Programs<br/>To Boost Your Learning</h2>
-        <p class="section-sub">Structured digital training experiences designed to help learners and organizations grow smarter and faster.</p>
-      </div>
-      <div class="grid-3">
-        <div class="feature-card bg-chalk-sm">
-          <svg width="110" height="82" viewBox="0 0 160 120" fill="none">
-            <rect x="28" y="74" width="104" height="24" rx="7" fill="#3b82f6"/><rect x="36" y="80" width="88" height="12" rx="4" fill="#fff8e7"/>
-            <rect x="36" y="50" width="90" height="24" rx="7" fill="#f58a1f"/><rect x="44" y="56" width="74" height="12" rx="4" fill="#fff8e7"/>
-            <polygon points="80,14 128,32 80,50 32,32" fill="#4b5563"/><rect x="58" y="39" width="44" height="12" rx="5" fill="#1f2937"/>
-            <path d="M116 36V56" stroke="#f9b932" stroke-width="4" stroke-linecap="round"/><circle cx="116" cy="59" r="5" fill="#f9b932"/>
-          </svg>
-          <h3 class="font-display">Virtual Learning</h3>
-          <p>Access recorded video lectures, slide decks, PDF notes, and structured course modules anytime from any device.</p>
-        </div>
-        <div class="feature-card bg-chalk-sm">
-          <svg width="110" height="82" viewBox="0 0 160 120" fill="none">
-            <path d="M48 56V82C48 92 112 92 112 82V56" fill="#334155"/>
-            <polygon points="80,18 136,42 80,66 24,42" fill="#64748b"/>
-            <circle cx="80" cy="42" r="5" fill="#f9b932"/>
-            <path d="M84 42L120 56V82" stroke="#f9b932" stroke-width="4" stroke-linecap="round"/>
-            <path d="M115 82H125L127 94H113L115 82Z" fill="#f58a1f"/>
-          </svg>
-          <h3 class="font-display">Goal Support</h3>
-          <p>Pair every subject with the highest-fit trainer using weighted competency scoring on skills, qualifications, experience, and certifications.</p>
-        </div>
-        <div class="feature-card bg-chalk-sm">
-          <svg width="110" height="82" viewBox="0 0 160 120" fill="none">
-            <circle cx="78" cy="58" r="38" fill="#3b82f6"/>
-            <path d="M78 58 L78 20 A38 38 0 0 1 114 48 Z" fill="#facc15"/>
-            <path d="M78 58 L114 48 A38 38 0 0 1 92 94 Z" fill="#e85a4f"/>
-          </svg>
-          <h3 class="font-display">Progress Check</h3>
-          <p>Track completion rates, MCQ assessment trends, strengths, and issued completion certificates with crystal-clear visuals.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Wave: cream -> dark -->
-  <div class="wave" style="background:#fff1ce;">
-    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style="transform:scaleX(-1);"><path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z" fill="#1d1e1b"/></svg>
-  </div>
-
-  <!-- Interactive Tabbed Showcase -->
-  <section class="section bg-chalk">
-    <div class="container">
-      <div class="section-head" style="color:#fff;">
-        <h2 class="font-display">Easy To Use, Designed<br/>For Your Growth</h2>
-        <p class="section-sub" style="color:#cbd5e1;">Switch tabs below or launch any role dashboard directly — every interaction works live in your browser.</p>
-      </div>
-      <div class="tab-bar">
-        <button class="tab-btn active" data-tab="online" onclick="switchShowcase('online')">Online Class</button>
-        <button class="tab-btn" data-tab="competency" onclick="switchShowcase('competency')">Competency Match</button>
-        <button class="tab-btn" data-tab="progress" onclick="switchShowcase('progress')">Progress Monitor</button>
-      </div>
-      <div class="showcase-card" id="showcase-panel"></div>
-    </div>
-  </section>
-
-  <!-- Wave: dark -> cream -->
-  <div class="wave" style="background:#1d1e1b;">
-    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z" fill="#fff1ce"/></svg>
-  </div>
-
-  <!-- Featured Courses -->
-  <section id="courses" class="section bg-cream">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--emerald-dark);">Curated Catalog</span>
-          <h2 class="font-display">Featured Courses</h2>
-        </div>
-        <button class="btn btn-dark" onclick="enterDashboard('trainee')">Open Trainee Portal &rarr;</button>
-      </div>
-      <div class="grid-3" id="home-courses"></div>
-    </div>
-  </section>
-
-  <!-- Wave: cream -> dark -->
-  <div class="wave" style="background:#fff1ce;">
-    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style="transform:scaleX(-1);"><path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z" fill="#1d1e1b"/></svg>
-  </div>
-
-  <!-- Virtual classroom + Announcements -->
-  <section class="section bg-chalk">
-    <div class="container">
-      <div class="video-frame">
-        <img src="./client/src/assets/virtual-classroom.jpg" alt="Learner attending online lecture" />
-        <div class="play-overlay">
-          <button class="play-circle" title="Launch Trainee Workspace" onclick="enterDashboard('trainee')">&#9654;</button>
-        </div>
-      </div>
-      <div style="margin-bottom:24px;">
-        <h2 class="font-display" style="color:#fff;font-size:28px;text-transform:uppercase;">Latest Announcements</h2>
-        <p style="color:#94a3b8;font-size:13px;margin-top:4px;">Published updates from administrators — synced live when you add one inside the Admin portal.</p>
-      </div>
-      <div class="grid-3" id="home-announcements"></div>
-    </div>
-  </section>
-
-  <!-- Wave: dark -> cream -->
-  <div class="wave" style="background:#1d1e1b;">
-    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z" fill="#fff1ce"/></svg>
-  </div>
-
-  <!-- Achievements, Trainers & Cert Verification -->
-  <section id="achievements" class="section bg-cream">
-    <div class="container">
-      <div style="margin-bottom:54px;">
-        <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);">Success Stories</span>
-        <h2 class="font-display" style="font-size:32px;text-transform:uppercase;margin-top:4px;">Trainee Achievements</h2>
-        <div class="grid-3" style="margin-top:22px;" id="home-achievements"></div>
-      </div>
-
-      <div id="trainers" style="margin-bottom:54px;">
-        <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--emerald-dark);">Faculty Network</span>
-        <h2 class="font-display" style="font-size:32px;text-transform:uppercase;margin-top:4px;">Meet Our Trainers</h2>
-        <div class="grid-4" style="margin-top:22px;" id="home-trainers"></div>
-      </div>
-
-      <div id="about" class="grid-2">
-        <div class="card" style="padding:28px;border-radius:24px;">
-          <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--indigo);">About Capacity Connect</span>
-          <h3 class="font-display" style="font-size:24px;text-transform:uppercase;margin:8px 0 12px;">Built For Organizational Upskilling</h3>
-          <p style="font-size:14px;color:#475569;line-height:1.65;">Capacity Connect connects trainees, trainers, and administrators in one cohesive digital learning hub — covering courses, resources, timed MCQ assessments, competency mapping, feedback, and verifiable certifications.</p>
-          <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
-            <button class="btn btn-indigo" onclick="enterDashboard('trainee')">Trainee Demo</button>
-            <button class="btn btn-emerald" onclick="enterDashboard('trainer')">Trainer Demo</button>
-            <button class="btn btn-orange" onclick="enterDashboard('admin')">Admin Demo</button>
-          </div>
-        </div>
-        <div class="bg-chalk-sm" style="padding:28px;border-radius:24px;color:#fff;">
-          <div style="font-size:26px;margin-bottom:6px;">&#127942;</div>
-          <h3 class="font-display" style="font-size:20px;text-transform:uppercase;">Verify a Certificate</h3>
-          <p style="font-size:13px;color:#cbd5e1;margin:8px 0 16px;">Try <code style="color:#5ee3b4;">CC-2026-DEMO01</code> or <code style="color:#5ee3b4;">CC-2026-DEMO02</code>.</p>
-          <div style="display:flex;gap:8px;">
-            <input id="verify-input" class="input" placeholder="CC-2026-DEMO01" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22);" />
-            <button class="btn btn-emerald" style="border-radius:12px;" onclick="verifyCert()">Verify</button>
-          </div>
-          <div id="verify-result" style="margin-top:14px;font-size:13px;"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="wave" style="background:#fff1ce;">
-    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style="transform:scaleX(-1);"><path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z" fill="#1d1e1b"/></svg>
-  </div>
-
-  <footer id="contact" class="bg-chalk" style="padding:56px 0 36px;color:#cbd5e1;text-align:center;">
-    <div class="container">
-      <h2 class="font-display" style="font-size:clamp(28px,4.5vw,46px);color:#fff;text-transform:uppercase;line-height:1.08;">
-        Where Skills And Capacity<br/><span style="color:var(--cream);">Come Together.</span>
-      </h2>
-      <div style="margin:24px 0 36px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-        <button class="btn btn-orange" onclick="openAuthModal('register')">Create Free Account</button>
-        <button class="btn btn-outline-light" onclick="openAuthModal('login')">Sign In</button>
-      </div>
-      <p style="font-size:12px;color:#94a3b8;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;">
-        &copy; 2026 Capacity Connect &bull; support@capacityconnect.io &bull; Interactive Frontend-Only Build (data persists locally in your browser)
-      </p>
-    </div>
-  </footer>
-</div>
-
-<!-- ==================== ROLE DASHBOARD APP VIEW ==================== -->
-<div id="app-view">
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="sidebar-head">
-        <a href="#" class="brand" onclick="exitToLanding();return false;">
+  <!-- ==================== PUBLIC LANDING PAGE ==================== -->
+  <div id="landing-view">
+    <header class="navbar bg-chalk">
+      <div class="container nav-inner">
+        <a href="#home" class="brand">
           <div class="brand-icon">
-            <svg viewBox="0 0 36 36" width="22" height="22" fill="none">
-              <path d="M7 13C7 10.79 8.79 9 11 9H22L28 15L22 21H14" stroke="#5ee3b4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M29 23C29 25.21 27.21 27 25 27H14L8 21L14 15H22" stroke="#3aa17e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg viewBox="0 0 36 36" width="24" height="24" fill="none">
+              <path d="M7 13C7 10.79 8.79 9 11 9H22L28 15L22 21H14" stroke="#5ee3b4" stroke-width="3.2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M29 23C29 25.21 27.21 27 25 27H14L8 21L14 15H22" stroke="#3aa17e" stroke-width="3.2"
+                stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <div class="brand-text" style="font-size:14px;">CAPACITY <span>CONNECT</span></div>
+          <div class="brand-text">CAPACITY <span>CONNECT</span></div>
         </a>
-      </div>
-      <div class="role-pill" id="dash-role-pill">Trainee Workspace</div>
-      <nav class="side-nav" id="side-nav"></nav>
-      <div class="side-foot">
-        <button class="side-link" onclick="exitToLanding()">&#8592; Back to Website</button>
-        <div style="display:flex;gap:6px;margin-top:8px;">
-          <button class="btn-outline-dark" style="flex:1;font-size:11px;padding:6px;background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.15);" onclick="enterDashboard('trainee')">Trainee</button>
-          <button class="btn-outline-dark" style="flex:1;font-size:11px;padding:6px;background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.15);" onclick="enterDashboard('trainer')">Trainer</button>
-          <button class="btn-outline-dark" style="flex:1;font-size:11px;padding:6px;background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.15);" onclick="enterDashboard('admin')">Admin</button>
+        <nav class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#courses">Courses</a>
+          <a href="#trainers">Trainers</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="btn" style="color:#fff;background:transparent;padding:8px 14px;"
+            onclick="openAuthModal('login')">Login</button>
+          <button class="btn btn-emerald" style="padding:9px 18px;"
+            onclick="openAuthModal('register')">Register</button>
         </div>
       </div>
-    </aside>
+    </header>
 
-    <div class="main-area">
-      <header class="topbar">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span style="font-size:13px;color:var(--muted);" id="topbar-role">Trainee</span>
-          <span style="color:#cbd5e1;">/</span>
-          <strong style="font-size:14px;" id="topbar-page">Overview</strong>
+    <section id="home" class="hero bg-chalk">
+      <div class="container" style="position:relative;">
+        <!-- Pencil motif -->
+        <svg class="motif" style="left:24px;top:6px;width:118px;transform:rotate(-20deg);" viewBox="0 0 120 44"
+          fill="none">
+          <rect x="28" y="8" width="76" height="28" rx="6" fill="#2f9e73" />
+          <rect x="28" y="16" width="76" height="10" fill="#46bd90" />
+          <polygon points="28,8 4,22 28,36" fill="#f7d7a8" />
+          <polygon points="12,17.5 4,22 12,26.5" fill="#1d1e1b" />
+          <rect x="96" y="8" width="12" height="28" rx="2" fill="#e5ebe8" />
+          <rect x="106" y="8" width="10" height="28" rx="4" fill="#f58a1f" />
+        </svg>
+        <!-- Book motif -->
+        <svg class="motif" style="right:26px;top:0;width:72px;transform:rotate(16deg);" viewBox="0 0 80 88" fill="none">
+          <rect x="12" y="12" width="56" height="68" rx="10" fill="#287c5d" />
+          <rect x="8" y="8" width="56" height="68" rx="10" fill="#42b88c" stroke="#1d1e1b" stroke-width="2.5" />
+          <rect x="16" y="18" width="38" height="20" rx="5" fill="#d9f5e8" />
+          <rect x="16" y="46" width="38" height="6" rx="3" fill="#287c5d" />
+          <path d="M56 76H18C13 76 11 73 11 69C11 65 14 63 18 63H64" stroke="#fff8e7" stroke-width="5"
+            stroke-linecap="round" />
+        </svg>
+        <!-- Bulb motif -->
+        <svg class="motif" style="right:16px;top:150px;width:68px;transform:rotate(10deg);" viewBox="0 0 84 96"
+          fill="none">
+          <circle cx="42" cy="36" r="28" fill="#f9b932" />
+          <path d="M31 58C31 63 35 66 42 66C49 66 53 63 53 58L55 48H29L31 58Z" fill="#f58a1f" />
+          <path d="M35 44C35 38 39 36 42 30C45 36 49 38 49 44" stroke="#fff8e7" stroke-width="3.2"
+            stroke-linecap="round" />
+          <rect x="31" y="65" width="22" height="6" rx="3" fill="#94a3b8" />
+          <rect x="33" y="73" width="18" height="6" rx="3" fill="#64748b" />
+        </svg>
+        <div class="hero-num font-display"
+          style="position:absolute;left:36px;top:145px;font-size:92px;color:#3aa17e;transform:rotate(-12deg);text-shadow:0 6px 0 #1f5c47;pointer-events:none;">
+          1</div>
+
+        <span class="hero-eyebrow">&#10024; Frontend-Only Live Interactive Demo</span>
+        <h1 class="font-display">Empowering Skills.<br /><span>Transforming Careers.</span></h1>
+        <p>A unified digital platform for learning, training, skill development, competency mapping, and organizational
+          capacity building.</p>
+        <div class="hero-cta">
+          <a href="#courses" class="btn btn-orange">Explore Courses &rarr;</a>
+          <button class="btn btn-outline-light" onclick="enterDashboard('admin')">Try Admin Dashboard</button>
+          <button class="btn btn-emerald" onclick="enterDashboard('trainee')">Try Trainee Portal</button>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span class="badge b-emerald">Frontend-Only Mode</span>
-          <span style="font-size:13px;font-weight:700;" id="topbar-user">Aarav Mehta</span>
+
+        <div class="hero-cards">
+          <div class="tilted-card tc-1"><img src="./client/src/assets/hero-learner-1.jpg"
+              alt="Learner holding notebooks" /></div>
+          <div class="tilted-card tc-2"><img src="./client/src/assets/hero-learner-2.jpg" alt="Focused trainee" /></div>
+          <div class="tilted-card tc-3"><img src="./client/src/assets/hero-learner-3.jpg" alt="Creative learner" />
+          </div>
         </div>
-      </header>
-      <main class="app-content" id="app-content"></main>
+      </div>
+    </section>
+
+    <!-- Wave: dark -> cream -->
+    <div class="wave" style="background:#1d1e1b;">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z"
+          fill="#fff1ce" />
+      </svg>
+    </div>
+
+    <!-- Stats + Feature cards -->
+    <section class="section bg-cream">
+      <div class="container">
+        <div class="grid-4" id="home-stats" style="margin-bottom:58px;"></div>
+
+        <div class="section-head">
+          <h2 class="font-display">Discover Smart Programs<br />To Boost Your Learning</h2>
+          <p class="section-sub">Structured digital training experiences designed to help learners and organizations
+            grow smarter and faster.</p>
+        </div>
+        <div class="grid-3">
+          <div class="feature-card bg-chalk-sm">
+            <svg width="110" height="82" viewBox="0 0 160 120" fill="none">
+              <rect x="28" y="74" width="104" height="24" rx="7" fill="#3b82f6" />
+              <rect x="36" y="80" width="88" height="12" rx="4" fill="#fff8e7" />
+              <rect x="36" y="50" width="90" height="24" rx="7" fill="#f58a1f" />
+              <rect x="44" y="56" width="74" height="12" rx="4" fill="#fff8e7" />
+              <polygon points="80,14 128,32 80,50 32,32" fill="#4b5563" />
+              <rect x="58" y="39" width="44" height="12" rx="5" fill="#1f2937" />
+              <path d="M116 36V56" stroke="#f9b932" stroke-width="4" stroke-linecap="round" />
+              <circle cx="116" cy="59" r="5" fill="#f9b932" />
+            </svg>
+            <h3 class="font-display">Virtual Learning</h3>
+            <p>Access recorded video lectures, slide decks, PDF notes, and structured course modules anytime from any
+              device.</p>
+          </div>
+          <div class="feature-card bg-chalk-sm">
+            <svg width="110" height="82" viewBox="0 0 160 120" fill="none">
+              <path d="M48 56V82C48 92 112 92 112 82V56" fill="#334155" />
+              <polygon points="80,18 136,42 80,66 24,42" fill="#64748b" />
+              <circle cx="80" cy="42" r="5" fill="#f9b932" />
+              <path d="M84 42L120 56V82" stroke="#f9b932" stroke-width="4" stroke-linecap="round" />
+              <path d="M115 82H125L127 94H113L115 82Z" fill="#f58a1f" />
+            </svg>
+            <h3 class="font-display">Goal Support</h3>
+            <p>Pair every subject with the highest-fit trainer using weighted competency scoring on skills,
+              qualifications, experience, and certifications.</p>
+          </div>
+          <div class="feature-card bg-chalk-sm">
+            <svg width="110" height="82" viewBox="0 0 160 120" fill="none">
+              <circle cx="78" cy="58" r="38" fill="#3b82f6" />
+              <path d="M78 58 L78 20 A38 38 0 0 1 114 48 Z" fill="#facc15" />
+              <path d="M78 58 L114 48 A38 38 0 0 1 92 94 Z" fill="#e85a4f" />
+            </svg>
+            <h3 class="font-display">Progress Check</h3>
+            <p>Track completion rates, MCQ assessment trends, strengths, and issued completion certificates with
+              crystal-clear visuals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave: cream -> dark -->
+    <div class="wave" style="background:#fff1ce;">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style="transform:scaleX(-1);">
+        <path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z"
+          fill="#1d1e1b" />
+      </svg>
+    </div>
+
+    <!-- Interactive Tabbed Showcase -->
+    <section class="section bg-chalk">
+      <div class="container">
+        <div class="section-head" style="color:#fff;">
+          <h2 class="font-display">Easy To Use, Designed<br />For Your Growth</h2>
+          <p class="section-sub" style="color:#cbd5e1;">Switch tabs below or launch any role dashboard directly — every
+            interaction works live in your browser.</p>
+        </div>
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="online" onclick="switchShowcase('online')">Online Class</button>
+          <button class="tab-btn" data-tab="competency" onclick="switchShowcase('competency')">Competency Match</button>
+          <button class="tab-btn" data-tab="progress" onclick="switchShowcase('progress')">Progress Monitor</button>
+        </div>
+        <div class="showcase-card" id="showcase-panel"></div>
+      </div>
+    </section>
+
+    <!-- Wave: dark -> cream -->
+    <div class="wave" style="background:#1d1e1b;">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z"
+          fill="#fff1ce" />
+      </svg>
+    </div>
+
+    <!-- Featured Courses -->
+    <section id="courses" class="section bg-cream">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span
+              style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--emerald-dark);">Curated
+              Catalog</span>
+            <h2 class="font-display">Featured Courses</h2>
+          </div>
+          <button class="btn btn-dark" onclick="enterDashboard('trainee')">Open Trainee Portal &rarr;</button>
+        </div>
+        <div class="grid-3" id="home-courses"></div>
+      </div>
+    </section>
+
+    <!-- Wave: cream -> dark -->
+    <div class="wave" style="background:#fff1ce;">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style="transform:scaleX(-1);">
+        <path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z"
+          fill="#1d1e1b" />
+      </svg>
+    </div>
+
+    <!-- Virtual classroom + Announcements -->
+    <section class="section bg-chalk">
+      <div class="container">
+        <div class="video-frame">
+          <img src="./client/src/assets/virtual-classroom.jpg" alt="Learner attending online lecture" />
+          <div class="play-overlay">
+            <button class="play-circle" title="Launch Trainee Workspace"
+              onclick="enterDashboard('trainee')">&#9654;</button>
+          </div>
+        </div>
+        <div style="margin-bottom:24px;">
+          <h2 class="font-display" style="color:#fff;font-size:28px;text-transform:uppercase;">Latest Announcements</h2>
+          <p style="color:#94a3b8;font-size:13px;margin-top:4px;">Published updates from administrators — synced live
+            when you add one inside the Admin portal.</p>
+        </div>
+        <div class="grid-3" id="home-announcements"></div>
+      </div>
+    </section>
+
+    <!-- Wave: dark -> cream -->
+    <div class="wave" style="background:#1d1e1b;">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z"
+          fill="#fff1ce" />
+      </svg>
+    </div>
+
+    <!-- Achievements, Trainers & Cert Verification -->
+    <section id="achievements" class="section bg-cream">
+      <div class="container">
+        <div style="margin-bottom:54px;">
+          <span
+            style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);">Success
+            Stories</span>
+          <h2 class="font-display" style="font-size:32px;text-transform:uppercase;margin-top:4px;">Trainee Achievements
+          </h2>
+          <div class="grid-3" style="margin-top:22px;" id="home-achievements"></div>
+        </div>
+
+        <div id="trainers" style="margin-bottom:54px;">
+          <span
+            style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--emerald-dark);">Faculty
+            Network</span>
+          <h2 class="font-display" style="font-size:32px;text-transform:uppercase;margin-top:4px;">Meet Our Trainers
+          </h2>
+          <div class="grid-4" style="margin-top:22px;" id="home-trainers"></div>
+        </div>
+
+        <div id="about" class="grid-2">
+          <div class="card" style="padding:28px;border-radius:24px;">
+            <span
+              style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--indigo);">About
+              Capacity Connect</span>
+            <h3 class="font-display" style="font-size:24px;text-transform:uppercase;margin:8px 0 12px;">Built For
+              Organizational Upskilling</h3>
+            <p style="font-size:14px;color:#475569;line-height:1.65;">Capacity Connect connects trainees, trainers, and
+              administrators in one cohesive digital learning hub — covering courses, resources, timed MCQ assessments,
+              competency mapping, feedback, and verifiable certifications.</p>
+            <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
+              <button class="btn btn-indigo" onclick="enterDashboard('trainee')">Trainee Demo</button>
+              <button class="btn btn-emerald" onclick="enterDashboard('trainer')">Trainer Demo</button>
+              <button class="btn btn-orange" onclick="enterDashboard('admin')">Admin Demo</button>
+            </div>
+          </div>
+          <div class="bg-chalk-sm" style="padding:28px;border-radius:24px;color:#fff;">
+            <div style="font-size:26px;margin-bottom:6px;">&#127942;</div>
+            <h3 class="font-display" style="font-size:20px;text-transform:uppercase;">Verify a Certificate</h3>
+            <p style="font-size:13px;color:#cbd5e1;margin:8px 0 16px;">Try <code
+                style="color:#5ee3b4;">CC-2026-DEMO01</code> or <code style="color:#5ee3b4;">CC-2026-DEMO02</code>.</p>
+            <div style="display:flex;gap:8px;">
+              <input id="verify-input" class="input" placeholder="CC-2026-DEMO01"
+                style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22);" />
+              <button class="btn btn-emerald" style="border-radius:12px;" onclick="verifyCert()">Verify</button>
+            </div>
+            <div id="verify-result" style="margin-top:14px;font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave" style="background:#fff1ce;">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style="transform:scaleX(-1);">
+        <path d="M0,46 C180,96 360,-4 540,44 C720,92 920,8 1120,48 C1260,76 1370,56 1440,34 L1440,92 L0,92 Z"
+          fill="#1d1e1b" />
+      </svg>
+    </div>
+
+    <footer id="contact" class="bg-chalk" style="padding:56px 0 36px;color:#cbd5e1;text-align:center;">
+      <div class="container">
+        <h2 class="font-display"
+          style="font-size:clamp(28px,4.5vw,46px);color:#fff;text-transform:uppercase;line-height:1.08;">
+          Where Skills And Capacity<br /><span style="color:var(--cream);">Come Together.</span>
+        </h2>
+        <div style="margin:24px 0 36px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-orange" onclick="openAuthModal('register')">Create Free Account</button>
+          <button class="btn btn-outline-light" onclick="openAuthModal('login')">Sign In</button>
+        </div>
+        <p style="font-size:12px;color:#94a3b8;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;">
+          &copy; 2026 Capacity Connect &bull; support@capacityconnect.io &bull; Interactive Frontend-Only Build (data
+          persists locally in your browser)
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== ROLE DASHBOARD APP VIEW ==================== -->
+  <div id="app-view">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <a href="#" class="brand" onclick="exitToLanding();return false;">
+            <div class="brand-icon">
+              <svg viewBox="0 0 36 36" width="22" height="22" fill="none">
+                <path d="M7 13C7 10.79 8.79 9 11 9H22L28 15L22 21H14" stroke="#5ee3b4" stroke-width="3.2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M29 23C29 25.21 27.21 27 25 27H14L8 21L14 15H22" stroke="#3aa17e" stroke-width="3.2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="brand-text" style="font-size:14px;">CAPACITY <span>CONNECT</span></div>
+          </a>
+        </div>
+        <div class="role-pill" id="dash-role-pill">Trainee Workspace</div>
+        <nav class="side-nav" id="side-nav"></nav>
+        <div class="side-foot">
+          <button class="side-link" onclick="exitToLanding()">&#8592; Back to Website</button>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button class="btn-outline-dark"
+              style="flex:1;font-size:11px;padding:6px;background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.15);"
+              onclick="enterDashboard('trainee')">Trainee</button>
+            <button class="btn-outline-dark"
+              style="flex:1;font-size:11px;padding:6px;background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.15);"
+              onclick="enterDashboard('trainer')">Trainer</button>
+            <button class="btn-outline-dark"
+              style="flex:1;font-size:11px;padding:6px;background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.15);"
+              onclick="enterDashboard('admin')">Admin</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:13px;color:var(--muted);" id="topbar-role">Trainee</span>
+            <span style="color:#cbd5e1;">/</span>
+            <strong style="font-size:14px;" id="topbar-page">Overview</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="badge b-emerald">Frontend-Only Mode</span>
+            <span style="font-size:13px;font-weight:700;" id="topbar-user">Aarav Mehta</span>
+          </div>
+        </header>
+        <main class="app-content" id="app-content"></main>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- ==================== AUTH MODAL ==================== -->
-<div class="modal-backdrop" id="auth-modal">
-  <div class="modal-box">
-    <div class="modal-head bg-chalk" style="color:#fff;">
-      <strong class="font-display" style="font-size:18px;text-transform:uppercase;" id="auth-modal-title">Sign In</strong>
-      <button onclick="closeAuthModal()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;">&times;</button>
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-box">
+      <div class="modal-head bg-chalk" style="color:#fff;">
+        <strong class="font-display" style="font-size:18px;text-transform:uppercase;" id="auth-modal-title">Sign
+          In</strong>
+        <button onclick="closeAuthModal()"
+          style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-body" id="auth-modal-body"></div>
     </div>
-    <div class="modal-body" id="auth-modal-body"></div>
   </div>
-</div>
 
-<div id="toast"></div>
+  <div id="toast"></div>
 
-<script>
-const DB_KEY = 'cc_standalone_v1';
-const DEFAULT_DB = {
-  users: [
-    { id:'adm-1', name:'Platform Administrator', email:'admin@capacityconnect.io', role:'admin', status:'approved', active:true },
-    { id:'tr-1', name:'Dr. Ananya Sharma', email:'ananya.sharma@capacityconnect.io', role:'trainer', status:'approved', active:true, designation:'Principal AI & ML Trainer', years:9, skills:['Python','Machine Learning','Deep Learning','TensorFlow','NLP','PyTorch'], quals:['Ph.D Artificial Intelligence','M.Tech Computer Science'], certs:['AWS Certified Machine Learning','Deep Learning Specialization'], bio:'Researcher and educator with 9 years leading applied AI training cohorts.' },
-    { id:'tr-2', name:'Rohan Verma', email:'rohan.verma@capacityconnect.io', role:'trainer', status:'approved', active:true, designation:'Lead Full-Stack Instructor', years:7, skills:['HTML','CSS','JavaScript','React','Node.js','Express','MongoDB'], quals:['B.Tech Software Engineering'], certs:['Meta Front-End Developer','MongoDB Certified Developer'], bio:'Full-stack architect specializing in scalable React and Node.js systems.' },
-    { id:'tr-3', name:'Priya Nair', email:'priya.nair@capacityconnect.io', role:'trainer', status:'approved', active:true, designation:'Cloud & DevOps Specialist', years:8, skills:['AWS','Docker','Kubernetes','Terraform','Linux','CI/CD','Python'], quals:['M.S. Cloud Computing'], certs:['AWS Solutions Architect','CKA Kubernetes'], bio:'Cloud practitioner enabling resilient automated infrastructure.' },
-    { id:'tr-4', name:'Vikram Kulkarni', email:'vikram.kulkarni@capacityconnect.io', role:'trainer', status:'approved', active:true, designation:'Cybersecurity Lead Mentor', years:10, skills:['Network Security','SIEM','OWASP','Penetration Testing','Linux','Cryptography'], quals:['M.Tech Information Security'], certs:['CISSP','CEH'], bio:'Defensive security lead focused on hardening mission-critical apps.' },
-    { id:'tr-5', name:'Meera Iyer', email:'meera.iyer@capacityconnect.io', role:'trainer', status:'approved', active:true, designation:'Data Analytics & Leadership Coach', years:6, skills:['SQL','Power BI','Excel','Tableau','Data Visualization','Statistics'], quals:['MBA Business Analytics'], certs:['Google Data Analytics','PMP'], bio:'Transforms analytics into crisp executive decision-making.' },
-    { id:'stu-1', name:'Aarav Mehta', email:'aarav.mehta@learner.io', role:'trainee', status:'approved', active:true },
-    { id:'stu-2', name:'Diya Patel', email:'diya.patel@learner.io', role:'trainee', status:'approved', active:true },
-    { id:'stu-3', name:'Kabir Rao', email:'kabir.rao@learner.io', role:'trainee', status:'approved', active:true },
-    { id:'stu-4', name:'Sneha Reddy', email:'sneha.reddy@learner.io', role:'trainee', status:'approved', active:true },
-    { id:'stu-5', name:'Karan Malhotra', email:'karan.malhotra@learner.io', role:'trainee', status:'pending', active:true },
-    { id:'stu-6', name:'Tanvi Desai', email:'tanvi.desai@learner.io', role:'trainee', status:'pending', active:true },
-  ],
-  courses: [
-    { id:'c-1', title:'Applied Artificial Intelligence Foundations', category:'Artificial Intelligence', level:'Intermediate', duration:'6 Weeks', trainer:'Dr. Ananya Sharma', enrolled:14, desc:'Master supervised learning, neural networks, and responsible AI deployment with real datasets.', bg:'linear-gradient(135deg,#1d1e1b,#2d3933,#3aa17e)' },
-    { id:'c-2', title:'Modern Full-Stack Web Engineering (MERN)', category:'Web Development', level:'Beginner', duration:'8 Weeks', trainer:'Rohan Verma', enrolled:12, desc:'Design, build, and secure responsive web apps with React, Vite, Express, and MongoDB.', bg:'linear-gradient(135deg,#232d5e,#3730a3,#4f8fc9)' },
-    { id:'c-3', title:'Cloud Infrastructure & Kubernetes Ops', category:'Cloud & DevOps', level:'Intermediate', duration:'6 Weeks', trainer:'Priya Nair', enrolled:9, desc:'Hands-on training in Docker, Kubernetes, CI/CD automation, and cloud observability.', bg:'linear-gradient(135deg,#312113,#9a4f12,#f58a1f)' },
-    { id:'c-4', title:'Enterprise Cybersecurity & OWASP Defense', category:'Cybersecurity', level:'Advanced', duration:'5 Weeks', trainer:'Vikram Kulkarni', enrolled:7, desc:'Threat modeling, OWASP Top 10 remediation, SIEM monitoring, and incident playbooks.', bg:'linear-gradient(135deg,#1c2b33,#21577a,#3aa17e)' },
-    { id:'c-5', title:'Data Analytics & Executive Dashboards', category:'Data Analytics', level:'Beginner', duration:'4 Weeks', trainer:'Meera Iyer', enrolled:11, desc:'Turn raw operational data into persuasive insights with SQL and KPI storytelling.', bg:'linear-gradient(135deg,#2e1c3a,#553c9a,#4f8fc9)' },
-    { id:'c-6', title:'Digital Leadership & Capacity Building', category:'Leadership', level:'Beginner', duration:'3 Weeks', trainer:'Meera Iyer', enrolled:8, desc:'Lead remote cohorts, coach high-performing teams, and measure training impact.', bg:'linear-gradient(135deg,#26241f,#57472a,#f58a1f)' },
-  ],
-  myEnrollments: [{ courseId:'c-1', progress:100 }, { courseId:'c-5', progress:65 }],
-  announcements: [
-    { id:'an-1', title:'Q1 Capacity Building Cohort Registrations Open', cat:'New Course', date:'Dec 10, 2026', body:'Enrollments are open across AI Foundations, Full-Stack MERN, Cloud Operations, and Data Analytics tracks.' },
-    { id:'an-2', title:'Upcoming Live Assessment Window Notice', cat:'Examination', date:'Dec 12, 2026', body:'All trainees should complete the AI Fundamentals MCQ assessment before the end of the cohort window.' },
-    { id:'an-3', title:'Trainer Competency Mapping Engine Live', cat:'Important', date:'Dec 14, 2026', body:'Admins can now rank faculty suitability transparently using skills, qualifications, experience, and certifications.' },
-  ],
-  achievements: [
-    { title:'Top Scorer — Applied AI Cohort', trainee:'Aarav Mehta', metric:'95% Score', desc:'Completed all modules ahead of schedule and topped the AI Fundamentals assessment.' },
-    { title:'Full-Stack Certification Milestone', trainee:'Diya Patel', metric:'Distinction A+', desc:'Delivered a polished MERN web application and earned Distinction certification.' },
-    { title:'Analytics Excellence Award', trainee:'Sneha Reddy', metric:'92% Score', desc:'Built executive KPI dashboards transforming monthly organizational reporting.' },
-  ],
-  certificates: [
-    { id:'CC-2026-DEMO01', trainee:'Aarav Mehta', course:'Applied Artificial Intelligence Foundations', trainer:'Dr. Ananya Sharma', score:'95%', grade:'Distinction (A+)', date:'Dec 02, 2026' },
-    { id:'CC-2026-DEMO02', trainee:'Diya Patel', course:'Modern Full-Stack Web Engineering (MERN)', trainer:'Rohan Verma', score:'90%', grade:'Distinction (A+)', date:'Dec 05, 2026' },
-  ],
-  competencies: {
-    'Artificial Intelligence': { skills:['Python','Machine Learning','Deep Learning','TensorFlow','NLP'], quals:['Ph.D','M.Tech'], minYears:4, certs:['Machine Learning','Deep Learning'] },
-    'Full-Stack Web Development': { skills:['HTML','CSS','JavaScript','React','Node.js','MongoDB'], quals:['B.Tech','Software Engineering'], minYears:3, certs:['Meta','MongoDB'] },
-    'Cloud Computing & DevOps': { skills:['AWS','Docker','Kubernetes','Terraform','CI/CD','Linux'], quals:['M.S.','Cloud'], minYears:4, certs:['AWS','CKA','Kubernetes'] },
-    'Cybersecurity': { skills:['Network Security','SIEM','OWASP','Penetration Testing','Cryptography'], quals:['M.Tech','Information Security'], minYears:5, certs:['CISSP','CEH'] },
-    'Data Analytics': { skills:['SQL','Power BI','Excel','Tableau','Data Visualization','Statistics'], quals:['MBA','Analytics'], minYears:3, certs:['Google Data Analytics','PMP'] },
-  },
-  quiz: [
-    { q:'Which metric is most informative for a heavily imbalanced binary classification dataset?', opts:['Accuracy','F1-Score','Mean Absolute Error','R-Squared'], ans:1 },
-    { q:'Overfitting occurs when a model performs well on training data but poorly on unseen data.', opts:['True','False'], ans:0 },
-    { q:'Which algorithm is commonly used for dimensionality reduction?', opts:['PCA','K-Nearest Neighbors','Naive Bayes','Gradient Boosting'], ans:0 },
-    { q:'What is the primary role of an activation function in a neural network?', opts:['Normalize disk storage','Introduce non-linearity','Sort training rows','Encrypt weights'], ans:1 },
-  ],
-  quizResults: [{ title:'AI Fundamentals MCQ', score:95, passed:true, date:'Nov 28, 2026' }],
-};
+  <script>
+    const DB_KEY = 'cc_standalone_v1';
+    const DEFAULT_DB = {
+      users: [
+        { id: 'adm-1', name: 'Platform Administrator', email: 'admin@capacityconnect.io', role: 'admin', status: 'approved', active: true },
+        { id: 'tr-1', name: 'Dr. Ananya Sharma', email: 'ananya.sharma@capacityconnect.io', role: 'trainer', status: 'approved', active: true, designation: 'Principal AI & ML Trainer', years: 9, skills: ['Python', 'Machine Learning', 'Deep Learning', 'TensorFlow', 'NLP', 'PyTorch'], quals: ['Ph.D Artificial Intelligence', 'M.Tech Computer Science'], certs: ['AWS Certified Machine Learning', 'Deep Learning Specialization'], bio: 'Researcher and educator with 9 years leading applied AI training cohorts.' },
+        { id: 'tr-2', name: 'Rohan Verma', email: 'rohan.verma@capacityconnect.io', role: 'trainer', status: 'approved', active: true, designation: 'Lead Full-Stack Instructor', years: 7, skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Express', 'MongoDB'], quals: ['B.Tech Software Engineering'], certs: ['Meta Front-End Developer', 'MongoDB Certified Developer'], bio: 'Full-stack architect specializing in scalable React and Node.js systems.' },
+        { id: 'tr-3', name: 'Priya Nair', email: 'priya.nair@capacityconnect.io', role: 'trainer', status: 'approved', active: true, designation: 'Cloud & DevOps Specialist', years: 8, skills: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Linux', 'CI/CD', 'Python'], quals: ['M.S. Cloud Computing'], certs: ['AWS Solutions Architect', 'CKA Kubernetes'], bio: 'Cloud practitioner enabling resilient automated infrastructure.' },
+        { id: 'tr-4', name: 'Vikram Kulkarni', email: 'vikram.kulkarni@capacityconnect.io', role: 'trainer', status: 'approved', active: true, designation: 'Cybersecurity Lead Mentor', years: 10, skills: ['Network Security', 'SIEM', 'OWASP', 'Penetration Testing', 'Linux', 'Cryptography'], quals: ['M.Tech Information Security'], certs: ['CISSP', 'CEH'], bio: 'Defensive security lead focused on hardening mission-critical apps.' },
+        { id: 'tr-5', name: 'Meera Iyer', email: 'meera.iyer@capacityconnect.io', role: 'trainer', status: 'approved', active: true, designation: 'Data Analytics & Leadership Coach', years: 6, skills: ['SQL', 'Power BI', 'Excel', 'Tableau', 'Data Visualization', 'Statistics'], quals: ['MBA Business Analytics'], certs: ['Google Data Analytics', 'PMP'], bio: 'Transforms analytics into crisp executive decision-making.' },
+        { id: 'stu-1', name: 'Aarav Mehta', email: 'aarav.mehta@learner.io', role: 'trainee', status: 'approved', active: true },
+        { id: 'stu-2', name: 'Diya Patel', email: 'diya.patel@learner.io', role: 'trainee', status: 'approved', active: true },
+        { id: 'stu-3', name: 'Kabir Rao', email: 'kabir.rao@learner.io', role: 'trainee', status: 'approved', active: true },
+        { id: 'stu-4', name: 'Sneha Reddy', email: 'sneha.reddy@learner.io', role: 'trainee', status: 'approved', active: true },
+        { id: 'stu-5', name: 'Karan Malhotra', email: 'karan.malhotra@learner.io', role: 'trainee', status: 'pending', active: true },
+        { id: 'stu-6', name: 'Tanvi Desai', email: 'tanvi.desai@learner.io', role: 'trainee', status: 'pending', active: true },
+      ],
+      courses: [
+        { id: 'c-1', title: 'Applied Artificial Intelligence Foundations', category: 'Artificial Intelligence', level: 'Intermediate', duration: '6 Weeks', trainer: 'Dr. Ananya Sharma', enrolled: 14, desc: 'Master supervised learning, neural networks, and responsible AI deployment with real datasets.', bg: 'linear-gradient(135deg,#1d1e1b,#2d3933,#3aa17e)' },
+        { id: 'c-2', title: 'Modern Full-Stack Web Engineering (MERN)', category: 'Web Development', level: 'Beginner', duration: '8 Weeks', trainer: 'Rohan Verma', enrolled: 12, desc: 'Design, build, and secure responsive web apps with React, Vite, Express, and MongoDB.', bg: 'linear-gradient(135deg,#232d5e,#3730a3,#4f8fc9)' },
+        { id: 'c-3', title: 'Cloud Infrastructure & Kubernetes Ops', category: 'Cloud & DevOps', level: 'Intermediate', duration: '6 Weeks', trainer: 'Priya Nair', enrolled: 9, desc: 'Hands-on training in Docker, Kubernetes, CI/CD automation, and cloud observability.', bg: 'linear-gradient(135deg,#312113,#9a4f12,#f58a1f)' },
+        { id: 'c-4', title: 'Enterprise Cybersecurity & OWASP Defense', category: 'Cybersecurity', level: 'Advanced', duration: '5 Weeks', trainer: 'Vikram Kulkarni', enrolled: 7, desc: 'Threat modeling, OWASP Top 10 remediation, SIEM monitoring, and incident playbooks.', bg: 'linear-gradient(135deg,#1c2b33,#21577a,#3aa17e)' },
+        { id: 'c-5', title: 'Data Analytics & Executive Dashboards', category: 'Data Analytics', level: 'Beginner', duration: '4 Weeks', trainer: 'Meera Iyer', enrolled: 11, desc: 'Turn raw operational data into persuasive insights with SQL and KPI storytelling.', bg: 'linear-gradient(135deg,#2e1c3a,#553c9a,#4f8fc9)' },
+        { id: 'c-6', title: 'Digital Leadership & Capacity Building', category: 'Leadership', level: 'Beginner', duration: '3 Weeks', trainer: 'Meera Iyer', enrolled: 8, desc: 'Lead remote cohorts, coach high-performing teams, and measure training impact.', bg: 'linear-gradient(135deg,#26241f,#57472a,#f58a1f)' },
+      ],
+      myEnrollments: [{ courseId: 'c-1', progress: 100 }, { courseId: 'c-5', progress: 65 }],
+      announcements: [
+        { id: 'an-1', title: 'Q1 Capacity Building Cohort Registrations Open', cat: 'New Course', date: 'Dec 10, 2026', body: 'Enrollments are open across AI Foundations, Full-Stack MERN, Cloud Operations, and Data Analytics tracks.' },
+        { id: 'an-2', title: 'Upcoming Live Assessment Window Notice', cat: 'Examination', date: 'Dec 12, 2026', body: 'All trainees should complete the AI Fundamentals MCQ assessment before the end of the cohort window.' },
+        { id: 'an-3', title: 'Trainer Competency Mapping Engine Live', cat: 'Important', date: 'Dec 14, 2026', body: 'Admins can now rank faculty suitability transparently using skills, qualifications, experience, and certifications.' },
+      ],
+      achievements: [
+        { title: 'Top Scorer — Applied AI Cohort', trainee: 'Aarav Mehta', metric: '95% Score', desc: 'Completed all modules ahead of schedule and topped the AI Fundamentals assessment.' },
+        { title: 'Full-Stack Certification Milestone', trainee: 'Diya Patel', metric: 'Distinction A+', desc: 'Delivered a polished MERN web application and earned Distinction certification.' },
+        { title: 'Analytics Excellence Award', trainee: 'Sneha Reddy', metric: '92% Score', desc: 'Built executive KPI dashboards transforming monthly organizational reporting.' },
+      ],
+      certificates: [
+        { id: 'CC-2026-DEMO01', trainee: 'Aarav Mehta', course: 'Applied Artificial Intelligence Foundations', trainer: 'Dr. Ananya Sharma', score: '95%', grade: 'Distinction (A+)', date: 'Dec 02, 2026' },
+        { id: 'CC-2026-DEMO02', trainee: 'Diya Patel', course: 'Modern Full-Stack Web Engineering (MERN)', trainer: 'Rohan Verma', score: '90%', grade: 'Distinction (A+)', date: 'Dec 05, 2026' },
+      ],
+      competencies: {
+        'Artificial Intelligence': { skills: ['Python', 'Machine Learning', 'Deep Learning', 'TensorFlow', 'NLP'], quals: ['Ph.D', 'M.Tech'], minYears: 4, certs: ['Machine Learning', 'Deep Learning'] },
+        'Full-Stack Web Development': { skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'MongoDB'], quals: ['B.Tech', 'Software Engineering'], minYears: 3, certs: ['Meta', 'MongoDB'] },
+        'Cloud Computing & DevOps': { skills: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD', 'Linux'], quals: ['M.S.', 'Cloud'], minYears: 4, certs: ['AWS', 'CKA', 'Kubernetes'] },
+        'Cybersecurity': { skills: ['Network Security', 'SIEM', 'OWASP', 'Penetration Testing', 'Cryptography'], quals: ['M.Tech', 'Information Security'], minYears: 5, certs: ['CISSP', 'CEH'] },
+        'Data Analytics': { skills: ['SQL', 'Power BI', 'Excel', 'Tableau', 'Data Visualization', 'Statistics'], quals: ['MBA', 'Analytics'], minYears: 3, certs: ['Google Data Analytics', 'PMP'] },
+      },
+      quiz: [
+        { q: 'Which metric is most informative for a heavily imbalanced binary classification dataset?', opts: ['Accuracy', 'F1-Score', 'Mean Absolute Error', 'R-Squared'], ans: 1 },
+        { q: 'Overfitting occurs when a model performs well on training data but poorly on unseen data.', opts: ['True', 'False'], ans: 0 },
+        { q: 'Which algorithm is commonly used for dimensionality reduction?', opts: ['PCA', 'K-Nearest Neighbors', 'Naive Bayes', 'Gradient Boosting'], ans: 0 },
+        { q: 'What is the primary role of an activation function in a neural network?', opts: ['Normalize disk storage', 'Introduce non-linearity', 'Sort training rows', 'Encrypt weights'], ans: 1 },
+      ],
+      quizResults: [{ title: 'AI Fundamentals MCQ', score: 95, passed: true, date: 'Nov 28, 2026' }],
+    };
 
-let db = loadDb();
-let currentRole = 'trainee';
-let currentPage = 'overview';
-let quizState = null;
-let quizTimer = null;
+    let db = loadDb();
+    let currentRole = 'trainee';
+    let currentPage = 'overview';
+    let quizState = null;
+    let quizTimer = null;
 
-function loadDb() {
-  try {
-    const raw = localStorage.getItem(DB_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch (_) {}
-  return JSON.parse(JSON.stringify(DEFAULT_DB));
-}
-function saveDb() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (_) {} }
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.style.display = 'block';
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => { el.style.display = 'none'; }, 3200);
-}
+    function loadDb() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) { }
+      return JSON.parse(JSON.stringify(DEFAULT_DB));
+    }
+    function saveDb() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (_) { } }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
 
-/* ==================== LANDING RENDERING ==================== */
-const SHOWCASE = {
-  online: { tag:'Online Class', color:'#4f8fc9', title:'Study Virtually, Anytime You Want', desc:'Unified learning workspace giving trainees recorded video lectures, PPT decks, PDF notes, and timed MCQ tests across desktop and mobile.', bullets:['Centralized resource library with tracking','Timed MCQ assessment player with auto-scoring','Instant progress bars & verified certificates'] },
-  competency: { tag:'Competency Match', color:'#3aa17e', title:'Transparent Trainer Matching Engine', desc:'Match subjects to the most qualified trainers using our deterministic weighted algorithm computed from real profile records.', bullets:['Skills match (40%) & qualifications (25%)','Experience (20%) & certifications (15%)','Clear matched/missing skills & explanations'] },
-  progress: { tag:'Progress Monitor', color:'#f58a1f', title:'Real-Time Analytics & Insights', desc:'Empower trainees, trainers, and admins with clear KPI cards, enrollment trends, completion rates, and approval queues.', bullets:['Interactive Trainee, Trainer & Admin portals','Pending user approval workflow built in','Live local persistence inside your browser'] },
-};
+    /* ==================== LANDING RENDERING ==================== */
+    const SHOWCASE = {
+      online: { tag: 'Online Class', color: '#4f8fc9', title: 'Study Virtually, Anytime You Want', desc: 'Unified learning workspace giving trainees recorded video lectures, PPT decks, PDF notes, and timed MCQ tests across desktop and mobile.', bullets: ['Centralized resource library with tracking', 'Timed MCQ assessment player with auto-scoring', 'Instant progress bars & verified certificates'] },
+      competency: { tag: 'Competency Match', color: '#3aa17e', title: 'Transparent Trainer Matching Engine', desc: 'Match subjects to the most qualified trainers using our deterministic weighted algorithm computed from real profile records.', bullets: ['Skills match (40%) & qualifications (25%)', 'Experience (20%) & certifications (15%)', 'Clear matched/missing skills & explanations'] },
+      progress: { tag: 'Progress Monitor', color: '#f58a1f', title: 'Real-Time Analytics & Insights', desc: 'Empower trainees, trainers, and admins with clear KPI cards, enrollment trends, completion rates, and approval queues.', bullets: ['Interactive Trainee, Trainer & Admin portals', 'Pending user approval workflow built in', 'Live local persistence inside your browser'] },
+    };
 
-function switchShowcase(id) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
-  const t = SHOWCASE[id];
-  document.getElementById('showcase-panel').innerHTML = `
+    function switchShowcase(id) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      const t = SHOWCASE[id];
+      document.getElementById('showcase-panel').innerHTML = `
     <div>
       <span class="badge" style="background:${t.color};color:#fff;text-transform:uppercase;">${t.tag}</span>
       <h3 class="font-display" style="font-size:28px;text-transform:uppercase;margin:14px 0 10px;line-height:1.1;">${t.title}</h3>
@@ -690,21 +1454,21 @@ function switchShowcase(id) {
       </div>
     </div>
   `;
-}
+    }
 
-function renderLanding() {
-  const trainees = db.users.filter(u => u.role === 'trainee' && u.status === 'approved').length;
-  const trainers = db.users.filter(u => u.role === 'trainer').length;
-  document.getElementById('home-stats').innerHTML = [
-    { lbl:'Approved Trainees', val:trainees, icon:'&#128101;', bg:'#4f8fc9' },
-    { lbl:'Registered Trainers', val:trainers, icon:'&#127891;', bg:'#f58a1f' },
-    { lbl:'Available Courses', val:db.courses.length, icon:'&#128218;', bg:'#3aa17e' },
-    { lbl:'Certificates Issued', val:db.certificates.length, icon:'&#127942;', bg:'#232d5e' },
-  ].map(s => `<div class="stat-box"><div class="stat-icon" style="background:${s.bg};">${s.icon}</div><div><div class="stat-val">${s.val}</div><div class="stat-lbl">${s.lbl}</div></div></div>`).join('');
+    function renderLanding() {
+      const trainees = db.users.filter(u => u.role === 'trainee' && u.status === 'approved').length;
+      const trainers = db.users.filter(u => u.role === 'trainer').length;
+      document.getElementById('home-stats').innerHTML = [
+        { lbl: 'Approved Trainees', val: trainees, icon: '&#128101;', bg: '#4f8fc9' },
+        { lbl: 'Registered Trainers', val: trainers, icon: '&#127891;', bg: '#f58a1f' },
+        { lbl: 'Available Courses', val: db.courses.length, icon: '&#128218;', bg: '#3aa17e' },
+        { lbl: 'Certificates Issued', val: db.certificates.length, icon: '&#127942;', bg: '#232d5e' },
+      ].map(s => `<div class="stat-box"><div class="stat-icon" style="background:${s.bg};">${s.icon}</div><div><div class="stat-val">${s.val}</div><div class="stat-lbl">${s.lbl}</div></div></div>`).join('');
 
-  document.getElementById('home-courses').innerHTML = db.courses.map(c => {
-    const enrolled = db.myEnrollments.some(e => e.courseId === c.id);
-    return `
+      document.getElementById('home-courses').innerHTML = db.courses.map(c => {
+        const enrolled = db.myEnrollments.some(e => e.courseId === c.id);
+        return `
       <div class="course-card">
         <div class="course-banner" style="background:${c.bg};">
           <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -722,9 +1486,9 @@ function renderLanding() {
           </div>
         </div>
       </div>`;
-  }).join('');
+      }).join('');
 
-  document.getElementById('home-announcements').innerHTML = db.announcements.map(a => `
+      document.getElementById('home-announcements').innerHTML = db.announcements.map(a => `
     <div style="background:#262823;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px;color:#fff;">
       <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
         <span class="badge" style="background:rgba(58,161,126,.22);color:#5ee3b4;text-transform:uppercase;">${a.cat}</span>
@@ -734,7 +1498,7 @@ function renderLanding() {
       <p style="font-size:13.5px;color:#cbd5e1;line-height:1.55;">${a.body}</p>
     </div>`).join('');
 
-  document.getElementById('home-achievements').innerHTML = db.achievements.map(a => `
+      document.getElementById('home-achievements').innerHTML = db.achievements.map(a => `
     <div class="card" style="border-radius:22px;">
       <span class="badge b-amber">${a.metric}</span>
       <h3 style="font-size:16px;font-weight:800;margin:12px 0 6px;">${a.title}</h3>
@@ -742,61 +1506,61 @@ function renderLanding() {
       <p style="font-size:12px;font-weight:700;color:var(--emerald-dark);margin-top:12px;">&mdash; ${a.trainee}</p>
     </div>`).join('');
 
-  document.getElementById('home-trainers').innerHTML = db.users.filter(u => u.role === 'trainer').slice(0,4).map(t => `
+      document.getElementById('home-trainers').innerHTML = db.users.filter(u => u.role === 'trainer').slice(0, 4).map(t => `
     <div class="card" style="text-align:center;border-radius:22px;">
       <div style="width:56px;height:56px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,#3aa17e,#4f46e5);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;">
-        ${t.name.split(' ').filter(x=>x!=='Dr.').map(x=>x[0]).slice(0,2).join('')}
+        ${t.name.split(' ').filter(x => x !== 'Dr.').map(x => x[0]).slice(0, 2).join('')}
       </div>
       <h3 style="font-size:15px;font-weight:800;">${t.name}</h3>
       <p style="font-size:12px;font-weight:700;color:var(--emerald-dark);margin-top:2px;">${t.designation}</p>
       <p style="font-size:12.5px;color:#64748b;margin-top:8px;">${t.years} years exp.</p>
     </div>`).join('');
-}
+    }
 
-function enrollCourse(courseId) {
-  if (db.myEnrollments.some(e => e.courseId === courseId)) {
-    showToast('Already enrolled! Opening Trainee Dashboard...');
-    enterDashboard('trainee', 'enrollments');
-    return;
-  }
-  const c = db.courses.find(x => x.id === courseId);
-  db.myEnrollments.push({ courseId, progress: 0 });
-  if (c) c.enrolled += 1;
-  saveDb();
-  renderLanding();
-  showToast(`Enrolled in "${c ? c.title : 'course'}"!`);
-}
+    function enrollCourse(courseId) {
+      if (db.myEnrollments.some(e => e.courseId === courseId)) {
+        showToast('Already enrolled! Opening Trainee Dashboard...');
+        enterDashboard('trainee', 'enrollments');
+        return;
+      }
+      const c = db.courses.find(x => x.id === courseId);
+      db.myEnrollments.push({ courseId, progress: 0 });
+      if (c) c.enrolled += 1;
+      saveDb();
+      renderLanding();
+      showToast(`Enrolled in "${c ? c.title : 'course'}"!`);
+    }
 
-function verifyCert() {
-  const id = (document.getElementById('verify-input').value || '').trim().toUpperCase();
-  const cert = db.certificates.find(c => c.id.toUpperCase() === id);
-  const el = document.getElementById('verify-result');
-  if (!cert) {
-    el.innerHTML = `<span style="color:#fda4af;font-weight:700;">Certificate ID not found. Try CC-2026-DEMO01.</span>`;
-    return;
-  }
-  el.innerHTML = `<div style="background:rgba(58,161,126,.2);border:1px solid rgba(58,161,126,.5);padding:12px;border-radius:14px;">
+    function verifyCert() {
+      const id = (document.getElementById('verify-input').value || '').trim().toUpperCase();
+      const cert = db.certificates.find(c => c.id.toUpperCase() === id);
+      const el = document.getElementById('verify-result');
+      if (!cert) {
+        el.innerHTML = `<span style="color:#fda4af;font-weight:700;">Certificate ID not found. Try CC-2026-DEMO01.</span>`;
+        return;
+      }
+      el.innerHTML = `<div style="background:rgba(58,161,126,.2);border:1px solid rgba(58,161,126,.5);padding:12px;border-radius:14px;">
     <strong style="color:#5ee3b4;">&#10004; Verified Authentic Certificate</strong><br/>
     <strong>${cert.trainee}</strong> &mdash; ${cert.course}<br/>
     <span style="color:#cbd5e1;">${cert.grade} (${cert.score}) &bull; Issued ${cert.date}</span>
   </div>`;
-}
+    }
 
-/* ==================== AUTH MODAL ==================== */
-function openAuthModal(mode) {
-  document.getElementById('auth-modal').classList.add('open');
-  document.getElementById('auth-modal-title').textContent = mode === 'register' ? 'Create Account' : 'Sign In (Demo)';
-  const body = document.getElementById('auth-modal-body');
-  if (mode === 'login') {
-    body.innerHTML = `
+    /* ==================== AUTH MODAL ==================== */
+    function openAuthModal(mode) {
+      document.getElementById('auth-modal').classList.add('open');
+      document.getElementById('auth-modal-title').textContent = mode === 'register' ? 'Create Account' : 'Sign In (Demo)';
+      const body = document.getElementById('auth-modal-body');
+      if (mode === 'login') {
+        body.innerHTML = `
       <p style="font-size:13.5px;color:#475569;margin-bottom:16px;">Choose any role below to jump straight into its live interactive workspace:</p>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <button class="btn btn-indigo" style="justify-content:space-between;" onclick="closeAuthModal();enterDashboard('admin')"><span>Admin Dashboard</span><span style="font-size:11px;opacity:.85;">admin@capacityconnect.io</span></button>
         <button class="btn btn-emerald" style="justify-content:space-between;border-radius:12px;" onclick="closeAuthModal();enterDashboard('trainer')"><span>Trainer Studio</span><span style="font-size:11px;opacity:.85;">ananya.sharma@capacityconnect.io</span></button>
         <button class="btn btn-orange" style="justify-content:space-between;border-radius:12px;" onclick="closeAuthModal();enterDashboard('trainee')"><span>Trainee Portal</span><span style="font-size:11px;opacity:.85;">aarav.mehta@learner.io</span></button>
       </div>`;
-  } else {
-    body.innerHTML = `
+      } else {
+        body.innerHTML = `
       <form onsubmit="handleDemoRegister(event)" style="display:flex;flex-direction:column;gap:12px;">
         <div><label class="lbl">Full Name</label><input id="reg-name" class="input" required placeholder="e.g. Riya Verma"/></div>
         <div><label class="lbl">Email Address</label><input id="reg-email" type="email" class="input" required placeholder="riya@organization.com"/></div>
@@ -804,87 +1568,87 @@ function openAuthModal(mode) {
         <button type="submit" class="btn btn-orange" style="margin-top:6px;">Submit Registration</button>
         <p style="font-size:12px;color:#64748b;">New users appear in <strong>Admin &rarr; User Approvals</strong> as Pending!</p>
       </form>`;
-  }
-}
-function closeAuthModal() { document.getElementById('auth-modal').classList.remove('open'); }
-function handleDemoRegister(e) {
-  e.preventDefault();
-  const name = document.getElementById('reg-name').value.trim();
-  const email = document.getElementById('reg-email').value.trim();
-  const role = document.getElementById('reg-role').value;
-  db.users.push({ id:'u-'+Date.now(), name, email, role, status:'pending', active:true });
-  saveDb();
-  closeAuthModal();
-  showToast(`Registered ${name}! Approve them inside Admin → User Approvals.`);
-}
+      }
+    }
+    function closeAuthModal() { document.getElementById('auth-modal').classList.remove('open'); }
+    function handleDemoRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const role = document.getElementById('reg-role').value;
+      db.users.push({ id: 'u-' + Date.now(), name, email, role, status: 'pending', active: true });
+      saveDb();
+      closeAuthModal();
+      showToast(`Registered ${name}! Approve them inside Admin → User Approvals.`);
+    }
 
-/* ==================== DASHBOARD SHELL ==================== */
-const ROLE_MENUS = {
-  trainee: [
-    { id:'overview', label:'Overview' },
-    { id:'courses', label:'Explore Courses' },
-    { id:'enrollments', label:'My Enrollments' },
-    { id:'assessments', label:'MCQ Assessment Player' },
-    { id:'certificates', label:'Certificates' },
-  ],
-  trainer: [
-    { id:'overview', label:'Overview' },
-    { id:'courses', label:'Manage Courses' },
-    { id:'performance', label:'Trainee Performance' },
-  ],
-  admin: [
-    { id:'overview', label:'Analytics Overview' },
-    { id:'competency', label:'Competency Mapping' },
-    { id:'users', label:'User Approvals' },
-    { id:'announcements', label:'Announcements' },
-  ],
-};
+    /* ==================== DASHBOARD SHELL ==================== */
+    const ROLE_MENUS = {
+      trainee: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'courses', label: 'Explore Courses' },
+        { id: 'enrollments', label: 'My Enrollments' },
+        { id: 'assessments', label: 'MCQ Assessment Player' },
+        { id: 'certificates', label: 'Certificates' },
+      ],
+      trainer: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'courses', label: 'Manage Courses' },
+        { id: 'performance', label: 'Trainee Performance' },
+      ],
+      admin: [
+        { id: 'overview', label: 'Analytics Overview' },
+        { id: 'competency', label: 'Competency Mapping' },
+        { id: 'users', label: 'User Approvals' },
+        { id: 'announcements', label: 'Announcements' },
+      ],
+    };
 
-function enterDashboard(role, page) {
-  clearInterval(quizTimer);
-  quizState = null;
-  currentRole = role;
-  currentPage = page || ROLE_MENUS[role][0].id;
-  document.getElementById('landing-view').style.display = 'none';
-  document.getElementById('app-view').style.display = 'block';
-  document.getElementById('dash-role-pill').textContent = role.charAt(0).toUpperCase()+role.slice(1)+' Workspace';
-  document.getElementById('topbar-role').textContent = role.charAt(0).toUpperCase()+role.slice(1);
-  document.getElementById('topbar-user').textContent = role === 'admin' ? 'Platform Admin' : role === 'trainer' ? 'Dr. Ananya Sharma' : 'Aarav Mehta';
-  renderSidebar();
-  renderDashboardPage();
-  window.scrollTo(0,0);
-}
+    function enterDashboard(role, page) {
+      clearInterval(quizTimer);
+      quizState = null;
+      currentRole = role;
+      currentPage = page || ROLE_MENUS[role][0].id;
+      document.getElementById('landing-view').style.display = 'none';
+      document.getElementById('app-view').style.display = 'block';
+      document.getElementById('dash-role-pill').textContent = role.charAt(0).toUpperCase() + role.slice(1) + ' Workspace';
+      document.getElementById('topbar-role').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+      document.getElementById('topbar-user').textContent = role === 'admin' ? 'Platform Admin' : role === 'trainer' ? 'Dr. Ananya Sharma' : 'Aarav Mehta';
+      renderSidebar();
+      renderDashboardPage();
+      window.scrollTo(0, 0);
+    }
 
-function exitToLanding() {
-  clearInterval(quizTimer);
-  document.getElementById('app-view').style.display = 'none';
-  document.getElementById('landing-view').style.display = 'block';
-  renderLanding();
-  window.scrollTo(0,0);
-}
+    function exitToLanding() {
+      clearInterval(quizTimer);
+      document.getElementById('app-view').style.display = 'none';
+      document.getElementById('landing-view').style.display = 'block';
+      renderLanding();
+      window.scrollTo(0, 0);
+    }
 
-function renderSidebar() {
-  document.getElementById('side-nav').innerHTML = ROLE_MENUS[currentRole].map(m =>
-    `<button class="side-link ${currentPage===m.id?'active':''}" onclick="currentPage='${m.id}';renderSidebar();renderDashboardPage();">${m.label}</button>`
-  ).join('');
-}
+    function renderSidebar() {
+      document.getElementById('side-nav').innerHTML = ROLE_MENUS[currentRole].map(m =>
+        `<button class="side-link ${currentPage === m.id ? 'active' : ''}" onclick="currentPage='${m.id}';renderSidebar();renderDashboardPage();">${m.label}</button>`
+      ).join('');
+    }
 
-function renderDashboardPage() {
-  const menu = ROLE_MENUS[currentRole].find(m => m.id === currentPage);
-  document.getElementById('topbar-page').textContent = menu ? menu.label : 'Overview';
-  const el = document.getElementById('app-content');
+    function renderDashboardPage() {
+      const menu = ROLE_MENUS[currentRole].find(m => m.id === currentPage);
+      document.getElementById('topbar-page').textContent = menu ? menu.label : 'Overview';
+      const el = document.getElementById('app-content');
 
-  if (currentRole === 'trainee') {
-    if (currentPage === 'overview') {
-      const avg = db.quizResults.length ? Math.round(db.quizResults.reduce((s,r)=>s+r.score,0)/db.quizResults.length) : 0;
-      el.innerHTML = `
+      if (currentRole === 'trainee') {
+        if (currentPage === 'overview') {
+          const avg = db.quizResults.length ? Math.round(db.quizResults.reduce((s, r) => s + r.score, 0) / db.quizResults.length) : 0;
+          el.innerHTML = `
         <div class="bg-chalk" style="padding:28px;border-radius:24px;color:#fff;margin-bottom:22px;">
           <h1 class="font-display" style="font-size:28px;text-transform:uppercase;">Welcome back, <span style="color:#fff1ce;">Aarav!</span></h1>
           <p style="color:#cbd5e1;font-size:14px;margin-top:6px;">Continue your courses or launch the live timed MCQ assessment player.</p>
         </div>
         <div class="grid-4" style="margin-bottom:22px;">
           <div class="card"><div class="stat-lbl">Enrolled Courses</div><div class="stat-val" style="margin-top:6px;">${db.myEnrollments.length}</div></div>
-          <div class="card"><div class="stat-lbl">Completed</div><div class="stat-val" style="margin-top:6px;color:var(--emerald);">${db.myEnrollments.filter(e=>e.progress>=100).length}</div></div>
+          <div class="card"><div class="stat-lbl">Completed</div><div class="stat-val" style="margin-top:6px;color:var(--emerald);">${db.myEnrollments.filter(e => e.progress >= 100).length}</div></div>
           <div class="card"><div class="stat-lbl">Avg MCQ Score</div><div class="stat-val" style="margin-top:6px;color:var(--indigo);">${avg}%</div></div>
           <div class="card"><div class="stat-lbl">Certificates</div><div class="stat-val" style="margin-top:6px;color:var(--orange);">${db.certificates.length}</div></div>
         </div>
@@ -892,62 +1656,62 @@ function renderDashboardPage() {
           <h3 style="margin-bottom:14px;">Course Completion Progress</h3>
           <div style="display:flex;flex-direction:column;gap:14px;">
             ${db.myEnrollments.map(e => {
-              const c = db.courses.find(x=>x.id===e.courseId);
-              if (!c) return '';
-              return `<div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;"><span>${c.title}</span><span style="color:var(--emerald-dark);">${e.progress}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${e.progress}%;"></div></div></div>`;
-            }).join('')}
+            const c = db.courses.find(x => x.id === e.courseId);
+            if (!c) return '';
+            return `<div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;"><span>${c.title}</span><span style="color:var(--emerald-dark);">${e.progress}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${e.progress}%;"></div></div></div>`;
+          }).join('')}
           </div>
         </div>`;
-    } else if (currentPage === 'courses') {
-      el.innerHTML = `<h2 style="margin-bottom:18px;">Explore Courses</h2><div class="grid-3">${db.courses.map(c => {
-        const en = db.myEnrollments.some(e=>e.courseId===c.id);
-        return `<div class="card" style="display:flex;flex-direction:column;gap:10px;">
+        } else if (currentPage === 'courses') {
+          el.innerHTML = `<h2 style="margin-bottom:18px;">Explore Courses</h2><div class="grid-3">${db.courses.map(c => {
+            const en = db.myEnrollments.some(e => e.courseId === c.id);
+            return `<div class="card" style="display:flex;flex-direction:column;gap:10px;">
           <div><span class="badge b-indigo">${c.category}</span> <span class="badge b-amber">${c.level}</span></div>
           <h3 style="font-size:16px;">${c.title}</h3>
           <p style="font-size:13px;color:#475569;flex:1;">${c.desc}</p>
           <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1f5f9;padding-top:12px;">
             <span style="font-size:12px;color:#64748b;">${c.duration}</span>
-            <button class="btn ${en?'btn-emerald':'btn-indigo'}" style="padding:7px 14px;font-size:12px;" onclick="enrollCourse('${c.id}');renderDashboardPage();">${en?'Enrolled':'Enroll Now'}</button>
+            <button class="btn ${en ? 'btn-emerald' : 'btn-indigo'}" style="padding:7px 14px;font-size:12px;" onclick="enrollCourse('${c.id}');renderDashboardPage();">${en ? 'Enrolled' : 'Enroll Now'}</button>
           </div></div>`;
-      }).join('')}</div>`;
-    } else if (currentPage === 'enrollments') {
-      el.innerHTML = `<h2 style="margin-bottom:18px;">My Enrollments</h2><div class="grid-2">${db.myEnrollments.map(e => {
-        const c = db.courses.find(x=>x.id===e.courseId);
-        if (!c) return '';
-        return `<div class="card"><span class="badge ${e.progress>=100?'b-emerald':'b-amber'}">${e.progress>=100?'Completed':'In Progress'}</span>
+          }).join('')}</div>`;
+        } else if (currentPage === 'enrollments') {
+          el.innerHTML = `<h2 style="margin-bottom:18px;">My Enrollments</h2><div class="grid-2">${db.myEnrollments.map(e => {
+            const c = db.courses.find(x => x.id === e.courseId);
+            if (!c) return '';
+            return `<div class="card"><span class="badge ${e.progress >= 100 ? 'b-emerald' : 'b-amber'}">${e.progress >= 100 ? 'Completed' : 'In Progress'}</span>
           <h3 style="margin:10px 0 4px;">${c.title}</h3><p style="font-size:12.5px;color:#64748b;margin-bottom:14px;">Trainer: ${c.trainer}</p>
           <div class="progress-bar"><div class="progress-fill" style="width:${e.progress}%;"></div></div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
             <span style="font-size:13px;font-weight:700;">${e.progress}%</span>
-            ${e.progress<100?`<button class="btn btn-emerald" style="padding:7px 14px;font-size:12px;border-radius:10px;" onclick="markCourseDone('${c.id}')">Mark 100% Complete</button>`:'<span style="font-size:12px;font-weight:700;color:var(--emerald-dark);">&#10004; Done</span>'}
+            ${e.progress < 100 ? `<button class="btn btn-emerald" style="padding:7px 14px;font-size:12px;border-radius:10px;" onclick="markCourseDone('${c.id}')">Mark 100% Complete</button>` : '<span style="font-size:12px;font-weight:700;color:var(--emerald-dark);">&#10004; Done</span>'}
           </div></div>`;
-      }).join('')}</div>`;
-    } else if (currentPage === 'assessments') {
-      renderQuizView(el);
-    } else if (currentPage === 'certificates') {
-      el.innerHTML = `<h2 style="margin-bottom:18px;">Earned Certificates</h2><div class="grid-2">${db.certificates.map(c => `
+          }).join('')}</div>`;
+        } else if (currentPage === 'assessments') {
+          renderQuizView(el);
+        } else if (currentPage === 'certificates') {
+          el.innerHTML = `<h2 style="margin-bottom:18px;">Earned Certificates</h2><div class="grid-2">${db.certificates.map(c => `
         <div style="background:#fff8e7;border:2px solid #1d1e1b;border-radius:22px;padding:24px;">
           <span class="badge b-emerald">${c.grade}</span>
           <h3 class="font-display" style="font-size:20px;text-transform:uppercase;margin:12px 0 6px;">${c.course}</h3>
           <p style="font-size:13.5px;font-weight:600;">Awarded to: ${c.trainee}</p>
           <p style="font-size:12px;color:#57534e;margin-top:10px;">ID: <strong>${c.id}</strong> &bull; Score: ${c.score} &bull; Issued ${c.date}</p>
         </div>`).join('')}</div>`;
-    }
-  } else if (currentRole === 'trainer') {
-    if (currentPage === 'overview') {
-      el.innerHTML = `
+        }
+      } else if (currentRole === 'trainer') {
+        if (currentPage === 'overview') {
+          el.innerHTML = `
         <div class="bg-chalk" style="padding:26px;border-radius:24px;color:#fff;margin-bottom:22px;">
           <h1 class="font-display" style="font-size:26px;text-transform:uppercase;">Trainer <span style="color:#fff1ce;">Studio</span></h1>
           <p style="color:#cbd5e1;font-size:14px;margin-top:4px;">Publish new courses directly into the public catalog and track cohort performance.</p>
         </div>
         <div class="grid-4">
           <div class="card"><div class="stat-lbl">Total Courses</div><div class="stat-val" style="margin-top:6px;">${db.courses.length}</div></div>
-          <div class="card"><div class="stat-lbl">Total Enrolled</div><div class="stat-val" style="margin-top:6px;color:var(--emerald);">${db.courses.reduce((s,c)=>s+c.enrolled,0)}</div></div>
+          <div class="card"><div class="stat-lbl">Total Enrolled</div><div class="stat-val" style="margin-top:6px;color:var(--emerald);">${db.courses.reduce((s, c) => s + c.enrolled, 0)}</div></div>
           <div class="card"><div class="stat-lbl">Avg Score</div><div class="stat-val" style="margin-top:6px;color:var(--indigo);">88%</div></div>
           <div class="card"><div class="stat-lbl">Certificates</div><div class="stat-val" style="margin-top:6px;color:var(--orange);">${db.certificates.length}</div></div>
         </div>`;
-    } else if (currentPage === 'courses') {
-      el.innerHTML = `
+        } else if (currentPage === 'courses') {
+          el.innerHTML = `
         <h2 style="margin-bottom:16px;">Manage Courses</h2>
         <div class="card" style="margin-bottom:20px;">
           <h3 style="margin-bottom:12px;">Create New Course (syncs to Homepage!)</h3>
@@ -959,16 +1723,16 @@ function renderDashboardPage() {
             <button type="submit" class="btn btn-emerald" style="border-radius:12px;">+ Publish Course</button>
           </form>
         </div>
-        <div class="grid-3">${db.courses.map(c=>`<div class="card"><span class="badge b-indigo">${c.category}</span><h3 style="margin:8px 0 4px;font-size:15px;">${c.title}</h3><p style="font-size:12.5px;color:#64748b;">${c.trainer} &bull; ${c.enrolled} enrolled</p></div>`).join('')}</div>`;
-    } else if (currentPage === 'performance') {
-      el.innerHTML = `<h2 style="margin-bottom:16px;">Trainee Performance</h2><div class="card table-wrap"><table><thead><tr><th>Trainee</th><th>Email</th><th>Status</th><th>Score</th></tr></thead><tbody>
-        ${db.users.filter(u=>u.role==='trainee').map((u,i)=>`<tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td><span class="badge ${u.status==='approved'?'b-emerald':'b-amber'}">${u.status}</span></td><td><strong>${80+(i*4)%18}%</strong></td></tr>`).join('')}
+        <div class="grid-3">${db.courses.map(c => `<div class="card"><span class="badge b-indigo">${c.category}</span><h3 style="margin:8px 0 4px;font-size:15px;">${c.title}</h3><p style="font-size:12.5px;color:#64748b;">${c.trainer} &bull; ${c.enrolled} enrolled</p></div>`).join('')}</div>`;
+        } else if (currentPage === 'performance') {
+          el.innerHTML = `<h2 style="margin-bottom:16px;">Trainee Performance</h2><div class="card table-wrap"><table><thead><tr><th>Trainee</th><th>Email</th><th>Status</th><th>Score</th></tr></thead><tbody>
+        ${db.users.filter(u => u.role === 'trainee').map((u, i) => `<tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td><span class="badge ${u.status === 'approved' ? 'b-emerald' : 'b-amber'}">${u.status}</span></td><td><strong>${80 + (i * 4) % 18}%</strong></td></tr>`).join('')}
       </tbody></table></div>`;
-    }
-  } else if (currentRole === 'admin') {
-    if (currentPage === 'overview') {
-      const pending = db.users.filter(u=>u.status==='pending').length;
-      el.innerHTML = `
+        }
+      } else if (currentRole === 'admin') {
+        if (currentPage === 'overview') {
+          const pending = db.users.filter(u => u.status === 'pending').length;
+          el.innerHTML = `
         <div class="bg-chalk" style="padding:26px;border-radius:24px;color:#fff;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
           <div>
             <h1 class="font-display" style="font-size:26px;text-transform:uppercase;">Admin <span style="color:#fff1ce;">Command Center</span></h1>
@@ -985,19 +1749,19 @@ function renderDashboardPage() {
         <div class="card">
           <h3 style="margin-bottom:14px;">Enrollments by Course</h3>
           <div style="display:flex;flex-direction:column;gap:12px;">
-            ${db.courses.map(c=>`<div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px;"><span>${c.title}</span><span>${c.enrolled} learners</span></div><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,c.enrolled*6)}%;background:var(--indigo);"></div></div></div>`).join('')}
+            ${db.courses.map(c => `<div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px;"><span>${c.title}</span><span>${c.enrolled} learners</span></div><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, c.enrolled * 6)}%;background:var(--indigo);"></div></div></div>`).join('')}
           </div>
         </div>`;
-    } else if (currentPage === 'competency') {
-      renderCompetencyView(el);
-    } else if (currentPage === 'users') {
-      el.innerHTML = `<h2 style="margin-bottom:16px;">User Approvals &amp; Management</h2><div class="card table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody>
-        ${db.users.map(u=>`<tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td><span class="badge b-sky" style="text-transform:capitalize;">${u.role}</span></td><td><span class="badge ${u.status==='approved'?'b-emerald':u.status==='pending'?'b-amber':'b-rose'}">${u.status}</span></td><td>
-          ${u.status==='pending'?`<button class="btn btn-emerald" style="padding:5px 11px;font-size:11px;border-radius:8px;margin-right:4px;" onclick="setUserStatus('${u.id}','approved')">Approve</button><button class="btn" style="padding:5px 11px;font-size:11px;border-radius:8px;background:#e11d48;color:#fff;" onclick="setUserStatus('${u.id}','rejected')">Reject</button>`:'<span style="font-size:12px;color:#64748b;">—</span>'}
+        } else if (currentPage === 'competency') {
+          renderCompetencyView(el);
+        } else if (currentPage === 'users') {
+          el.innerHTML = `<h2 style="margin-bottom:16px;">User Approvals &amp; Management</h2><div class="card table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody>
+        ${db.users.map(u => `<tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td><span class="badge b-sky" style="text-transform:capitalize;">${u.role}</span></td><td><span class="badge ${u.status === 'approved' ? 'b-emerald' : u.status === 'pending' ? 'b-amber' : 'b-rose'}">${u.status}</span></td><td>
+          ${u.status === 'pending' ? `<button class="btn btn-emerald" style="padding:5px 11px;font-size:11px;border-radius:8px;margin-right:4px;" onclick="setUserStatus('${u.id}','approved')">Approve</button><button class="btn" style="padding:5px 11px;font-size:11px;border-radius:8px;background:#e11d48;color:#fff;" onclick="setUserStatus('${u.id}','rejected')">Reject</button>` : '<span style="font-size:12px;color:#64748b;">—</span>'}
         </td></tr>`).join('')}
       </tbody></table></div>`;
-    } else if (currentPage === 'announcements') {
-      el.innerHTML = `
+        } else if (currentPage === 'announcements') {
+          el.innerHTML = `
         <h2 style="margin-bottom:16px;">Announcements Publisher</h2>
         <div class="card" style="margin-bottom:18px;">
           <form onsubmit="addAnnouncement(event)" style="display:flex;flex-direction:column;gap:10px;">
@@ -1006,66 +1770,66 @@ function renderDashboardPage() {
             <button type="submit" class="btn btn-orange" style="align-self:flex-start;">Publish to Homepage</button>
           </form>
         </div>
-        <div style="display:flex;flex-direction:column;gap:12px;">${db.announcements.map(a=>`<div class="card"><span class="badge b-indigo">${a.cat}</span> <span style="font-size:12px;color:#64748b;">${a.date}</span><h3 style="margin:6px 0 4px;">${a.title}</h3><p style="font-size:13.5px;color:#475569;">${a.body}</p></div>`).join('')}</div>`;
+        <div style="display:flex;flex-direction:column;gap:12px;">${db.announcements.map(a => `<div class="card"><span class="badge b-indigo">${a.cat}</span> <span style="font-size:12px;color:#64748b;">${a.date}</span><h3 style="margin:6px 0 4px;">${a.title}</h3><p style="font-size:13.5px;color:#475569;">${a.body}</p></div>`).join('')}</div>`;
+        }
+      }
     }
-  }
-}
 
-function markCourseDone(courseId) {
-  const en = db.myEnrollments.find(e=>e.courseId===courseId);
-  if (en) {
-    en.progress = 100;
-    const c = db.courses.find(x=>x.id===courseId);
-    if (c && !db.certificates.some(cert=>cert.course===c.title && cert.trainee==='Aarav Mehta')) {
-      db.certificates.unshift({ id:'CC-2026-'+Math.random().toString(36).slice(2,7).toUpperCase(), trainee:'Aarav Mehta', course:c.title, trainer:c.trainer, score:'92%', grade:'Distinction (A+)', date:'Today' });
+    function markCourseDone(courseId) {
+      const en = db.myEnrollments.find(e => e.courseId === courseId);
+      if (en) {
+        en.progress = 100;
+        const c = db.courses.find(x => x.id === courseId);
+        if (c && !db.certificates.some(cert => cert.course === c.title && cert.trainee === 'Aarav Mehta')) {
+          db.certificates.unshift({ id: 'CC-2026-' + Math.random().toString(36).slice(2, 7).toUpperCase(), trainee: 'Aarav Mehta', course: c.title, trainer: c.trainer, score: '92%', grade: 'Distinction (A+)', date: 'Today' });
+        }
+        saveDb();
+        showToast('Course completed! Certificate unlocked in Certificates tab.');
+        renderDashboardPage();
+      }
     }
-    saveDb();
-    showToast('Course completed! Certificate unlocked in Certificates tab.');
-    renderDashboardPage();
-  }
-}
 
-function addCourse(e) {
-  e.preventDefault();
-  db.courses.unshift({
-    id:'c-'+Date.now(),
-    title:document.getElementById('nc-title').value.trim(),
-    category:document.getElementById('nc-cat').value.trim(),
-    level:document.getElementById('nc-lvl').value,
-    desc:document.getElementById('nc-desc').value.trim(),
-    duration:'4 Weeks', trainer:'Dr. Ananya Sharma', enrolled:0,
-    bg:'linear-gradient(135deg,#1d1e1b,#3730a3,#3aa17e)'
-  });
-  saveDb();
-  showToast('Course published! Also visible on the public homepage.');
-  renderDashboardPage();
-}
+    function addCourse(e) {
+      e.preventDefault();
+      db.courses.unshift({
+        id: 'c-' + Date.now(),
+        title: document.getElementById('nc-title').value.trim(),
+        category: document.getElementById('nc-cat').value.trim(),
+        level: document.getElementById('nc-lvl').value,
+        desc: document.getElementById('nc-desc').value.trim(),
+        duration: '4 Weeks', trainer: 'Dr. Ananya Sharma', enrolled: 0,
+        bg: 'linear-gradient(135deg,#1d1e1b,#3730a3,#3aa17e)'
+      });
+      saveDb();
+      showToast('Course published! Also visible on the public homepage.');
+      renderDashboardPage();
+    }
 
-function setUserStatus(id, status) {
-  const u = db.users.find(x=>x.id===id);
-  if (u) u.status = status;
-  saveDb();
-  showToast(`${u.name} marked as ${status}.`);
-  renderDashboardPage();
-}
+    function setUserStatus(id, status) {
+      const u = db.users.find(x => x.id === id);
+      if (u) u.status = status;
+      saveDb();
+      showToast(`${u.name} marked as ${status}.`);
+      renderDashboardPage();
+    }
 
-function addAnnouncement(e) {
-  e.preventDefault();
-  db.announcements.unshift({
-    id:'an-'+Date.now(),
-    title:document.getElementById('an-title').value.trim(),
-    body:document.getElementById('an-body').value.trim(),
-    cat:'Important', date:'Today'
-  });
-  saveDb();
-  showToast('Announcement published to homepage!');
-  renderDashboardPage();
-}
+    function addAnnouncement(e) {
+      e.preventDefault();
+      db.announcements.unshift({
+        id: 'an-' + Date.now(),
+        title: document.getElementById('an-title').value.trim(),
+        body: document.getElementById('an-body').value.trim(),
+        cat: 'Important', date: 'Today'
+      });
+      saveDb();
+      showToast('Announcement published to homepage!');
+      renderDashboardPage();
+    }
 
-/* ==================== LIVE MCQ QUIZ PLAYER ==================== */
-function renderQuizView(el) {
-  if (!quizState) {
-    el.innerHTML = `
+    /* ==================== LIVE MCQ QUIZ PLAYER ==================== */
+    function renderQuizView(el) {
+      if (!quizState) {
+        el.innerHTML = `
       <h2 style="margin-bottom:16px;">MCQ Assessments</h2>
       <div class="grid-2">
         <div class="card">
@@ -1076,26 +1840,26 @@ function renderQuizView(el) {
         </div>
         <div class="card">
           <h3 style="margin-bottom:10px;">Recent Results</h3>
-          ${db.quizResults.map(r=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13.5px;"><span>${r.title} (${r.date})</span><span class="badge ${r.passed?'b-emerald':'b-rose'}">${r.score}%</span></div>`).join('')}
+          ${db.quizResults.map(r => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13.5px;"><span>${r.title} (${r.date})</span><span class="badge ${r.passed ? 'b-emerald' : 'b-rose'}">${r.score}%</span></div>`).join('')}
         </div>
       </div>`;
-    return;
-  }
-  if (quizState.done) {
-    el.innerHTML = `
+        return;
+      }
+      if (quizState.done) {
+        el.innerHTML = `
       <div class="card" style="text-align:center;max-width:520px;margin:20px auto;padding:34px;">
-        <div style="font-size:48px;">${quizState.passed?'&#127881;':'&#128218;'}</div>
-        <h2 style="margin:10px 0 6px;">${quizState.passed?'Congratulations — Passed!':'Keep Practicing!'}</h2>
-        <div class="font-display" style="font-size:44px;color:${quizState.passed?'var(--emerald)':'var(--orange)'};margin:12px 0;">${quizState.pct}%</div>
+        <div style="font-size:48px;">${quizState.passed ? '&#127881;' : '&#128218;'}</div>
+        <h2 style="margin:10px 0 6px;">${quizState.passed ? 'Congratulations — Passed!' : 'Keep Practicing!'}</h2>
+        <div class="font-display" style="font-size:44px;color:${quizState.passed ? 'var(--emerald)' : 'var(--orange)'};margin:12px 0;">${quizState.pct}%</div>
         <p style="font-size:14px;color:#475569;margin-bottom:20px;">Correct: <strong>${quizState.correct}</strong> / ${db.quiz.length}</p>
         <button class="btn btn-indigo" onclick="quizState=null;renderDashboardPage();">Back to Assessments</button>
       </div>`;
-    return;
-  }
-  const q = db.quiz[quizState.idx];
-  const mm = String(Math.floor(quizState.sec/60)).padStart(2,'0');
-  const ss = String(quizState.sec%60).padStart(2,'0');
-  el.innerHTML = `
+        return;
+      }
+      const q = db.quiz[quizState.idx];
+      const mm = String(Math.floor(quizState.sec / 60)).padStart(2, '0');
+      const ss = String(quizState.sec % 60).padStart(2, '0');
+      el.innerHTML = `
     <div class="bg-chalk" style="padding:18px 22px;border-radius:18px;color:#fff;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
       <strong>AI Fundamentals MCQ Assessment</strong>
       <div style="display:flex;gap:10px;align-items:center;">
@@ -1104,68 +1868,68 @@ function renderQuizView(el) {
       </div>
     </div>
     <div class="card">
-      <span class="badge b-indigo">Question ${quizState.idx+1} of ${db.quiz.length}</span>
+      <span class="badge b-indigo">Question ${quizState.idx + 1} of ${db.quiz.length}</span>
       <h3 style="font-size:18px;margin:14px 0 18px;">${q.q}</h3>
       <div style="display:flex;flex-direction:column;gap:10px;">
-        ${q.opts.map((opt,i)=>{
-          const sel = quizState.answers[quizState.idx]===i;
-          return `<button onclick="quizState.answers[${quizState.idx}]=${i};renderDashboardPage();" style="text-align:left;padding:13px 16px;border-radius:14px;border:2px solid ${sel?'#4f46e5':'#e2e8f0'};background:${sel?'#eef2ff':'#fff'};font-weight:600;cursor:pointer;">${String.fromCharCode(65+i)}. ${opt}</button>`;
-        }).join('')}
+        ${q.opts.map((opt, i) => {
+        const sel = quizState.answers[quizState.idx] === i;
+        return `<button onclick="quizState.answers[${quizState.idx}]=${i};renderDashboardPage();" style="text-align:left;padding:13px 16px;border-radius:14px;border:2px solid ${sel ? '#4f46e5' : '#e2e8f0'};background:${sel ? '#eef2ff' : '#fff'};font-weight:600;cursor:pointer;">${String.fromCharCode(65 + i)}. ${opt}</button>`;
+      }).join('')}
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:22px;">
-        <button class="btn-outline-dark" ${quizState.idx===0?'disabled':''} onclick="quizState.idx--;renderDashboardPage();">&larr; Prev</button>
-        <button class="btn btn-indigo" onclick="if(quizState.idx<db.quiz.length-1){quizState.idx++;renderDashboardPage();}else{submitQuiz();}">${quizState.idx<db.quiz.length-1?'Next &rarr;':'Finish &amp; Score'}</button>
+        <button class="btn-outline-dark" ${quizState.idx === 0 ? 'disabled' : ''} onclick="quizState.idx--;renderDashboardPage();">&larr; Prev</button>
+        <button class="btn btn-indigo" onclick="if(quizState.idx<db.quiz.length-1){quizState.idx++;renderDashboardPage();}else{submitQuiz();}">${quizState.idx < db.quiz.length - 1 ? 'Next &rarr;' : 'Finish &amp; Score'}</button>
       </div>
     </div>`;
-}
-function startQuiz() {
-  quizState = { idx:0, answers:[], sec:600, done:false };
-  clearInterval(quizTimer);
-  quizTimer = setInterval(()=>{
-    if (!quizState || quizState.done) return clearInterval(quizTimer);
-    quizState.sec--;
-    if (quizState.sec <= 0) submitQuiz();
-    else if (currentRole==='trainee' && currentPage==='assessments') renderDashboardPage();
-  }, 1000);
-  renderDashboardPage();
-}
-function submitQuiz() {
-  clearInterval(quizTimer);
-  let correct = 0;
-  db.quiz.forEach((q,i)=>{ if (quizState.answers[i]===q.ans) correct++; });
-  const pct = Math.round((correct/db.quiz.length)*100);
-  const passed = pct >= 50;
-  quizState = { done:true, correct, pct, passed };
-  db.quizResults.unshift({ title:'AI Fundamentals MCQ', score:pct, passed, date:'Today' });
-  saveDb();
-  showToast(`Scored ${pct}%!`);
-  renderDashboardPage();
-}
+    }
+    function startQuiz() {
+      quizState = { idx: 0, answers: [], sec: 600, done: false };
+      clearInterval(quizTimer);
+      quizTimer = setInterval(() => {
+        if (!quizState || quizState.done) return clearInterval(quizTimer);
+        quizState.sec--;
+        if (quizState.sec <= 0) submitQuiz();
+        else if (currentRole === 'trainee' && currentPage === 'assessments') renderDashboardPage();
+      }, 1000);
+      renderDashboardPage();
+    }
+    function submitQuiz() {
+      clearInterval(quizTimer);
+      let correct = 0;
+      db.quiz.forEach((q, i) => { if (quizState.answers[i] === q.ans) correct++; });
+      const pct = Math.round((correct / db.quiz.length) * 100);
+      const passed = pct >= 50;
+      quizState = { done: true, correct, pct, passed };
+      db.quizResults.unshift({ title: 'AI Fundamentals MCQ', score: pct, passed, date: 'Today' });
+      saveDb();
+      showToast(`Scored ${pct}%!`);
+      renderDashboardPage();
+    }
 
-/* ==================== WEIGHTED COMPETENCY MAPPING ==================== */
-let selectedCompSubject = 'Artificial Intelligence';
-let customCompSkills = '';
-function renderCompetencyView(el) {
-  const subjects = Object.keys(db.competencies);
-  const cfg = customCompSkills.trim()
-    ? { skills: customCompSkills.split(',').map(s=>s.trim()).filter(Boolean), quals:[], minYears:2, certs:[] }
-    : db.competencies[selectedCompSubject];
+    /* ==================== WEIGHTED COMPETENCY MAPPING ==================== */
+    let selectedCompSubject = 'Artificial Intelligence';
+    let customCompSkills = '';
+    function renderCompetencyView(el) {
+      const subjects = Object.keys(db.competencies);
+      const cfg = customCompSkills.trim()
+        ? { skills: customCompSkills.split(',').map(s => s.trim()).filter(Boolean), quals: [], minYears: 2, certs: [] }
+        : db.competencies[selectedCompSubject];
 
-  const matchList = (list, target) => list.some(x => x.toLowerCase().includes(target.toLowerCase()) || target.toLowerCase().includes(x.toLowerCase()));
-  const ranked = db.users.filter(u=>u.role==='trainer').map(t => {
-    const matched = cfg.skills.filter(s => matchList(t.skills||[], s));
-    const missing = cfg.skills.filter(s => !matchList(t.skills||[], s));
-    const sPts = cfg.skills.length ? (matched.length/cfg.skills.length)*40 : 0;
-    const qMatched = (cfg.quals||[]).filter(q => matchList(t.quals||[], q));
-    const qPts = (cfg.quals||[]).length ? (qMatched.length/cfg.quals.length)*25 : 20;
-    const ePts = Math.min((t.years||0)/(cfg.minYears*1.5),1)*20;
-    const cMatched = (cfg.certs||[]).filter(c => matchList(t.certs||[], c));
-    const cPts = (cfg.certs||[]).length ? (cMatched.length/cfg.certs.length)*15 : 10;
-    const score = Math.round(Math.min(100, sPts+qPts+ePts+cPts));
-    return { t, score, matched, missing, breakdown:{ s:sPts.toFixed(1), q:qPts.toFixed(1), e:ePts.toFixed(1), c:cPts.toFixed(1) } };
-  }).sort((a,b)=>b.score-a.score);
+      const matchList = (list, target) => list.some(x => x.toLowerCase().includes(target.toLowerCase()) || target.toLowerCase().includes(x.toLowerCase()));
+      const ranked = db.users.filter(u => u.role === 'trainer').map(t => {
+        const matched = cfg.skills.filter(s => matchList(t.skills || [], s));
+        const missing = cfg.skills.filter(s => !matchList(t.skills || [], s));
+        const sPts = cfg.skills.length ? (matched.length / cfg.skills.length) * 40 : 0;
+        const qMatched = (cfg.quals || []).filter(q => matchList(t.quals || [], q));
+        const qPts = (cfg.quals || []).length ? (qMatched.length / cfg.quals.length) * 25 : 20;
+        const ePts = Math.min((t.years || 0) / (cfg.minYears * 1.5), 1) * 20;
+        const cMatched = (cfg.certs || []).filter(c => matchList(t.certs || [], c));
+        const cPts = (cfg.certs || []).length ? (cMatched.length / cfg.certs.length) * 15 : 10;
+        const score = Math.round(Math.min(100, sPts + qPts + ePts + cPts));
+        return { t, score, matched, missing, breakdown: { s: sPts.toFixed(1), q: qPts.toFixed(1), e: ePts.toFixed(1), c: cPts.toFixed(1) } };
+      }).sort((a, b) => b.score - a.score);
 
-  el.innerHTML = `
+      el.innerHTML = `
     <div class="bg-chalk" style="padding:22px 26px;border-radius:22px;color:#fff;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
       <div>
         <h2 class="font-display" style="font-size:22px;text-transform:uppercase;">Trainer Competency Mapping</h2>
@@ -1182,7 +1946,7 @@ function renderCompetencyView(el) {
       <div>
         <label class="lbl">Select Subject Benchmark</label>
         <select class="input" onchange="selectedCompSubject=this.value;customCompSkills='';renderDashboardPage();">
-          ${subjects.map(s=>`<option value="${s}" ${s===selectedCompSubject&&!customCompSkills?'selected':''}>${s}</option>`).join('')}
+          ${subjects.map(s => `<option value="${s}" ${s === selectedCompSubject && !customCompSkills ? 'selected' : ''}>${s}</option>`).join('')}
         </select>
       </div>
       <div style="display:flex;gap:8px;align-items:flex-end;">
@@ -1191,32 +1955,33 @@ function renderCompetencyView(el) {
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:14px;">
-      ${ranked.map((r,i)=>`
-        <div class="card" style="${i===0?'border:2px solid var(--emerald);background:#f0fdf9;':''}">
+      ${ranked.map((r, i) => `
+        <div class="card" style="${i === 0 ? 'border:2px solid var(--emerald);background:#f0fdf9;' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
             <div style="display:flex;align-items:center;gap:14px;">
-              <div class="font-display" style="width:42px;height:42px;border-radius:12px;background:#1d1e1b;color:#fff1ce;display:flex;align-items:center;justify-content:center;">#${i+1}</div>
+              <div class="font-display" style="width:42px;height:42px;border-radius:12px;background:#1d1e1b;color:#fff1ce;display:flex;align-items:center;justify-content:center;">#${i + 1}</div>
               <div>
-                <h3 style="font-size:16px;">${r.t.name} <span class="badge ${r.score>=75?'b-emerald':r.score>=50?'b-sky':'b-amber'}">${r.score>=75?'Highly Recommended':r.score>=50?'Good Fit':'Partial Match'}</span></h3>
+                <h3 style="font-size:16px;">${r.t.name} <span class="badge ${r.score >= 75 ? 'b-emerald' : r.score >= 50 ? 'b-sky' : 'b-amber'}">${r.score >= 75 ? 'Highly Recommended' : r.score >= 50 ? 'Good Fit' : 'Partial Match'}</span></h3>
                 <p style="font-size:12.5px;color:#64748b;">${r.t.designation} &bull; ${r.t.years} yrs experience</p>
               </div>
             </div>
             <div style="text-align:center;background:#fff;border:1px solid #e2e8f0;padding:10px 18px;border-radius:14px;">
-              <div class="font-display" style="font-size:26px;color:${r.score>=75?'var(--emerald-dark)':r.score>=50?'var(--indigo)':'var(--orange)'};">${r.score}%</div>
+              <div class="font-display" style="font-size:26px;color:${r.score >= 75 ? 'var(--emerald-dark)' : r.score >= 50 ? 'var(--indigo)' : 'var(--orange)'};">${r.score}%</div>
               <div style="font-size:10px;color:#64748b;font-weight:700;">S:${r.breakdown.s} Q:${r.breakdown.q} E:${r.breakdown.e} C:${r.breakdown.c}</div>
             </div>
           </div>
           <div class="grid-2" style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:12px;">
-            <div><strong style="color:var(--emerald-dark);">&#10004; Matched:</strong> ${r.matched.length?r.matched.map(s=>`<span class="badge b-emerald" style="margin:2px;">${s}</span>`).join(''):'None'}</div>
-            <div><strong style="color:var(--rose);">&#10006; Missing:</strong> ${r.missing.length?r.missing.map(s=>`<span class="badge b-rose" style="margin:2px;">${s}</span>`).join(''):'<span style="color:var(--emerald-dark);font-weight:700;">Full Match!</span>'}</div>
+            <div><strong style="color:var(--emerald-dark);">&#10004; Matched:</strong> ${r.matched.length ? r.matched.map(s => `<span class="badge b-emerald" style="margin:2px;">${s}</span>`).join('') : 'None'}</div>
+            <div><strong style="color:var(--rose);">&#10006; Missing:</strong> ${r.missing.length ? r.missing.map(s => `<span class="badge b-rose" style="margin:2px;">${s}</span>`).join('') : '<span style="color:var(--emerald-dark);font-weight:700;">Full Match!</span>'}</div>
           </div>
         </div>`).join('')}
     </div>`;
-}
+    }
 
-// Init
-switchShowcase('online');
-renderLanding();
-</script>
+    // Init
+    switchShowcase('online');
+    renderLanding();
+  </script>
 </body>
+
 </html>

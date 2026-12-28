@@ -683,20 +683,38 @@ export const handleSupabaseRequest = async (config) => {
 
     if (url === '/assessments/trainee/performance' && method === 'get') {
       const uid = currentUser?._id || '';
-      const [subRes, aRes] = await Promise.all([
-        supabase.from('assessment_submissions').select('*').eq('trainee_id', uid).order('created_at', { ascending: true }),
+      const [enrData, aRes, cRes, certRes] = await Promise.all([
+        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ myEnrollments: [], mySubmissions: [] })),
         supabase.from('assessments').select('id, title, subject, course_id'),
+        supabase.from('courses').select('id, title, category'),
+        supabase.from('certificates').select('id').eq('trainee_id', uid),
       ]);
       const aMap = {};
       (aRes.data || []).forEach((a) => { aMap[a.id] = a; });
-      const subs = (subRes.data || []).map((s) => ({
-        _id: s.id,
-        assessment: aMap[s.assessment_id] || { title: 'Assessment', subject: 'General' },
-        subject: aMap[s.assessment_id]?.subject || 'General',
-        percentage: Number(s.percentage || 0),
-        passed: Boolean(s.passed),
-        submittedAt: s.submitted_at || s.created_at,
-      }));
+      const cMap = {};
+      (cRes.data || []).forEach((c) => { cMap[c.id] = c; });
+
+      const finishedSubs = (enrData.mySubmissions || []).filter((s) => s.status !== 'in_progress');
+      const subs = finishedSubs
+        .map((s) => {
+          const asm = aMap[s.assessment_id] || { title: 'Assessment', subject: 'General' };
+          return {
+            _id: s.id,
+            assessment: asm,
+            subject: asm.subject || 'General',
+            obtainedMarks: Number(s.obtained_marks ?? 0),
+            totalMarks: Number(s.total_marks ?? 0),
+            correctCount: Number(s.correct_count ?? 0),
+            incorrectCount: Number(s.incorrect_count ?? 0),
+            unansweredCount: Number(s.unanswered_count ?? 0),
+            percentage: Number(s.percentage ?? 0),
+            passed: Boolean(s.passed),
+            status: s.status,
+            submittedAt: s.submitted_at || s.created_at,
+          };
+        })
+        .sort((a, b) => new Date(a.submittedAt).getTime() - new Date(b.submittedAt).getTime());
+
       const bySubj = {};
       subs.forEach((s) => {
         if (!bySubj[s.subject]) bySubj[s.subject] = { sum: 0, count: 0 };
@@ -710,26 +728,65 @@ export const handleSupabaseRequest = async (config) => {
       }));
       const trendData = subs.map((s) => ({
         date: new Date(s.submittedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        title: s.assessment?.title || 'Assessment',
         score: s.percentage,
       }));
+
+      const myEnrollments = (enrData.myEnrollments || [])
+        .filter((e) => cMap[e.course_id])
+        .map((e) => ({
+          id: e.id,
+          courseId: e.course_id,
+          title: cMap[e.course_id]?.title || 'Course',
+          category: cMap[e.course_id]?.category || 'General',
+          completionPercentage: Number(e.completion_percentage || 0),
+          status: e.status,
+        }));
+
+      const avgScore = subs.length
+        ? Math.round(subs.reduce((sum, s) => sum + s.percentage, 0) / subs.length)
+        : 0;
+      const passRate = subs.length
+        ? Math.round((subs.filter((s) => s.passed).length / subs.length) * 100)
+        : 0;
+      const avgCompletion = myEnrollments.length
+        ? Math.round(myEnrollments.reduce((sum, e) => sum + e.completionPercentage, 0) / myEnrollments.length)
+        : 0;
+
+      const enrolledCourseIds = new Set(myEnrollments.map((e) => e.courseId));
+      const submittedIds = new Set(finishedSubs.map((s) => s.assessment_id));
+      const pendingTests = (aRes.data || []).filter(
+        (a) => enrolledCourseIds.has(a.course_id) && !submittedIds.has(a.id)
+      ).length;
+
       return ok({
         success: true,
+        summary: {
+          averageScore: avgScore,
+          testsCompleted: subs.length,
+          passRate,
+          avgCompletion,
+          enrolledCourses: myEnrollments.length,
+          completedCourses: myEnrollments.filter((e) => e.status === 'completed' || e.completionPercentage >= 100).length,
+          certificatesEarned: (certRes.data || []).length,
+          pendingTests,
+        },
+        courseProgress: myEnrollments,
         submissions: subs,
         subjectPerformance,
         trendData,
-        strengths: subjectPerformance.filter((x) => x.averageScore >= 75),
-        weaknesses: subjectPerformance.filter((x) => x.averageScore < 75),
+        strengths: subjectPerformance.filter((x) => x.averageScore >= 70),
+        weaknesses: subjectPerformance.filter((x) => x.averageScore < 70),
       });
     }
 
     if (url === '/assessments/trainer/overview' && method === 'get') {
       const uid = currentUser?._id || '';
-      const [cRes, enrData, aRes, asgRes, subRes, profRes, trainerMap] = await Promise.all([
+      const [cRes, enrData, aRes, asgRes, profRes, trainerMap] = await Promise.all([
         supabase.from('courses').select('*'),
-        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allEnrollments: [] })),
+        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allEnrollments: [], allSubmissions: [] })),
         supabase.from('assessments').select('*').order('deadline', { ascending: true }),
         supabase.from('assignments').select('*').order('due_date', { ascending: true }),
-        supabase.from('assessment_submissions').select('*'),
         supabase.from('profiles').select('id, full_name, email'),
         fetchTrainerLookup(),
       ]);
@@ -740,7 +797,7 @@ export const handleSupabaseRequest = async (config) => {
       const distinctTrainees = new Set(myEnrollments.map((e) => e.trainee_id));
       const myAssessments = (aRes.data || []).filter((a) => myCourseIds.has(a.course_id));
       const myAssessmentIds = new Set(myAssessments.map((a) => a.id));
-      const mySubs = (subRes.data || []).filter((s) => myAssessmentIds.has(s.assessment_id));
+      const mySubs = (enrData.allSubmissions || []).filter((s) => myAssessmentIds.has(s.assessment_id) && s.status !== 'in_progress');
       const avgPerf = mySubs.length
         ? Math.round(mySubs.reduce((sum, s) => sum + Number(s.percentage || 0), 0) / mySubs.length)
         : 0;
