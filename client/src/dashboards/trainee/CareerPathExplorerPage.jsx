@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Bookmark, CheckCircle2, Compass, Info, Layers, Target } from 'lucide-react';
+import { ArrowRight, Bookmark, CheckCircle2, Compass, Layers, Target } from 'lucide-react';
 import { supabase } from '../../services/supabaseClient';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
@@ -9,7 +9,6 @@ const TIMELINE_STAGES = [
   { key: 'current', label: 'Current Skills' },
   { key: 'gaps', label: 'Skill Gaps' },
   { key: 'learn', label: 'Learning Plan' },
-  { key: 'projects', label: 'Projects' },
   { key: 'assess', label: 'Assessments' },
   { key: 'role', label: 'Target Role' },
 ];
@@ -83,11 +82,6 @@ export default function CareerPathExplorerPage() {
         subtitle="Simulate progression across 10 target roles, inspect skill gaps against live records, and compare paths side-by-side."
       />
 
-      <div className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
-        <Info className="mt-0.5 h-4 w-4 shrink-0" />
-        <span><strong>Guidance Disclaimer:</strong> Career path recommendations and estimated learning hours are structured planning guidance only and do not guarantee employment outcomes.</span>
-      </div>
-
       {loading ? <LoadingState /> : (
         <>
           <div className="dash-card space-y-3">
@@ -150,7 +144,6 @@ export default function CareerPathExplorerPage() {
                           {st.key === 'current' && `${activeMatching.length} matched`}
                           {st.key === 'gaps' && `${activeMissing.length} missing`}
                           {st.key === 'learn' && `${(active.recommended_courses || []).length} courses`}
-                          {st.key === 'projects' && `${(active.suggested_projects || []).length} projects`}
                           {st.key === 'assess' && 'Skill verification'}
                           {st.key === 'role' && active.target_role}
                         </p>

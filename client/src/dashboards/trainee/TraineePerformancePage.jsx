@@ -53,7 +53,7 @@ export default function TraineePerformancePage() {
     <div className="space-y-6">
       <PageHeader
         title="My Performance Analytics"
-        description="Live score trends, subject-wise mastery, course completion, strengths, and assessment history from Supabase."
+        description="Live score trends, subject-wise mastery, course completion, strengths, and assessment history."
         actions={
           summary.pendingTests > 0 && (
             <Link to="/trainee/assessments" className="btn-orange !py-2 !px-4 text-xs">

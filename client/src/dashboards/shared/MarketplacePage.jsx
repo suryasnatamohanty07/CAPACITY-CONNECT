@@ -81,7 +81,7 @@ export default function MarketplacePage() {
     <div className="space-y-6">
       <PageHeader
         title="Training Marketplace"
-        description="Discover, compare, and enroll in approved capacity-building programs (backed by live Supabase `courses`)."
+        description="Discover, compare, and enroll in approved capacity-building programs."
         actions={
           compareIds.length >= 2 && (
             <button type="button" onClick={() => setCompareOpen(true)} className="btn-primary">

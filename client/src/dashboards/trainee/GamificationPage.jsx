@@ -49,7 +49,6 @@ export default function GamificationPage() {
     <div className="space-y-6">
       <PageHeader
         title="Gamification, XP & Leaderboard"
-        description="Server-verified XP ledger backed by Supabase Postgres (`user_xp` table with RLS constraints)."
       />
 
       <div className="grid gap-4 sm:grid-cols-4">

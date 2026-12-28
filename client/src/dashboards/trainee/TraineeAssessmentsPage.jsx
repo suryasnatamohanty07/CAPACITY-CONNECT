@@ -338,7 +338,6 @@ export default function TraineeAssessmentsPage() {
     <div>
       <PageHeader
         title="Assessments & Questionnaires"
-        description="Complete timed MCQ tests with auto-save and instant server-side scoring saved directly to Supabase."
         actions={
           <div className="flex rounded-xl border border-slate-200 bg-white p-1 text-xs font-semibold">
             <button

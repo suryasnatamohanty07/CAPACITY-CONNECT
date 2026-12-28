@@ -1,6 +1,6 @@
 import React from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Info, ShieldCheck, TrendingUp } from 'lucide-react';
+import { ShieldCheck, TrendingUp } from 'lucide-react';
 import { Badge, PageHeader } from '../../components/UIPrimitives';
 
 const CATEGORIES = [
@@ -27,20 +27,13 @@ export default function CareerReadinessPage() {
           <Badge tone="emerald">Weighted Readiness Formula</Badge>
           <h2 className="font-display-bold mt-2 text-3xl uppercase text-[#fff1ce]">Overall Readiness</h2>
           <p className="mt-2 max-w-xl text-sm text-slate-300">
-            Computed transparently from 6 measurable categories below: Technical Skills (25%), Soft Skills (15%), Course Completion (20%), Assessments (20%), Practical Projects (10%), and Training Attendance (10%).
+            Computed transparently from measurable categories below: Technical Skills (25%), Soft Skills (15%), Course Completion (20%), Assessments (20%), and Training Attendance (10%).
           </p>
         </div>
         <div className="flex h-36 w-36 shrink-0 flex-col items-center justify-center rounded-full border-4 border-[#3aa17e] bg-white/10 text-center">
           <span className="font-display-bold text-4xl text-[#f9b932]">{overall}</span>
           <span className="text-xs font-bold uppercase text-slate-200">out of 100</span>
         </div>
-      </div>
-
-      <div className="flex items-start gap-2.5 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs font-medium text-sky-900">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
-        <span>
-          <strong>Transparency Note:</strong> This score measures training progress against skill benchmarks to guide upskilling priorities. It is <strong>not</strong> a guaranteed prediction of employment or hiring outcomes.
-        </span>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
