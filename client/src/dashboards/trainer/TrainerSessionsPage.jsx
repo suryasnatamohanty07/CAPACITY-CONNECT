@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import { Calendar, Plus, QrCode, Video } from 'lucide-react';
 import { supabase } from '../../services/supabaseClient';
@@ -30,7 +31,7 @@ export default function TrainerSessionsPage() {
     try {
       const [{ data: sData }, { data: cData }] = await Promise.all([
         supabase.from('training_sessions').select('*').order('session_date', { ascending: true }),
-        supabase.from('courses').select('id, title'),
+        supabase.from('courses').select('id, title, modules'),
       ]);
       setSessions(sData || []);
       setCourses(cData || []);
@@ -96,11 +97,27 @@ export default function TrainerSessionsPage() {
               </p>
             </div>
             <div className="flex gap-2 border-t border-slate-100 pt-3">
-              {s.meeting_link && (
-                <a href={s.meeting_link} target="_blank" rel="noreferrer" className="btn-secondary flex-1 !py-1.5 text-xs">
-                  <Video className="h-3.5 w-3.5" /> Join
-                </a>
-              )}
+              {(() => {
+                const course = courses.find((c) => c.id === s.course_id);
+                const mods = Array.isArray(course?.modules) ? course.modules : [];
+                const liveMod = mods.find((m) => m.liveStatus === 'live') || mods[0];
+                const modId = liveMod?._id || liveMod?.id;
+                if (course && modId) {
+                  return (
+                    <Link
+                      to={`/trainer/courses/${course.id}/live/${modId}`}
+                      className="btn-secondary flex-1 !py-1.5 text-xs"
+                    >
+                      <Video className="h-3.5 w-3.5 text-rose-600" /> Host Studio
+                    </Link>
+                  );
+                }
+                return s.meeting_link ? (
+                  <a href={s.meeting_link} target="_blank" rel="noreferrer" className="btn-secondary flex-1 !py-1.5 text-xs">
+                    <Video className="h-3.5 w-3.5" /> Join
+                  </a>
+                ) : null;
+              })()}
               <button type="button" onClick={() => setQrSession(s)} className="btn-primary flex-1 !py-1.5 text-xs">
                 <QrCode className="h-3.5 w-3.5" /> Attendance QR
               </button>

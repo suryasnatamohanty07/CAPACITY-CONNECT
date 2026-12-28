@@ -42,6 +42,7 @@ import CareerPathExplorerPage from './CareerPathExplorerPage';
 import ProfileIntelligencePage from './ProfileIntelligencePage';
 import InternalOpportunitiesPage from '../shared/InternalOpportunitiesPage';
 import AccessibilitySettingsPage from '../../pages/shared/AccessibilitySettingsPage';
+import LiveClassroomPage from '../../pages/shared/LiveClassroomPage';
 import NotificationsPage from '../../pages/shared/NotificationsPage';
 import SettingsPage from '../../pages/shared/SettingsPage';
 
@@ -76,6 +77,7 @@ export default function TraineeDashboard() {
         <Route path="enrollments" element={<MyEnrollmentsPage />} />
         <Route path="marketplace" element={<MarketplacePage />} />
         <Route path="courses/:id" element={<CourseDetailPage />} />
+        <Route path="courses/:id/live/:moduleId" element={<LiveClassroomPage role="trainee" />} />
         <Route path="assessments" element={<TraineeAssessmentsPage />} />
         <Route path="career-paths" element={<CareerPathExplorerPage />} />
         <Route path="profile-intel" element={<ProfileIntelligencePage />} />

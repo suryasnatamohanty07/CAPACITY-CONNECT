@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { BookOpen, Edit3, Plus, Radio, Trash2, Users, Video } from 'lucide-react';
 import api, { getErrorMessage } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
@@ -437,10 +438,14 @@ export default function TrainerCoursesPage({ openCreate = false }) {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-              {modForm.liveUrl && (
-                <a href={modForm.liveUrl} target="_blank" rel="noreferrer" className="btn-secondary !py-2 text-xs">
+              {(videoCourse.modules || [])[activeModIdx] && (
+                <Link
+                  to={`/trainer/courses/${videoCourse._id}/live/${(videoCourse.modules || [])[activeModIdx]._id || (videoCourse.modules || [])[activeModIdx].id}`}
+                  onClick={() => setVideoCourse(null)}
+                  className="btn-secondary !py-2 text-xs"
+                >
                   <Video className="h-3.5 w-3.5 text-rose-600" /> Host Live Room
-                </a>
+                </Link>
               )}
               <div className="ml-auto flex gap-2">
                 <button type="button" onClick={() => setVideoCourse(null)} className="btn-secondary">

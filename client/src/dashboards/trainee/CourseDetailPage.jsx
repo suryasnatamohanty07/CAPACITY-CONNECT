@@ -351,16 +351,14 @@ export default function CourseDetailPage() {
                             </div>
                           </div>
                           {mod.liveUrl ? (
-                            <a
-                              href={mod.liveUrl}
-                              target="_blank"
-                              rel="noreferrer"
+                            <Link
+                              to={`/trainee/courses/${id}/live/${modId}`}
                               className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold text-white transition ${
                                 isLive ? 'bg-rose-600 hover:bg-rose-700' : 'bg-indigo-600 hover:bg-indigo-700'
                               }`}
                             >
                               {isLive ? 'Join Live' : 'Open Room'}
-                            </a>
+                            </Link>
                           ) : (
                             <span className="text-[11px] text-slate-400">Not scheduled</span>
                           )}

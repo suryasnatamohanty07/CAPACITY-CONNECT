@@ -29,6 +29,7 @@ import MarketplacePage from '../shared/MarketplacePage';
 import StudyGroupsPage from '../shared/StudyGroupsPage';
 import SkillVerificationPage from '../shared/SkillVerificationPage';
 import AccessibilitySettingsPage from '../../pages/shared/AccessibilitySettingsPage';
+import LiveClassroomPage from '../../pages/shared/LiveClassroomPage';
 import NotificationsPage from '../../pages/shared/NotificationsPage';
 import SettingsPage from '../../pages/shared/SettingsPage';
 
@@ -56,6 +57,7 @@ export default function TrainerDashboard() {
       <Routes>
         <Route index element={<TrainerOverview />} />
         <Route path="courses" element={<TrainerCoursesPage openCreate={false} />} />
+        <Route path="courses/:id/live/:moduleId" element={<LiveClassroomPage role="trainer" />} />
         <Route path="marketplace" element={<MarketplacePage />} />
         <Route path="assessments" element={<TrainerAssessmentsPage kind="assessment" />} />
         <Route path="sessions" element={<TrainerSessionsPage />} />
