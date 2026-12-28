@@ -782,12 +782,11 @@ export const handleSupabaseRequest = async (config) => {
 
     if (url === '/assessments/trainer/overview' && method === 'get') {
       const uid = currentUser?._id || '';
-      const [cRes, enrData, aRes, asgRes, profRes, trainerMap] = await Promise.all([
+      const [cRes, enrData, aRes, asgRes, trainerMap] = await Promise.all([
         supabase.from('courses').select('*'),
-        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allEnrollments: [], allSubmissions: [] })),
+        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allEnrollments: [], allSubmissions: [], allProfiles: [] })),
         supabase.from('assessments').select('*').order('deadline', { ascending: true }),
         supabase.from('assignments').select('*').order('due_date', { ascending: true }),
-        supabase.from('profiles').select('id, full_name, email'),
         fetchTrainerLookup(),
       ]);
       const allCourses = (cRes.data || []).map((c) => mapCourse(c, trainerMap));
@@ -802,7 +801,7 @@ export const handleSupabaseRequest = async (config) => {
         ? Math.round(mySubs.reduce((sum, s) => sum + Number(s.percentage || 0), 0) / mySubs.length)
         : 0;
       const profMap = {};
-      (profRes.data || []).forEach((p) => { profMap[p.id] = p; });
+      (enrData.allProfiles || []).forEach((p) => { profMap[p.id] = p; });
       const cMap = {};
       myCourses.forEach((c) => { cMap[c._id] = c; });
 
@@ -967,17 +966,15 @@ export const handleSupabaseRequest = async (config) => {
 
     // ================= ADMIN ANALYTICS & COMPETENCY MAPPING =================
     if (url === '/admin/analytics' && method === 'get') {
-      const [profRes, coursesRes, enrData, asmRes, subRes, certRes, trainerMap] = await Promise.all([
-        supabase.from('profiles').select('id, role, approval_status, full_name'),
+      const [coursesRes, enrData, asmRes, certRes, trainerMap] = await Promise.all([
         supabase.from('courses').select('*'),
-        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allEnrollments: [] })),
+        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allEnrollments: [], allSubmissions: [], allProfiles: [] })),
         supabase.from('assessments').select('id, subject, course_id'),
-        supabase.from('assessment_submissions').select('assessment_id, trainee_id, percentage, passed'),
         supabase.from('certificates').select('id'),
         fetchTrainerLookup(),
       ]);
 
-      const profiles = profRes.data || [];
+      const profiles = enrData.allProfiles || [];
       const trainees = profiles.filter((p) => p.role === 'trainee');
       const trainers = profiles.filter((p) => p.role === 'trainer');
       const admins = profiles.filter((p) => p.role === 'admin');
@@ -993,7 +990,7 @@ export const handleSupabaseRequest = async (config) => {
       const asmMap = {};
       (asmRes.data || []).forEach((a) => { asmMap[a.id] = a; });
       const subjTotals = {};
-      (subRes.data || []).forEach((s) => {
+      (enrData.allSubmissions || []).filter((s) => s.status !== 'in_progress').forEach((s) => {
         const subj = asmMap[s.assessment_id]?.subject || 'General';
         if (!subjTotals[subj]) subjTotals[subj] = { sum: 0, count: 0 };
         subjTotals[subj].sum += Number(s.percentage || 0);
@@ -1107,28 +1104,30 @@ export const handleSupabaseRequest = async (config) => {
     }
 
     if (url === '/admin/users' && method === 'get') {
-      const { data } = await supabase.from('profiles').select('*').order('created_at', { ascending: false });
-      return ok({ success: true, users: (data || []).map(mapProfile) });
+      const enrData = await callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allProfiles: [] }));
+      return ok({ success: true, users: (enrData.allProfiles || []).map(mapProfile) });
     }
     if (url.startsWith('/admin/profiles/') && method === 'get') {
       const role = url.endsWith('trainers') ? 'trainer' : 'trainee';
-      const [uRes, tpRes] = await Promise.all([
-        supabase.from('profiles').select('*').eq('role', role),
+      const [enrData, tpRes] = await Promise.all([
+        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allProfiles: [] })),
         role === 'trainer' ? supabase.from('trainer_profiles').select('*') : Promise.resolve({ data: [] }),
       ]);
       const tpMap = {};
       (tpRes.data || []).forEach((tp) => { tpMap[tp.user_id] = tp; });
       return ok({
         success: true,
-        profiles: (uRes.data || []).map((u) => ({
-          _id: u.id,
-          user: mapProfile(u),
-          designation: tpMap[u.id]?.designation,
-          experienceYears: tpMap[u.id]?.experience_years,
-          bio: tpMap[u.id]?.bio,
-          technicalSkills: tpMap[u.id]?.technical_skills || [],
-          completionPercentage: 75,
-        })),
+        profiles: (enrData.allProfiles || [])
+          .filter((u) => u.role === role)
+          .map((u) => ({
+            _id: u.id,
+            user: mapProfile(u),
+            designation: tpMap[u.id]?.designation,
+            experienceYears: tpMap[u.id]?.experience_years,
+            bio: tpMap[u.id]?.bio,
+            technicalSkills: tpMap[u.id]?.technical_skills || [],
+            completionPercentage: 75,
+          })),
       });
     }
     if (url === '/admin/announcements' && method === 'get') {
@@ -1144,11 +1143,11 @@ export const handleSupabaseRequest = async (config) => {
       return ok({ success: true, certificates: (data || []).map(mapCert) });
     }
     if (url === '/admin/assessments' && method === 'get') {
-      const [aRes, subRes] = await Promise.all([
+      const [aRes, enrData] = await Promise.all([
         supabase.from('assessments').select('*'),
-        supabase.from('assessment_submissions').select('assessment_id, percentage, passed'),
+        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allSubmissions: [] })),
       ]);
-      const subs = subRes.data || [];
+      const subs = (enrData.allSubmissions || []).filter((s) => s.status !== 'in_progress');
       return ok({
         success: true,
         assessments: (aRes.data || []).map((a) => {
@@ -1170,13 +1169,12 @@ export const handleSupabaseRequest = async (config) => {
       return ok({ success: true, resources: (rRes.data || []).map((r) => mapResource(r, cMap, trainerMap)) });
     }
     if (url === '/admin/enrollments' && method === 'get') {
-      const [enrData, pRes, cRes] = await Promise.all([
-        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allEnrollments: [] })),
-        supabase.from('profiles').select('id, full_name, email'),
+      const [enrData, cRes] = await Promise.all([
+        callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({ allEnrollments: [], allProfiles: [] })),
         supabase.from('courses').select('id, title'),
       ]);
       const pMap = {};
-      (pRes.data || []).forEach((p) => { pMap[p.id] = p; });
+      (enrData.allProfiles || []).forEach((p) => { pMap[p.id] = p; });
       const cMap = {};
       (cRes.data || []).forEach((c) => { cMap[c.id] = c; });
       return ok({
