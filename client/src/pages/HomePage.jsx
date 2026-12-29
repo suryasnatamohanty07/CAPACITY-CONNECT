@@ -16,7 +16,6 @@ import {
   Phone,
   Play,
   ShieldCheck,
-  Sparkles,
   Users,
   Video,
   X,
@@ -277,11 +276,7 @@ export default function HomePage() {
             1
           </div>
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#f9b932]">
-            <Sparkles className="h-3.5 w-3.5" /> AI-Powered Capacity Building Platform
-          </span>
-
-          <h1 className="font-display-bold mx-auto mt-5 max-w-4xl text-4xl uppercase leading-[1.03] text-white sm:text-6xl lg:text-[68px]">
+          <h1 className="font-display-bold mx-auto mt-2 max-w-4xl text-4xl uppercase leading-[1.03] text-white sm:text-6xl lg:text-[68px]">
             Empowering Skills.
             <br />
             <span className="text-[#fff1ce]">Transforming Careers.</span>
