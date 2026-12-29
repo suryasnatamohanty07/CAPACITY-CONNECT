@@ -5,7 +5,6 @@ import {
   BadgeCheck,
   Bell,
   BookOpen,
-  Calendar,
   ClipboardCheck,
   LayoutDashboard,
   Library,
@@ -22,7 +21,6 @@ import TrainerAssessmentsPage from './TrainerAssessmentsPage';
 import TrainerPerformancePage from './TrainerPerformancePage';
 import TrainerLibraryPage from './TrainerLibraryPage';
 import TrainerFeedbackPage from './TrainerFeedbackPage';
-import TrainerSessionsPage from './TrainerSessionsPage';
 import TrainerDiscussionsPage from './TrainerDiscussionsPage';
 import StudyGroupsPage from '../shared/StudyGroupsPage';
 import SkillVerificationPage from '../shared/SkillVerificationPage';
@@ -35,7 +33,6 @@ const NAV_ITEMS = [
   { group: 'Overview', to: '/trainer', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { group: 'Courses', to: '/trainer/courses', label: 'My Courses', icon: BookOpen },
   { group: 'Courses', to: '/trainer/assessments', label: 'Assessments', icon: ClipboardCheck },
-  { group: 'Delivery & People', to: '/trainer/sessions', label: 'Training Sessions', icon: Calendar },
   { group: 'Delivery & People', to: '/trainer/performance', label: 'Trainee Management', icon: Users },
   { group: 'Delivery & People', to: '/trainer/skill-verification', label: 'Skill Verification', icon: BadgeCheck },
   { group: 'Delivery & People', to: '/trainer/study-groups', label: 'Study Groups', icon: Users },
@@ -56,7 +53,6 @@ export default function TrainerDashboard() {
         <Route path="courses" element={<TrainerCoursesPage openCreate={false} />} />
         <Route path="courses/:id/live/:moduleId" element={<LiveClassroomPage role="trainer" />} />
         <Route path="assessments" element={<TrainerAssessmentsPage kind="assessment" />} />
-        <Route path="sessions" element={<TrainerSessionsPage />} />
         <Route path="performance" element={<TrainerPerformancePage />} />
         <Route path="skill-verification" element={<SkillVerificationPage mode="trainer" />} />
         <Route path="study-groups" element={<StudyGroupsPage />} />

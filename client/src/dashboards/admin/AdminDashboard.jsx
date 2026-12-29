@@ -8,6 +8,7 @@ import {
   Bell,
   BookOpen,
   Briefcase,
+  Calendar,
   ClipboardCheck,
   DollarSign,
   Download,
@@ -44,8 +45,10 @@ import WorkforceScenarioPage from './WorkforceScenarioPage';
 import InternalOpportunitiesPage from '../shared/InternalOpportunitiesPage';
 import SkillCredentialsPage from '../shared/SkillCredentialsPage';
 import AccessibilitySettingsPage from '../../pages/shared/AccessibilitySettingsPage';
+import LiveClassroomPage from '../../pages/shared/LiveClassroomPage';
 import NotificationsPage from '../../pages/shared/NotificationsPage';
 import SettingsPage from '../../pages/shared/SettingsPage';
+import TrainerSessionsPage from '../trainer/TrainerSessionsPage';
 
 const NAV_ITEMS = [
   { group: 'Intelligence', to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -58,6 +61,7 @@ const NAV_ITEMS = [
   { group: 'Operations', to: '/admin/opportunities', label: 'Internal Opportunities', icon: Briefcase },
   { group: 'Operations', to: '/admin/credentials', label: 'Skill Credentials', icon: ShieldCheck },
   { group: 'Operations', to: '/admin/competency', label: 'Trainer Matching', icon: Sparkles },
+  { group: 'Operations', to: '/admin/sessions', label: 'Training Sessions', icon: Calendar },
   { group: 'Operations', to: '/admin/mentors', label: 'Mentor Management', icon: UserPlus },
   { group: 'Operations', to: '/admin/reports', label: 'Reports & Export', icon: Download },
   { group: 'Governance', to: '/admin/users', label: 'User Management', icon: Users },
@@ -87,6 +91,8 @@ export default function AdminDashboard() {
         <Route path="opportunities" element={<InternalOpportunitiesPage mode="admin" />} />
         <Route path="credentials" element={<SkillCredentialsPage mode="admin" />} />
         <Route path="competency" element={<AdminCompetencyPage />} />
+        <Route path="sessions" element={<TrainerSessionsPage />} />
+        <Route path="courses/:id/live/:moduleId" element={<LiveClassroomPage role="admin" />} />
         <Route path="mentors" element={<FindMentorPage mode="admin" />} />
         <Route path="reports" element={<AdminReportsPage />} />
         <Route path="users" element={<AdminUsersPage mode="all" />} />

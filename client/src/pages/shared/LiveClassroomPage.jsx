@@ -155,7 +155,12 @@ export default function LiveClassroomPage({ role = 'trainee' }) {
   const trainer = room.trainer || {};
   const isLive = mod.liveStatus === 'live';
   const ytId = extractYouTubeId(mod.recordedUrl);
-  const backTo = isHost ? '/trainer/courses' : `/trainee/courses/${courseId}`;
+  const backTo =
+    role === 'admin'
+      ? '/admin/sessions'
+      : isHost
+        ? '/trainer/courses'
+        : `/trainee/courses/${courseId}`;
 
   return (
     <div className="space-y-4">

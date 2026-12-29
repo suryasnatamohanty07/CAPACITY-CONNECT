@@ -103,9 +103,10 @@ export default function TrainerSessionsPage() {
                 const liveMod = mods.find((m) => m.liveStatus === 'live') || mods[0];
                 const modId = liveMod?._id || liveMod?.id;
                 if (course && modId) {
+                  const base = user?.role === 'admin' ? '/admin' : '/trainer';
                   return (
                     <Link
-                      to={`/trainer/courses/${course.id}/live/${modId}`}
+                      to={`${base}/courses/${course.id}/live/${modId}`}
                       className="btn-secondary flex-1 !py-1.5 text-xs"
                     >
                       <Video className="h-3.5 w-3.5 text-rose-600" /> Host Studio
