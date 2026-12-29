@@ -659,6 +659,35 @@ export const handleSupabaseRequest = async (config) => {
       });
     }
 
+    if (url.match(/^\/assessments\/[^/]+\/submissions$/) && method === 'get') {
+      const aid = url.split('/')[2];
+      const enrData = await callCourseEnroll('list_enrollments', {}, currentUser).catch(() => ({
+        allSubmissions: [],
+        allProfiles: [],
+      }));
+      const pMap = {};
+      (enrData.allProfiles || []).forEach((p) => { pMap[p.id] = p; });
+      const submissions = (enrData.allSubmissions || [])
+        .filter((s) => s.assessment_id === aid && s.status !== 'in_progress')
+        .sort((a, b) => new Date(b.submitted_at || b.created_at).getTime() - new Date(a.submitted_at || a.created_at).getTime())
+        .map((s) => ({
+          _id: s.id,
+          trainee: {
+            _id: s.trainee_id,
+            fullName: pMap[s.trainee_id]?.full_name || 'Learner',
+            email: pMap[s.trainee_id]?.email || '',
+          },
+          attemptNumber: Number(s.attempt_number || 1),
+          obtainedMarks: Number(s.obtained_marks ?? 0),
+          totalMarks: Number(s.total_marks ?? 0),
+          percentage: Number(s.percentage ?? 0),
+          passed: Boolean(s.passed),
+          status: s.status,
+          submittedAt: s.submitted_at || s.created_at,
+        }));
+      return ok({ success: true, submissions });
+    }
+
     if (url.match(/^\/assessments\/[^/]+\/start$/) && method === 'post') {
       const aid = url.split('/')[2];
       try {
