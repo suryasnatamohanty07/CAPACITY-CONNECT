@@ -84,8 +84,9 @@ export default function DashboardLayout({ navItems, roleLabel, children }) {
       ?.label || segments[segments.length - 1] || 'Overview';
 
   const handleLogout = () => {
+    try { sessionStorage.setItem('cc_just_logged_out', '1'); } catch (_) {}
     logout();
-    navigate('/login');
+    navigate('/login', { replace: true });
   };
 
   const SidebarContent = (

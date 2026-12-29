@@ -15,7 +15,12 @@ export default function ProtectedRoute({ allowedRoles, children }) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    let justLoggedOut = false;
+    try {
+      justLoggedOut = sessionStorage.getItem('cc_just_logged_out') === '1';
+      if (justLoggedOut) sessionStorage.removeItem('cc_just_logged_out');
+    } catch (_) {}
+    return <Navigate to={justLoggedOut ? '/' : '/login'} replace />;
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {

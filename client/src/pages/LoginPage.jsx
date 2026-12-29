@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { getErrorMessage } from '../services/api';
@@ -28,8 +28,9 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       const user = await login(email.trim(), password, rememberMe);
+      try { sessionStorage.removeItem('cc_just_logged_out'); } catch (_) {}
       toast.success(`Welcome back, ${user.fullName}!`);
-      navigate(`/${user.role}`);
+      navigate(`/${user.role}`, { replace: true });
     } catch (err) {
       const msg = getErrorMessage(err, 'Invalid credentials.');
       setError(msg);
@@ -102,10 +103,19 @@ export default function LoginPage() {
       {/* Right form panel */}
       <div className="bg-cream-grid flex items-center justify-center p-6 sm:p-10 lg:col-span-7">
         <div className="w-full max-w-md rounded-3xl border border-[#1d1e1b]/10 bg-white p-8 shadow-card">
-          <div className="mb-6 lg:hidden">
-            <Link to="/">
-              <BrandLogo light={false} />
+          <div className="mb-4 flex items-center justify-between">
+            <Link
+              to="/"
+              onClick={() => { try { sessionStorage.removeItem('cc_just_logged_out'); } catch (_) {} }}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 transition hover:text-[#1d1e1b]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Back to Home
             </Link>
+            <div className="lg:hidden">
+              <Link to="/">
+                <BrandLogo light={false} />
+              </Link>
+            </div>
           </div>
           <h2 className="text-2xl font-extrabold text-[#1d1e1b]">Sign in to your account</h2>
           <p className="mt-1 text-sm text-slate-500">
