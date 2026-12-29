@@ -21,14 +21,22 @@ import promoAnalytics from '../assets/promo-scene-analytics.jpg';
 import promoCerts from '../assets/promo-scene-certs.jpg';
 import { useLanguage } from '../context/LanguageContext';
 
-const SCENE_DURATION_MS = 7500;
+const MIN_SCENE_MS = 7500;
 const SPEECH_LANG = { en: 'en-US', hi: 'hi-IN', or: 'or-IN' };
+
+const estimateSceneMs = (text = '') => {
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  // ~2.15 words/sec at rate 0.96 + 1.5s natural reading/transition buffer
+  return Math.max(MIN_SCENE_MS, Math.ceil((words / 2.15) * 1000) + 1500);
+};
 
 export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/register' }) {
   const { language } = useLanguage();
   const containerRef = useRef(null);
   const timerRef = useRef(null);
+  const advanceRef = useRef(null);
   const tickRef = useRef(null);
+  const utteranceRef = useRef(null);
 
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -189,14 +197,23 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/register' })
     );
   };
 
+  const sceneDurations = useMemo(
+    () => scenes.map((s) => estimateSceneMs(s.narration)),
+    [scenes]
+  );
+  const activeDurationMs = sceneDurations[sceneIdx] || MIN_SCENE_MS;
+
   const stopSpeech = () => {
+    utteranceRef.current = null;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
   };
 
-  const speakText = (text) => {
-    if (muted || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  const speakText = (text, onComplete) => {
+    if (muted || typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      return false;
+    }
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     const targetLang = SPEECH_LANG[language] || 'en-US';
@@ -210,7 +227,18 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/register' })
     u.rate = 0.96;
     u.pitch = 1.08;
     u.volume = 1;
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      if (utteranceRef.current === u) utteranceRef.current = null;
+      onComplete?.();
+    };
+    u.onend = done;
+    u.onerror = done;
+    utteranceRef.current = u; // Prevent Chrome GC dropping onend callback
     window.speechSynthesis.speak(u);
+    return true;
   };
 
   useEffect(() => {
@@ -219,14 +247,16 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/register' })
     return () => {
       document.removeEventListener('fullscreenchange', onFs);
       clearTimeout(timerRef.current);
+      clearTimeout(advanceRef.current);
       clearInterval(tickRef.current);
       stopSpeech();
     };
   }, []);
 
-  // Drive playback timer & voiceover whenever scene or playing state changes
+  // Wait for the FULL spoken sentence to finish before advancing to the next scene
   useEffect(() => {
     clearTimeout(timerRef.current);
+    clearTimeout(advanceRef.current);
     clearInterval(tickRef.current);
 
     if (!playing || !started) {
@@ -234,30 +264,51 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/register' })
       return;
     }
 
-    setSceneProgress(0);
-    speakText(scenes[sceneIdx].narration);
-
+    let cancelled = false;
+    let advanced = false;
+    const estMs = sceneDurations[sceneIdx] || MIN_SCENE_MS;
     const startTime = Date.now();
-    tickRef.current = setInterval(() => {
-      const p = Math.min(1, (Date.now() - startTime) / SCENE_DURATION_MS);
-      setSceneProgress(p);
-    }, 80);
+    setSceneProgress(0);
 
-    timerRef.current = setTimeout(() => {
+    const advanceToNext = () => {
+      if (cancelled || advanced) return;
+      advanced = true;
+      clearTimeout(timerRef.current);
+      clearInterval(tickRef.current);
+      setSceneProgress(1);
       if (sceneIdx < scenes.length - 1) {
         setSceneIdx((i) => i + 1);
       } else {
         setPlaying(false);
         setEnded(true);
-        setSceneProgress(1);
       }
-    }, SCENE_DURATION_MS);
+    };
+
+    const speaking = speakText(scenes[sceneIdx].narration, () => {
+      if (cancelled || advanced) return;
+      // Natural 500ms breath pause after the last word before switching scenes
+      advanceRef.current = setTimeout(advanceToNext, 500);
+    });
+
+    tickRef.current = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const raw = elapsed / estMs;
+      // While waiting for speech onend, cap smoothly at 97% so the bar never stops early
+      setSceneProgress(speaking ? Math.min(0.97, raw) : Math.min(1, raw));
+    }, 80);
+
+    // If muted/unavailable, advance at reading pace. If speaking, only use a long safety timeout
+    // in case a browser silently stalls speechSynthesis.onend.
+    timerRef.current = setTimeout(advanceToNext, speaking ? estMs + 15000 : estMs);
 
     return () => {
+      cancelled = true;
       clearTimeout(timerRef.current);
+      clearTimeout(advanceRef.current);
       clearInterval(tickRef.current);
+      stopSpeech();
     };
-  }, [playing, sceneIdx, started, muted, language]);
+  }, [playing, sceneIdx, started, muted, language, sceneDurations]);
 
   const startOrToggle = () => {
     if (!started || ended) {
@@ -295,10 +346,12 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/register' })
     } catch (_) {}
   };
 
-  const totalSecs = Math.round((scenes.length * SCENE_DURATION_MS) / 1000);
+  const totalMs = sceneDurations.reduce((sum, ms) => sum + ms, 0);
+  const completedMs = sceneDurations.slice(0, sceneIdx).reduce((sum, ms) => sum + ms, 0);
+  const totalSecs = Math.round(totalMs / 1000);
   const currentSecs = Math.min(
     totalSecs,
-    Math.round(((sceneIdx + sceneProgress) * SCENE_DURATION_MS) / 1000)
+    Math.round((completedMs + sceneProgress * activeDurationMs) / 1000)
   );
   const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
@@ -323,7 +376,7 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/register' })
               alt={active.title}
               initial={{ scale: active.zoomFrom }}
               animate={{ scale: playing ? active.zoomTo : active.zoomFrom }}
-              transition={{ duration: SCENE_DURATION_MS / 1000, ease: 'linear' }}
+              transition={{ duration: activeDurationMs / 1000, ease: 'linear' }}
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25" />
@@ -351,16 +404,13 @@ export default function PlatformVideoPlayer({ stats = {}, ctaTo = '/register' })
         {started && (
           <>
             {/* Top chapter bar */}
-            <div className="absolute left-5 right-5 top-4 flex items-center justify-between gap-2">
+            <div className="absolute left-5 right-5 top-4 flex items-center justify-start gap-2">
               <span
                 className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow"
                 style={{ backgroundColor: active.accent }}
               >
                 <span className={`h-1.5 w-1.5 rounded-full bg-white ${playing ? 'animate-pulse' : ''}`} />
                 {active.chapter}
-              </span>
-              <span className="rounded-full bg-black/55 px-3 py-1 text-[11px] font-bold text-slate-200 backdrop-blur">
-                AI Generated Scenes • Female Voiceover
               </span>
             </div>
 
