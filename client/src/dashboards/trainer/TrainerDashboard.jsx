@@ -11,7 +11,6 @@ import {
   Library,
   MessageSquare,
   Settings,
-  ShoppingBag,
   User,
   Users,
 } from 'lucide-react';
@@ -25,7 +24,6 @@ import TrainerLibraryPage from './TrainerLibraryPage';
 import TrainerFeedbackPage from './TrainerFeedbackPage';
 import TrainerSessionsPage from './TrainerSessionsPage';
 import TrainerDiscussionsPage from './TrainerDiscussionsPage';
-import MarketplacePage from '../shared/MarketplacePage';
 import StudyGroupsPage from '../shared/StudyGroupsPage';
 import SkillVerificationPage from '../shared/SkillVerificationPage';
 import AccessibilitySettingsPage from '../../pages/shared/AccessibilitySettingsPage';
@@ -36,7 +34,6 @@ import SettingsPage from '../../pages/shared/SettingsPage';
 const NAV_ITEMS = [
   { group: 'Overview', to: '/trainer', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { group: 'Courses', to: '/trainer/courses', label: 'My Courses', icon: BookOpen },
-  { group: 'Courses', to: '/trainer/marketplace', label: 'Marketplace', icon: ShoppingBag },
   { group: 'Courses', to: '/trainer/assessments', label: 'Assessments', icon: ClipboardCheck },
   { group: 'Delivery & People', to: '/trainer/sessions', label: 'Training Sessions', icon: Calendar },
   { group: 'Delivery & People', to: '/trainer/performance', label: 'Trainee Management', icon: Users },
@@ -58,7 +55,6 @@ export default function TrainerDashboard() {
         <Route index element={<TrainerOverview />} />
         <Route path="courses" element={<TrainerCoursesPage openCreate={false} />} />
         <Route path="courses/:id/live/:moduleId" element={<LiveClassroomPage role="trainer" />} />
-        <Route path="marketplace" element={<MarketplacePage />} />
         <Route path="assessments" element={<TrainerAssessmentsPage kind="assessment" />} />
         <Route path="sessions" element={<TrainerSessionsPage />} />
         <Route path="performance" element={<TrainerPerformancePage />} />
